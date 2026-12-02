@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die Shot · Moein Yousefinia</title>
+<meta name="description" content="Die Shot: an interactive, playful view of Moein Yousefinia's work as an illustrative chip under a microscope. RF and analog circuits, semiconductor devices and cryogenic CMOS.">
+<link rel="canonical" href="https://moein-yoo.github.io/fun/die-shot/">
+<meta name="theme-color" content="#0b0a10">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moein-yoo.github.io/fun/die-shot/">
+<meta property="og:site_name" content="Moein Yousefinia">
+<meta property="og:title" content="Die Shot · Moein Yousefinia">
+<meta property="og:description" content="An interactive chip-under-the-microscope view of my work: RF and analog circuits, semiconductor devices, and what happens to them when they get very cold.">
+<meta property="og:image" content="https://moein-yoo.github.io/fun/die-shot/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Die Shot: an illustrative chip die under a microscope with six labelled blocks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moein-yoo.github.io/fun/die-shot/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a10'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23d6b36a' stroke-width='2' stroke-dasharray='2 2'/%3E%3Crect x='10' y='10' width='6' height='5' fill='%23d6b36a'/%3E%3Crect x='17' y='10' width='5' height='5' fill='%235fb3ad'/%3E%3Crect x='10' y='16' width='5' height='6' fill='%239b86d6'/%3E%3Crect x='16' y='16' width='6' height='6' fill='%23cf8a5e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a10;--bg2:#111018;--ink:#ece6d8;--ink2:#cdc6b6;--mute:#a19cab;--faint:#7a7584;
+  --line:rgba(236,230,216,.1);--line2:rgba(236,230,216,.2);
+  --gold:#d6b36a;--teal:#5fb3ad;--violet:#9b86d6;--copper:#cf8a5e;--steel:#9fb4c8;--pale:#e6d9b8;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --navh:58px;--pw:clamp(360px,31vw,452px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:rgba(214,179,106,.35)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:4px;text-decoration:none;font-weight:500}
+.skip:focus{top:12px}
+.k{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.01em;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:#fff}
+.btn.ghost{border:1px solid var(--line2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink2)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn svg{width:14px;height:14px;flex:none}
+
+html.zoomed{overflow:hidden}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--navh);z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,36px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.solid,html.zoomed .nav{background:rgba(11,10,16,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 12.5px/1 var(--mono);letter-spacing:.1em}
+.brand svg{width:20px;height:20px}
+.nav ul{display:flex;gap:clamp(14px,2.2vw,30px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:13.5px;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav ul a:hover,.nav ul a.on{color:var(--ink);border-color:var(--gold)}
+.navr{display:flex;align-items:center;gap:clamp(18px,2.6vw,34px)}
+.home{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 9px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font:400 11.5px/1 var(--mono);letter-spacing:.03em;color:var(--ink2);white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.home:hover{border-color:var(--gold);color:var(--ink);background:rgba(214,179,106,.06)}
+.home svg{width:11px;height:11px}
+.home .hd{color:var(--faint);padding-left:8px;border-left:1px solid var(--line2)}
+.foot a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line2)}.foot a:hover{color:var(--gold)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(110% 90% at 68% 46%,#16131f 0%,#0b0a10 64%)}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;outline:none}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fx .film{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.42;background:radial-gradient(circle at var(--lx,60%) var(--ly,40%),rgba(255,214,150,.55) 0,rgba(150,110,220,.42) 22%,rgba(70,175,165,.36) 42%,rgba(214,179,106,.2) 60%,transparent 78%)}
+.fx .vig{position:absolute;inset:0;background:radial-gradient(90% 90% at 62% 50%,rgba(6,5,9,0) 48%,rgba(6,5,9,.62) 100%)}
+.hero-grid{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(340px,.8fr) 1.2fr;align-items:center;gap:clamp(16px,3vw,48px);padding:calc(var(--navh) + 20px) clamp(20px,4vw,64px) 84px;pointer-events:none}
+.intro{pointer-events:auto;max-width:460px;transition:opacity .4s ease,transform .4s ease}
+html.zoomed .intro{opacity:0;transform:translateX(-12px);pointer-events:none}
+html.introing .intro,html.introing .inst{opacity:0;transform:translateY(6px)}
+.intro,.inst{transition:opacity .7s ease,transform .7s ease}
+.die-slot{aspect-ratio:1/1;width:min(100%,calc(100svh - var(--navh) - 140px));justify-self:center}
+.eyebrow{margin:0 0 20px;color:var(--mute)}
+.eyebrow b{color:var(--gold);font-weight:500}
+h1{font-weight:300;font-size:clamp(42px,5vw,70px);line-height:1.02;letter-spacing:-.026em;margin:0 0 18px}
+.tag{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--ink2);margin:0 0 26px;max-width:30ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.key-h{display:flex;justify-content:space-between;color:var(--faint);margin:0 0 8px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.key button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:16px 1fr;align-items:baseline;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);transition:background .2s}
+.key button:hover,.key button.hot{background:rgba(236,230,216,.045)}
+.key button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.key .cd{font:500 11px/1 var(--mono);color:var(--c)}
+.key .nm{font-size:14px;line-height:1.3}
+.key .nm small{display:block;font-size:12px;color:var(--mute)}
+.hint{margin:14px 0 0;font:400 11.5px/1.5 var(--mono);color:var(--faint)}
+
+/* instrument */
+.inst{position:absolute;z-index:3;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:22px;padding:0 clamp(20px,4vw,64px);font:400 11px/1 var(--mono);letter-spacing:.05em;color:var(--faint);border-top:1px solid var(--line);background:linear-gradient(0deg,rgba(11,10,16,.75),rgba(11,10,16,0));pointer-events:none;white-space:nowrap}
+.inst .obj{color:var(--ink);font-weight:500}
+.inst .sb{display:flex;align-items:center;gap:8px}
+.inst .bar{height:6px;border:1px solid var(--ink2);border-top:0;width:80px;transition:width .12s linear}
+.inst .xy{min-width:19ch}
+.inst .sp{flex:1}
+.inst .lbl{color:var(--gold)}
+.mini{position:absolute;z-index:3;right:clamp(20px,4vw,64px);bottom:58px;width:112px;height:112px;border:1px solid var(--line2);background:#0e0d14;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;padding:0}
+html.zoomed .mini{opacity:1;pointer-events:auto}
+html.zoomed:not(.mob) .mini{position:fixed;right:20px;bottom:58px;width:96px;height:96px}
+.mini canvas{display:block;width:100%;height:100%}
+.mini:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.htag{position:absolute;z-index:4;pointer-events:none;font:500 11px/1.2 var(--mono);letter-spacing:.06em;color:var(--bg);background:var(--ink);padding:6px 8px;border-radius:2px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}
+.htag.on{opacity:1;transform:none}
+.htag i{font-style:normal;font-weight:400;opacity:.62;margin-left:8px}
+.cap{position:absolute;z-index:3;left:clamp(20px,4vw,64px);bottom:62px;max-width:min(520px,calc(100% - 40px));pointer-events:none}
+
+/* tour */
+.tour{position:fixed;z-index:35;left:50%;bottom:62px;transform:translate(-50%,12px);display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line2);border-radius:999px;background:rgba(16,15,23,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 24px)}
+html.touring .tour{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+html.touring.zoomed:not(.mob) .tour{left:28px;transform:none;max-width:calc(100vw - var(--pw) - 76px)}
+html.touring .mini{opacity:0!important;pointer-events:none!important}
+.tour button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);transition:background .2s,color .2s}
+.tour button:hover{background:rgba(236,230,216,.08);color:var(--ink)}
+.tour button:focus-visible{outline:2px solid var(--gold)}
+.tour svg{width:14px;height:14px}
+.tour .tc{font:400 13px/1.35 var(--sans);color:var(--ink);padding:0 10px 0 8px;max-width:min(460px,calc(100vw - 210px));min-width:0}
+.tour .tc b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--faint);margin-bottom:3px}
+
+/* panel */
+.panel{position:fixed;z-index:30;top:calc(var(--navh) + 16px);right:20px;width:var(--pw);max-height:calc(100vh - var(--navh) - 186px);display:flex;flex-direction:column;background:rgba(15,14,21,.9);-webkit-backdrop-filter:blur(20px) saturate(1.1);backdrop-filter:blur(20px) saturate(1.1);border:1px solid var(--line2);border-radius:6px;box-shadow:0 30px 80px -24px rgba(0,0,0,.7);opacity:0;transform:translateX(20px);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+html.zoomed .panel{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+.panel:before{content:"";position:absolute;left:-1px;top:-1px;width:34px;height:2px;background:var(--c,var(--gold))}
+.grip{display:none}
+.ph{padding:14px 20px 16px;border-bottom:1px solid var(--line)}
+.crumbs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:2px 0;list-style:none;margin:0;padding:0;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);min-width:0}
+.crumbs li+li:before{content:"/";margin:0 7px;opacity:.6}
+.crumbs ol button{all:unset;cursor:pointer;color:var(--mute);transition:color .2s}
+.crumbs ol button:hover{color:var(--ink)}
+.crumbs ol button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.crumbs li[aria-current]{color:var(--c)}
+.x{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:1px solid var(--line2);border-radius:999px;font:400 11px/1 var(--mono);color:var(--ink2);transition:border-color .2s,color .2s}
+.x:hover{border-color:var(--ink2);color:var(--ink)}
+.x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.x kbd{font:inherit;color:var(--faint)}
+.panel h2{font-weight:400;font-size:27px;letter-spacing:-.018em;line-height:1.12;margin:16px 0 6px}
+#p-title:focus{outline:none}
+.pmeta{font:400 11.5px/1.5 var(--mono);color:var(--faint);margin:0}
+.pb{overflow:auto;padding:4px 20px 18px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(236,230,216,.2) transparent;transition:opacity .2s}
+.pb.swap{opacity:0}
+.pb p{margin:14px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.pb .lede{color:var(--ink);font-size:15.5px}
+.pb .note{font:400 11.5px/1.55 var(--mono);color:var(--faint)}
+.pb h3{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:22px 0 8px}
+.subs{list-style:none;margin:0;padding:0}
+.subs button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);transition:background .2s}
+.subs li:last-child button{border-bottom:1px solid var(--line)}
+.subs button:hover,.subs button.hot{background:rgba(236,230,216,.04)}
+.subs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.subs .cd{font:500 11px/1 var(--mono);color:var(--c)}
+.subs .nm{font-size:14.5px;line-height:1.35}
+.subs .nm small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.subs .go{font:400 11px/1 var(--mono);color:var(--faint)}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 20px;border-top:1px solid var(--line)}
+.pf button,.pf a{all:unset;cursor:pointer;font:400 11.5px/1 var(--mono);color:var(--mute);padding:6px 0;transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%}
+.pf a{flex:none}
+.pf button:hover,.pf a:hover{color:var(--ink)}
+.pf button:focus-visible,.pf a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pf button[hidden]{visibility:hidden;display:inline}
+
+/* readouts shared */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{font:400 11.5px/1 var(--mono);color:var(--mute);border:1px solid var(--line2);padding:5px 7px;border-radius:2px}
+.rd{display:grid;grid-template-columns:1fr auto;margin:14px 0 0;font:400 12.5px/1.25 var(--mono)}
+.rd dt,.rd dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.rd dt{color:var(--mute)}
+.rd dd{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.gh{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font:400 12px/1 var(--mono);color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:3px;transition:color .2s,border-color .2s}
+.gh:hover{color:var(--gold);border-color:var(--gold)}
+.gh svg{width:13px;height:13px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;transition:background .15s}
+.rows li.hot{background:rgba(159,180,200,.09)}
+.rows .r{font:400 11.5px/1.6 var(--mono);color:var(--faint);white-space:nowrap}
+.rows .l small{display:block;color:var(--mute);font-size:12.5px}
+.links{list-style:none;margin:8px 0 0;padding:0}
+.links a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;transition:color .2s}
+.links a:hover{color:var(--gold)}
+.links a span{font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--faint)}
+.links a.pri{font-size:17px}
+
+/* long form */
+main{position:relative;z-index:5;background:var(--bg)}
+.sec{max-width:1180px;margin:0 auto;padding:clamp(72px,9vw,120px) clamp(20px,4vw,64px) 0;display:grid;grid-template-columns:260px 1fr;gap:clamp(24px,4vw,64px)}
+.sec-h{align-self:start;position:sticky;top:calc(var(--navh) + 24px)}
+.sec-h .num{display:flex;align-items:center;gap:10px;color:var(--faint);margin:0 0 14px}
+.sec-h .num i{font-style:normal;color:var(--c,var(--faint))}
+.sec-h h2{font-weight:400;font-size:clamp(26px,2.5vw,32px);letter-spacing:-.018em;line-height:1.12;margin:0}
+.sec-b{border-top:1px solid var(--line);padding-top:26px;min-width:0}
+.plate{margin:22px 0 0;max-width:260px}
+.plate button{all:unset;cursor:zoom-in;display:block;width:100%;position:relative;border:1px solid var(--line2);line-height:0;background:#0e0d14}
+.plate button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.plate button:after{content:"";position:absolute;left:-1px;top:-1px;width:22px;height:2px;background:var(--c)}
+.plate canvas{width:100%;height:auto;display:block}
+.plate figcaption{font:400 10.5px/1.5 var(--mono);color:var(--faint);margin-top:8px;letter-spacing:.04em}
+.plate figcaption b{color:var(--c);font-weight:500}
+.about{display:grid;grid-template-columns:1fr 160px;gap:clamp(24px,4vw,56px);align-items:start}
+.about p{margin:0 0 16px;font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--ink2)}
+.about p:first-child{color:var(--ink)}
+.portrait{margin:0}
+.portrait img{width:160px;height:160px;object-fit:cover;display:block;border-radius:2px;filter:saturate(.85)}
+.portrait figcaption{font:400 10.5px/1.4 var(--mono);color:var(--faint);margin-top:8px;letter-spacing:.04em}
+.ints{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.ints li{display:grid;grid-template-columns:22px 1fr;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.ints li span{font:500 11px/1 var(--mono);color:var(--c)}
+.sub{color:var(--faint);margin:34px 0 10px}
+.entry{display:grid;grid-template-columns:1fr 200px;gap:10px 36px;padding:0 0 32px;margin:0 0 32px;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0;margin-bottom:0}
+.entry .lab{display:flex;gap:12px;align-items:center;margin:0 0 10px;color:var(--faint);font-size:11px}
+.entry .lab b{color:var(--c);font-weight:500}
+.entry h3{font-size:20px;font-weight:500;letter-spacing:-.01em;margin:0 0 4px;line-height:1.3}
+.entry .who{font-size:14px;color:var(--mute);margin:0 0 12px}
+.entry p{margin:0;color:var(--ink2);font-size:15.5px}
+.entry .plate{margin:4px 0 0;max-width:none}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.lead{font-size:17px;color:var(--ink2);margin:0 0 6px;max-width:58ch}
+.skills{display:grid;grid-template-columns:160px 1fr;gap:0 28px;margin:0}
+.skills dt,.skills dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.skills dt{font:500 11.5px/1.7 var(--mono);color:var(--mute);letter-spacing:.04em}
+.skills dd{font-size:15px;color:var(--ink2)}
+.skills dt:first-of-type,.skills dd:first-of-type,.sec-b>.rows>li:first-child{border-top:0;padding-top:0}
+.cbig{font-size:clamp(24px,3vw,38px);font-weight:300;letter-spacing:-.018em;line-height:1.2;margin:0 0 6px}
+.cbig a{text-decoration:none;border-bottom:1px solid var(--line2);transition:border-color .2s,color .2s}
+.cbig a:hover{color:var(--gold);border-color:var(--gold)}
+.calt{font-size:17px;color:var(--ink2);margin:0 0 28px}
+.calt a{text-decoration:none;border-bottom:1px solid var(--line2)}
+.calt a:hover{color:var(--gold)}
+.foot{max-width:1180px;margin:0 auto;padding:clamp(72px,9vw,110px) clamp(20px,4vw,64px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;font:400 11px/1.6 var(--mono);color:var(--faint)}
+.foot .fl{display:flex;flex-direction:column;gap:2px}.foot>span{max-width:64ch}
+.rows a.r{text-decoration:none;transition:color .2s}.rows a.r:hover{color:var(--gold)}
+
+@media (max-width:1100px){.entry{grid-template-columns:1fr 160px}}
+@media (max-width:1240px){.inst .ill{display:none}}
+@media (max-width:1180px){.home .hd{display:none}}
+@media (min-width:761px) and (max-height:800px){
+  .eyebrow{margin-bottom:12px}h1{font-size:clamp(38px,4.3vw,56px);margin-bottom:12px}.tag{margin-bottom:18px;font-size:16.5px}.acts{margin-bottom:18px}
+  .key button{padding:6px 2px}.key .nm small{display:none}.hint{display:none}
+}
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+  .hero-grid{grid-template-columns:1fr;align-items:start;padding-top:calc(var(--navh) + 20px);gap:28px}
+  .die-slot{order:-1;width:min(100%,52svh)}
+  .intro{max-width:640px}
+}
+@media (max-width:900px){
+  .sec{grid-template-columns:1fr;gap:18px}.sec-h{position:static}
+  .plate{max-width:320px}
+  .entry{grid-template-columns:1fr}.entry .plate{max-width:320px;margin-top:14px}
+  .tgrid{grid-template-columns:1fr}.tgrid>div+div{margin-top:26px}
+}
+@media (max-width:760px){
+  :root{--navh:52px}
+  .nav ul{display:none}
+  .hero,.hero-grid{min-height:0}
+  .hero-grid{grid-template-columns:1fr;align-items:start;padding:calc(var(--navh) + 4px) 18px 30px;gap:6px}
+  .die-slot{order:-1;width:min(100%,50svh)}
+  .intro{max-width:none}
+  .eyebrow{margin-bottom:10px;font-size:10px}
+  h1{font-size:40px;margin-bottom:10px}
+  .tag{font-size:16.5px;margin-bottom:18px}
+  .acts{margin-bottom:22px}
+  .key{grid-template-columns:1fr 1fr;column-gap:14px}
+  .key .nm small{display:none}
+  .key button{padding:10px 2px}
+  .hint{display:none}
+  .inst{position:fixed;top:calc(var(--navh) + 8px);left:10px;right:auto;bottom:auto;height:26px;border:0;border-radius:999px;background:rgba(11,10,16,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:0 12px;gap:12px;opacity:0;transition:opacity .3s}
+  html.zoomed .inst{opacity:1}
+  .inst .xy,.inst .lbl,.inst .sp,.inst .ill{display:none}
+  .mini{position:fixed;top:calc(var(--navh) + 8px);bottom:auto;right:10px;width:64px;height:64px}
+  .tour{left:10px;right:10px;bottom:12px;transform:translateY(12px);flex-wrap:wrap;border-radius:14px;padding:8px 8px 6px;max-width:none}
+  html.touring .tour{transform:none}
+  html.touring.zoomed .tour{bottom:calc(var(--sheet-peek,46svh) + 8px)}
+  .tour .tc{order:-1;flex:1 0 100%;max-width:none;font-size:13px;padding:0 6px 4px}
+  #t-close{margin-left:auto}
+  .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:none;height:86svh;border-radius:14px 14px 0 0;border-bottom:0;transform:translateY(100%);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  html.zoomed .panel{transform:translateY(var(--sy,40svh))}
+  .panel.drag{transition:none}
+  .panel:before{display:none}
+  .grip{display:block;all:unset;box-sizing:border-box;display:flex;justify-content:center;align-items:center;width:100%;height:22px;cursor:grab;touch-action:none}
+  .grip:after{content:"";width:38px;height:4px;border-radius:2px;background:var(--line2)}
+  .ph{padding-top:4px;touch-action:none}
+  .panel h2{font-size:23px;margin-top:12px}
+  .pf .bn{display:none}
+  .about{grid-template-columns:1fr}.portrait{order:-1}.portrait img{width:96px;height:96px}
+  .ints{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}.skills dd{border-top:0;padding-top:0}
+  .rows li{flex-direction:column;gap:2px}.rows .r{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  .hero,.nav,.panel,.tour,.skip,.plate button{display:none!important}
+  body{background:#fff;color:#000}main{background:#fff}
+  .sec{display:block;padding-top:24px}.sec-h{position:static}
+  .sec-b,.rows li,.rd dt,.rd dd,.skills dt,.skills dd{border-color:#ccc}
+  .about p,.entry p,.lead,.skills dd,.calt{color:#222}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-go="top" aria-label="Moein Yousefinia, back to top"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" fill="none" stroke="#d6b36a" stroke-width="1.4" stroke-dasharray="2 1.6"/><rect x="6" y="6" width="5" height="4" fill="#d6b36a"/><rect x="12" y="6" width="4" height="4" fill="#5fb3ad"/><rect x="6" y="11" width="4" height="5" fill="#9b86d6"/><rect x="11" y="11" width="5" height="5" fill="#cf8a5e"/></svg>M.Y.</a>
+  <div class="navr"><nav aria-label="Sections"><ul>
+    <li><a href="#about" data-go="about">About</a></li>
+    <li><a href="#research" data-go="research">Research</a></li>
+    <li><a href="#projects" data-go="projects">Projects</a></li>
+    <li><a href="#teaching" data-go="teaching">Teaching</a></li>
+    <li><a href="#contact" data-go="contact">Contact</a></li>
+  </ul></nav>
+  <a class="home" href="../../" title="Back to the main site"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="hl">Main site</span><span class="hd">moein-yoo.github.io</span></a></div>
+</header>
+
+<section class="hero" id="top" aria-label="Introduction and interactive die">
+  <canvas id="die" tabindex="-1" role="img" aria-label="Illustrative concept die with six functional blocks: RF front-end, device test structures, standard-cell logic, analog core, memory array and the I/O pad ring. Use the block key, the guided tour or the sections below to explore it."></canvas>
+  <div class="fx" aria-hidden="true"><div class="film" id="film"></div><div class="vig"></div></div>
+  <div class="hero-grid">
+    <div class="intro" id="intro">
+      <p class="eyebrow k"><b>EE</b> · Sharif University of Technology</p>
+      <h1>Moein Yousefinia</h1>
+      <p class="tag">RF and analog circuits, semiconductor devices, and what happens to them when they get very cold.</p>
+      <div class="acts">
+        <button class="btn pri" type="button" id="tour-start"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6L11.4 7z" fill="currentColor"/></svg>Guided tour</button>
+        <a class="btn ghost" href="mailto:moein.yoo@gmail.com"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="3" width="11" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m2 3.6 5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>moein.yoo@gmail.com</a>
+      </div>
+      <p class="key-h k" id="key-h"><span>Die key</span><span>click to zoom</span></p>
+      <ul class="key" id="key" aria-labelledby="key-h"></ul>
+      <p class="hint">Hover the die, click a block to zoom in, click again to go deeper. <span aria-hidden="true">Esc</span> steps back out.</p>
+    </div>
+    <div class="die-slot" id="slot" aria-hidden="true"></div>
+  </div>
+  <div class="htag" id="htag" aria-hidden="true"></div>
+  <button class="mini" id="mini" type="button" inert aria-label="Minimap: jump to the block under the pointer"><canvas id="minic" width="224" height="224"></canvas></button>
+  <div class="inst" aria-hidden="true"><span class="obj" id="obj">5×</span><span class="sb"><span class="bar" id="bar"></span><span id="bartx">500 µm</span></span><span class="xy" id="xy">X —  Y —</span><span class="sp"></span><span class="lbl">MY-2027 · 65 nm (concept) · 2.0 × 2.0 mm nominal</span><span class="ill">illustrative layout, features not to 65-nm scale</span></div>
+</section>
+
+<div class="tour" id="tour" role="region" aria-label="Guided tour" inert>
+  <button type="button" id="t-prev" aria-label="Previous stop"><svg viewBox="0 0 14 14"><path d="M9 2.5 4.5 7 9 11.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <button type="button" id="t-play" aria-label="Pause tour"><svg viewBox="0 0 14 14" id="t-ico"><path d="M4 2.5h2v9H4zM8 2.5h2v9H8z" fill="currentColor"/></svg></button>
+  <button type="button" id="t-next" aria-label="Next stop"><svg viewBox="0 0 14 14"><path d="M5 2.5 9.5 7 5 11.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <div class="tc" aria-live="polite"><b id="t-n">1 / 9</b><span id="t-cap"></span></div>
+  <button type="button" id="t-close" aria-label="End tour"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</div>
+
+<aside class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="p-title" aria-hidden="true" inert>
+  <button class="grip" id="grip" type="button" aria-label="Expand or collapse panel"></button>
+  <div class="ph" id="ph">
+    <div class="crumbs"><ol id="crumbs" aria-label="Location on the die"></ol><button class="x" id="p-x" type="button">Zoom out <kbd>Esc</kbd></button></div>
+    <h2 id="p-title" tabindex="-1"></h2>
+    <p class="pmeta" id="p-meta"></p>
+  </div>
+  <div class="pb" id="p-body"></div>
+  <div class="pf"><button type="button" id="p-prev"></button><a href="#research" id="p-full">Read in full ↓</a><button type="button" id="p-next"></button></div>
+</aside>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<main id="main">
+  <section class="sec" id="about" aria-labelledby="h-about">
+    <div class="sec-h"><p class="num k">01</p><h2 id="h-about">About</h2></div>
+    <div class="sec-b">
+      <div class="about">
+        <div>
+          <p>I am a fourth-year Electrical Engineering student at Sharif University of Technology. I work where device physics meets circuit design: how transistors behave, and how to build RF and analog circuits on top of them.</p>
+          <p>My current research looks at MOSFETs at cryogenic temperatures, with the long-term aim of reliable RF and mixed-signal interfaces for quantum systems. Alongside it I have worked on antennas and phased arrays, on nonconvex optimization, and on graph signal processing.</p>
+        </div>
+        <figure class="portrait"><img src="../../assets/images/profile.jpg" width="160" height="160" alt="Portrait of Moein Yousefinia, seated, wearing glasses and a beige shirt." loading="lazy" decoding="async"><figcaption>Tehran, Iran</figcaption></figure>
+      </div>
+      <p class="sub k">Research interests</p>
+      <ul class="ints">
+        <li style="--c:var(--gold)"><span>A</span>RF / mmWave circuits and phased arrays</li>
+        <li style="--c:var(--teal)"><span>B</span>Cryogenic RF and quantum interfaces</li>
+        <li style="--c:var(--teal)"><span>B</span>Semiconductor physics and nanoelectronics</li>
+        <li style="--c:var(--copper)"><span>D</span>Analog and mixed-signal ICs</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="research" aria-labelledby="h-research">
+    <div class="sec-h"><p class="num k">02 <i>· B C A</i></p><h2 id="h-research">Research experience</h2><figure class="plate" style="--c:var(--teal)"><button type="button" data-node="cryo" aria-label="View device test structures on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>B</b> · device test structures · illustrative</figcaption></figure></div>
+    <div class="sec-b">
+      <article class="entry" id="r-cryo" style="--c:var(--teal)">
+        <div><p class="lab k"><b>B1</b><span>B.Sc. thesis · Oct 2026 – present</span></p><h3>Cryogenic CMOS device modeling and RF circuit design</h3>
+        <p class="who">Sharif University of Technology · Prof. Mohammad Fakharzadeh</p>
+        <p>Investigating temperature-dependent MOSFET physics in a 65-nm technology: carrier mobility, threshold-voltage shift, subthreshold conduction and small-signal behavior at cryogenic temperatures (77 K and potentially 4 K).</p>
+        <ul class="chips"><li>65 nm CMOS</li><li>77 K / 4 K</li><li>device physics</li><li>compact modeling</li></ul></div>
+        <figure class="plate" style="--c:var(--teal)"><button type="button" data-node="cryo/temps" aria-label="View transistor array on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>B1</b> · transistor array · illustrative</figcaption></figure>
+      </article>
+      <article class="entry" id="r-dipole" style="--c:var(--gold)">
+        <div><p class="lab k"><b>A2</b><span>Research · Feb 2026 – present</span></p><h3>28-GHz printed dipole antenna for 5G</h3>
+        <p class="who">Sharif University of Technology · Prof. Mohammad Fakharzadeh</p>
+        <p>Designing and optimizing a 28-GHz printed dipole antenna in Ansys HFSS: impedance bandwidth, matching and radiation pattern.</p>
+        <ul class="chips"><li>HFSS</li><li>28 GHz</li><li>antennas</li><li>mmWave</li></ul></div>
+        <figure class="plate" style="--c:var(--gold)"><button type="button" data-node="rf/dipole" aria-label="View dipole macro on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>A2</b> · dipole macro · illustrative</figcaption></figure>
+      </article>
+      <article class="entry" id="r-graph" style="--c:var(--violet)">
+        <div><p class="lab k"><b>C1</b><span>Research internship (on site) · Mar – Sep 2026</span></p><h3>Time-vertex graph signal forecasting</h3>
+        <p class="who">Middle East Technical University, Ankara · Prof. Elif Vural</p>
+        <p>Studied classical and learning-based forecasting of signals on graphs that evolve in time, and how forecasting methods transfer from one graph to another.</p>
+        <ul class="chips"><li>graph signal processing</li><li>forecasting</li><li>Python</li></ul></div>
+        <figure class="plate" style="--c:var(--violet)"><button type="button" data-node="dsp/graph" aria-label="View time-vertex graph macro on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>C1</b> · time-vertex graph macro · illustrative</figcaption></figure>
+      </article>
+      <article class="entry" id="r-opt" style="--c:var(--violet)">
+        <div><p class="lab k"><b>C2</b><span>Research · Oct 2025 – present</span></p><h3>(Non)convex optimization</h3>
+        <p class="who">Signal Processing and Multimedia Lab, Sharif University of Technology · Prof. Arash Amini</p>
+        <p>Analyzing nonconvex optimization problems and developing solution methods; implementing QCQP solvers with semidefinite relaxation and majorization–minimization in MATLAB/CVX.</p>
+        <ul class="chips"><li>QCQP</li><li>SDP relaxation</li><li>MM</li><li>MATLAB / CVX</li></ul></div>
+        <figure class="plate" style="--c:var(--violet)"><button type="button" data-node="dsp/opt" aria-label="View matrix engine macro on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>C2</b> · matrix engine macro · illustrative</figcaption></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="projects" aria-labelledby="h-projects">
+    <div class="sec-h"><p class="num k">03 <i>· D A</i></p><h2 id="h-projects">Selected projects</h2><figure class="plate" style="--c:var(--copper)"><button type="button" data-node="analog" aria-label="View analog core on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>D</b> · analog core · illustrative</figcaption></figure></div>
+    <div class="sec-b">
+      <article class="entry" id="p-opamp" style="--c:var(--copper)">
+        <div><p class="lab k"><b>D1</b><span>Spring 2026</span></p><h3>Two-stage CMOS operational amplifier</h3>
+        <p class="who">TSMC 180 nm · Keysight ADS · 1.8 V</p>
+        <p>Designed a two-stage op-amp and compared three compensation schemes; 1-pF Miller compensation with a 2.6-kΩ nulling resistor gave the best phase margin. Verified unity-gain and gain-of-10 operation, capacitive-load stability and slew rate.</p>
+        <dl class="rd"><dt>DC gain</dt><dd>60.5 dB</dd><dt>Phase margin</dt><dd>61.9°</dd><dt>Unity-gain frequency</dt><dd>436.5 MHz</dd><dt>Output swing</dt><dd>1.741 Vpp</dd><dt>Slew rate</dt><dd>≈ 42 V/µs</dd><dt>DC power</dt><dd>4.66 µW</dd></dl>
+        <a class="gh" href="https://github.com/moein-yoo/CMOS-OpAmp-Design-ADS" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-.5-2.7-.9-.1-.2-.5-.9-.8-1.1-.3-.2-.7-.5 0-.5.6 0 1.1.6 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.7 4 .3.3.5.7.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0016 8c0-4.4-3.6-8-8-8z"/></svg> CMOS-OpAmp-Design-ADS ↗</a></div>
+        <figure class="plate" style="--c:var(--copper)"><button type="button" data-node="analog/opamp" aria-label="View two-stage op-amp layout on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>D1</b> · two-stage op-amp layout · illustrative</figcaption></figure>
+      </article>
+      <article class="entry" id="p-array" style="--c:var(--gold)">
+        <div><p class="lab k"><b>A1</b><span>Spring 2026</span></p><h3>10.5-GHz eight-element phased array</h3>
+        <p class="who">HFSS · ADS · RT/duroid 5880</p>
+        <p>Co-designed an eight-element circularly polarized array with a 1:8 Wilkinson feed and phase shifters; simulated beam steering through progressive phase shifts.</p>
+        <dl class="rd"><dt>Elements</dt><dd>8</dd><dt>Frequency</dt><dd>10.5 GHz</dd><dt>Peak gain</dt><dd>14.06 dBi</dd><dt>Active matching</dt><dd>below −10 dB</dd><dt>Beam steering</dt><dd>≈ ±18° and ±37°</dd></dl>
+        <a class="gh" href="https://github.com/moein-yoo/10.5GHz-Phased-Array-Design" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-.5-2.7-.9-.1-.2-.5-.9-.8-1.1-.3-.2-.7-.5 0-.5.6 0 1.1.6 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.7 4 .3.3.5.7.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0016 8c0-4.4-3.6-8-8-8z"/></svg> 10.5GHz-Phased-Array-Design ↗</a></div>
+        <figure class="plate" style="--c:var(--gold)"><button type="button" data-node="rf/array" aria-label="View 8-element array macro on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>A1</b> · 8-element array macro · illustrative</figcaption></figure>
+      </article>
+      <article class="entry" id="p-diff" style="--c:var(--copper)">
+        <div><p class="lab k"><b>D2</b><span>Spring 2025</span></p><h3>MOS differential and power amplifier</h3>
+        <p class="who">LTspice</p>
+        <p>MOS differential stages with current-mirror biasing and a feedback-stabilized complementary BJT class-B output stage.</p>
+        <dl class="rd"><dt>Gain</dt><dd>≈ 2 V/V into 100 Ω</dd><dt>Output swing</dt><dd>16.5 Vpp</dd><dt>THD</dt><dd>0.04 %</dd><dt>Quiescent power</dt><dd>54 mW</dd></dl>
+        <a class="gh" href="https://github.com/moein-yoo/ElectronicsII_Project" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-.5-2.7-.9-.1-.2-.5-.9-.8-1.1-.3-.2-.7-.5 0-.5.6 0 1.1.6 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.7 4 .3.3.5.7.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0016 8c0-4.4-3.6-8-8-8z"/></svg> ElectronicsII_Project ↗</a></div>
+        <figure class="plate" style="--c:var(--copper)"><button type="button" data-node="analog/amp" aria-label="View differential + class-B stage on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>D2</b> · differential + class-B stage · illustrative</figcaption></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="teaching" aria-labelledby="h-teaching" style="--c:var(--steel)">
+    <div class="sec-h"><p class="num k">04 <i>· E</i></p><h2 id="h-teaching">Teaching</h2><figure class="plate" style="--c:var(--steel)"><button type="button" data-node="sram" aria-label="View memory array on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>E</b> · memory array · illustrative</figcaption></figure></div>
+    <div class="sec-b">
+      <p class="lead">13 course offerings at Sharif since Fall 2024, including head TA of Electronics I and II.</p>
+      <div class="tgrid">
+        <div><p class="sub k">E1 · Head teaching assistant</p><ul class="rows" id="list-head"></ul></div>
+        <div><p class="sub k">E2 · Teaching assistant</p><ul class="rows" id="list-ta"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="honors" aria-labelledby="h-honors">
+    <div class="sec-h"><p class="num k">05</p><h2 id="h-honors">Honors</h2></div>
+    <div class="sec-b"><ul class="rows">
+      <li><span class="l">4th nationwide, Iranian University Entrance Examination<small>among about 150,000 applicants</small></span><span class="r">2023</span></li>
+      <li><span class="l">Gold Medal, Singapore and Asian Schools Math Olympiad (SASMO)</span><span class="r">2019</span></li>
+      <li><span class="l">Bronze Medal, International Junior Math Olympiad (IJMO), Malaysia</span><span class="r">2019</span></li>
+    </ul></div>
+  </section>
+
+  <section class="sec" id="education" aria-labelledby="h-education">
+    <div class="sec-h"><p class="num k">06</p><h2 id="h-education">Education</h2></div>
+    <div class="sec-b"><ul class="rows">
+      <li><span class="l">B.Sc. Electrical Engineering<small>Sharif University of Technology · GPA 19.26 / 20</small></span><span class="r">Sep 2023 – present</span></li>
+      <li><span class="l">High school diploma, Mathematics<small>Allameh Helli School (NODET / SAMPAD) · GPA 19.68 / 20</small></span><span class="r">Sep 2020 – Jul 2023</span></li>
+    </ul></div>
+  </section>
+
+  <section class="sec" id="courses" aria-labelledby="h-courses">
+    <div class="sec-h"><p class="num k">07</p><h2 id="h-courses">Courses</h2></div>
+    <div class="sec-b tgrid">
+      <div><p class="sub k" style="margin-top:0">Graduate level</p><ul class="rows">
+        <li><span class="l">Phased Array Systems</span><span class="r">in progress</span></li>
+        <li><span class="l">CMOS Circuit Design</span><span class="r">in progress</span></li>
+        <li><span class="l">Advanced Solid-State Physics</span><span class="r">in progress</span></li>
+        <li><span class="l">Quantum Electronics</span><span class="r">auditing, Fall 2026</span></li>
+        <li><span class="l">Graph Signal Processing</span><span class="r"></span></li>
+        <li><span class="l">Neuroscience</span><span class="r"></span></li>
+      </ul></div>
+      <div><p class="sub k" style="margin-top:0">Core</p><ul class="chips" style="margin-top:0">
+        <li>Electronics I</li><li>Electronics II</li><li>Analog Electronics (III)</li><li>Principles of Solid-State Devices</li><li>Fields and Waves</li><li>Signals and Systems</li><li>Engineering Mathematics</li><li>Computer Architecture</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="toolkit" aria-labelledby="h-toolkit">
+    <div class="sec-h"><p class="num k">08</p><h2 id="h-toolkit">Toolkit &amp; languages</h2></div>
+    <div class="sec-b"><dl class="skills">
+      <dt>Analog / RF</dt><dd>Keysight ADS, Ansys HFSS, LTspice, PSpice, COMSOL; biasing, small-signal analysis, feedback, compensation, noise; S-parameters, antenna arrays</dd>
+      <dt>Digital / embedded</dt><dd>Verilog, ModelSim, Vivado, MPLAB X, MIPS assembly</dd>
+      <dt>Programming</dt><dd>MATLAB, Python, C / C++, Java, Git, LaTeX</dd>
+      <dt>Methods</dt><dd>Signal processing, convex optimization</dd>
+      <dt>Languages</dt><dd>Turkish (native) · Persian (native) · English (professional working proficiency)</dd>
+    </dl></div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="h-contact" style="--c:var(--pale)">
+    <div class="sec-h"><p class="num k">09 <i>· F</i></p><h2 id="h-contact">Contact</h2><figure class="plate" style="--c:var(--pale)"><button type="button" data-node="pads" aria-label="View I/O pad ring on the die"><canvas width="520" height="320" aria-hidden="true"></canvas></button><figcaption><b>F</b> · I/O pad ring · illustrative</figcaption></figure></div>
+    <div class="sec-b">
+      <p class="cbig"><a href="mailto:moein.yoo@gmail.com">moein.yoo@gmail.com</a></p>
+      <p class="calt">or <a href="mailto:moein.yoo84@sharif.edu">moein.yoo84@sharif.edu</a></p>
+      <ul class="rows">
+        <li><span class="l">GitHub</span><a class="r" href="https://github.com/moein-yoo" target="_blank" rel="noopener">github.com/moein-yoo ↗</a></li>
+        <li><span class="l">LinkedIn</span><a class="r" href="https://www.linkedin.com/in/moein-yousefinia-335269284" target="_blank" rel="noopener">linkedin.com/in/moein-yousefinia ↗</a></li>
+        <li><span class="l">CV</span><span class="r">available on request</span></li>
+        <li><span class="l">Location</span><span class="r">Tehran, Iran</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="fl"><span>© Moein Yousefinia · Updated December 2026</span><span>This is an alternate, playful view of my <a href="../../">main site</a>.</span></div><span>Die artwork: procedural illustration of a concept die (2.0 × 2.0 mm nominal), not a fabricated or measured chip. Features are drawn enlarged, not to 65-nm scale; antenna macros are symbolic.</span></footer>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),root=document.documentElement;
+const MQ=matchMedia('(prefers-reduced-motion: reduce)'),MM=matchMedia('(max-width: 760px)');
+let reduce=MQ.matches,mob=MM.matches;
+try{MQ.addEventListener('change',e=>{reduce=e.matches})}catch(e){}
+const GHI='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-.5-2.7-.9-.1-.2-.5-.9-.8-1.1-.3-.2-.7-.5 0-.5.6 0 1.1.6 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.7 4 .3.3.5.7.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0016 8c0-4.4-3.6-8-8-8z"/></svg>';
+const chips=a=>'<ul class="chips">'+a.map(c=>'<li>'+c+'</li>').join('')+'</ul>';
+const rd=a=>'<dl class="rd">'+a.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>';
+const gh=(u,n)=>'<a class="gh" href="'+u+'" target="_blank" rel="noopener">'+GHI+n+' ↗</a>';
+const P=(t,cl)=>'<p'+(cl?' class="'+cl+'"':'')+'>'+t+'</p>';
+
+/* ---------- content (from content.json) ---------- */
+const ROWS=[
+ ['Electronics I','Head Teaching Assistant','Fall 2025'],['Electronics II','Head Teaching Assistant','Spring 2026'],
+ ['Object-Oriented Programming','Project Head TA','Spring 2025'],['Basic Programming','Project Head TA','Fall 2024'],
+ ['Communication Systems','Teaching Assistant','Fall 2026'],['Principles of Solid-State Devices','Teaching Assistant','Fall 2026'],
+ ['Electronics II','Teaching Assistant','Fall 2025'],['Electronics I','Teaching Assistant','Spring 2025'],
+ ['Engineering Mathematics','Teaching Assistant','Fall 2025, Spring 2026'],['Engineering Probability and Statistics','Teaching Assistant','Fall 2025, Spring 2026'],
+ ['Logic Circuits (Digital Systems I)','Teaching Assistant','Fall 2025'],['Electrical Circuits and Laboratory','Teaching Assistant','Spring 2025'],
+ ['Fundamentals of Electrical and Electronic Circuits','Teaching Assistant','Fall 2024']];
+const PADS=[
+ {lab:'GMAIL',href:'mailto:moein.yoo@gmail.com',t:'moein.yoo@gmail.com',n:'Email (preferred)'},
+ {lab:'SHARIF',href:'mailto:moein.yoo84@sharif.edu',t:'moein.yoo84@sharif.edu',n:'University email'},
+ {lab:'GITHUB',href:'https://github.com/moein-yoo',t:'github.com/moein-yoo',n:'GitHub'},
+ {lab:'LINKEDIN',href:'https://www.linkedin.com/in/moein-yousefinia-335269284',t:'linkedin.com/in/moein-yousefinia',n:'LinkedIn'}];
+const rowList=(a,b)=>'<ul class="rows">'+ROWS.slice(a,b).map((r,i)=>'<li data-row="'+(a+i)+'"><span class="l">'+r[0]+(r[1].startsWith('Project')?'<small>'+r[1]+'</small>':'')+'</span><span class="r">'+r[2]+'</span></li>').join('')+'</ul>';
+const padList=()=>'<ul class="links">'+PADS.map((p,i)=>'<li><a'+(i===0?' class="pri"':'')+' href="'+p.href+'"'+(p.href.startsWith('http')?' target="_blank" rel="noopener"':'')+' data-pad="'+i+'">'+p.t+'<span>'+p.lab+'</span></a></li>').join('')+'</ul>';
+
+const BL=[
+{k:'rf',id:'A',name:'RF front-end',sub:'Antennas and phased arrays',c:'#d6b36a',r:[110,110,390,320],full:'p-array',
+ lede:'Two antenna macros: my work on RF and mmWave, from a single printed dipole to a steerable array.',
+ note:'The antennas themselves are board-level designs simulated in HFSS; on this die they are drawn as symbolic macros.',
+ ch:[
+ {k:'array',id:'A1',name:'10.5-GHz eight-element phased array',sh:'Phased array',one:'Wilkinson-fed, circularly polarized',r:[122,122,366,196],full:'p-array',meta:'Project · HFSS · ADS · RT/duroid 5880 · Spring 2026',
+  html:P('Co-designed an eight-element circularly polarized array with a 1:8 Wilkinson feed and phase shifters; simulated beam steering through progressive phase shifts.','lede')+rd([['Elements','8'],['Frequency','10.5 GHz'],['Peak gain','14.06 dBi'],['Active matching','below −10 dB'],['Beam steering','≈ ±18° and ±37°']])+gh('https://github.com/moein-yoo/10.5GHz-Phased-Array-Design','10.5GHz-Phased-Array-Design')+P('Macro drawn as eight truncated-corner patches, eight phase shifters and a three-level Wilkinson tree. Symbolic, not to scale.','note')},
+ {k:'dipole',id:'A2',name:'28-GHz printed dipole antenna for 5G',sh:'Printed dipole',one:'Research with Prof. Fakharzadeh',r:[122,330,190,88],full:'r-dipole',meta:'Research · Sharif University of Technology · Prof. Mohammad Fakharzadeh · Feb 2026 – present',
+  html:P('Designing and optimizing a 28-GHz printed dipole antenna in Ansys HFSS: impedance bandwidth, matching and radiation pattern.','lede')+chips(['HFSS','28 GHz','antennas','mmWave'])+P('Macro drawn as two dipole arms over a truncated ground with a parallel-strip feed. Symbolic, not to scale.','note')}]},
+{k:'cryo',id:'B',name:'Device test structures',sub:'Cryogenic CMOS, my thesis',c:'#5fb3ad',r:[515,110,375,320],full:'r-cryo',
+ lede:'Where my B.Sc. thesis lives: transistors you characterize warm and cold, and the RF frames you need to measure them at frequency.',
+ ch:[
+ {k:'temps',id:'B1',name:'Cryogenic CMOS device modeling and RF circuit design',sh:'Transistor array',one:'Same structures at 300 K, 77 K, 4 K',r:[525,120,355,220],full:'r-cryo',meta:'B.Sc. thesis · Sharif University of Technology · Prof. Mohammad Fakharzadeh · Oct 2026 – present',
+  html:P('Investigating temperature-dependent MOSFET physics in a 65-nm technology: carrier mobility, threshold-voltage shift, subthreshold conduction and small-signal behavior at cryogenic temperatures (77 K and potentially 4 K).','lede')+chips(['65 nm CMOS','77 K / 4 K','device physics','compact modeling'])+P('The three identical arrays stand for the same transistors seen at 300 K, 77 K and potentially 4 K. Illustrative layout.','note')},
+ {k:'rf',id:'B2',name:'Toward cryogenic RF and quantum interfaces',sh:'RF test frames',one:'Where the device work is heading',r:[525,350,355,72],full:'about',meta:'Research interests',
+  html:P('My current research looks at MOSFETs at cryogenic temperatures, with the long-term aim of reliable RF and mixed-signal interfaces for quantum systems.','lede')+chips(['Cryogenic RF and quantum interfaces','Semiconductor physics and nanoelectronics'])+P('Drawn as ground–signal–ground probe frames: a device under test, an open and a short. Illustrative layout.','note')}]},
+{k:'dsp',id:'C',name:'Standard-cell logic',sub:'Signal processing and optimization',c:'#9b86d6',r:[110,445,450,445],full:'r-graph',
+ lede:'A sea of standard cells under a power grid, with two hard macros: the mathematical side of my work.',
+ ch:[
+ {k:'graph',id:'C1',name:'Time-vertex graph signal forecasting',sh:'Graph forecasting',one:'Internship at METU, Ankara',r:[128,463,200,172],full:'r-graph',meta:'Research internship (on site) · Middle East Technical University, Ankara · Prof. Elif Vural · Mar – Sep 2026',
+  html:P('Studied classical and learning-based forecasting of signals on graphs that evolve in time, and how forecasting methods transfer from one graph to another.','lede')+chips(['graph signal processing','forecasting','Python'])+P('Macro drawn as one graph at three time steps, joined by temporal links. Illustrative.','note')},
+ {k:'opt',id:'C2',name:'(Non)convex optimization',sh:'Nonconvex optimization',one:'SPM Lab, Sharif',r:[342,700,200,172],full:'r-opt',meta:'Signal Processing and Multimedia Lab, Sharif University of Technology · Prof. Arash Amini · Oct 2025 – present',
+  html:P('Analyzing nonconvex optimization problems and developing solution methods; implementing QCQP solvers with semidefinite relaxation and majorization–minimization in MATLAB/CVX.','lede')+chips(['QCQP','SDP relaxation','MM','MATLAB / CVX'])+P('Macro drawn as a matrix engine with a symmetric diagonal. Illustrative.','note')}]},
+{k:'analog',id:'D',name:'Analog core',sub:'Amplifiers and compensation',c:'#cf8a5e',r:[575,445,315,215],full:'p-opamp',
+ lede:'Two amplifier macros drawn as layout: a two-stage op-amp with its Miller capacitor and nulling resistor, and a differential stage driving a complementary class-B output.',
+ ch:[
+ {k:'opamp',id:'D1',name:'Two-stage CMOS operational amplifier',sh:'Two-stage op-amp',one:'Miller compensation, 61.9° PM',r:[583,453,178,199],full:'p-opamp',meta:'Project · TSMC 180 nm · Keysight ADS · 1.8 V · Spring 2026',
+  html:P('Designed a two-stage op-amp and compared three compensation schemes; 1-pF Miller compensation with a 2.6-kΩ nulling resistor gave the best phase margin. Verified unity-gain and gain-of-10 operation, capacitive-load stability and slew rate.','lede')+rd([['DC gain','60.5 dB'],['Phase margin','61.9°'],['Unity-gain frequency','436.5 MHz'],['Output swing','1.741 Vpp'],['Slew rate','≈ 42 V/µs'],['DC power','4.66 µW']])+gh('https://github.com/moein-yoo/CMOS-OpAmp-Design-ADS','CMOS-OpAmp-Design-ADS')+P('Layout sketch: input pair, mirror load, second stage, CC and RZ. Illustrative, not the actual design.','note')},
+ {k:'amp',id:'D2',name:'MOS differential and power amplifier',sh:'Differential + class-B',one:'Complementary BJT output',r:[769,453,113,199],full:'p-diff',meta:'Project · LTspice · Spring 2025',
+  html:P('MOS differential stages with current-mirror biasing and a feedback-stabilized complementary BJT class-B output stage.','lede')+rd([['Gain','≈ 2 V/V into 100 Ω'],['Output swing','16.5 Vpp'],['THD','0.04 %'],['Quiescent power','54 mW']])+gh('https://github.com/moein-yoo/ElectronicsII_Project','ElectronicsII_Project')+P('Drawn as a small differential pair above NPN and PNP output devices. Illustrative.','note')}]},
+{k:'sram',id:'E',name:'Memory array',sub:'Teaching',c:'#9fb4c8',r:[575,675,315,215],full:'teaching',
+ lede:'One word line per course offering: 13 at Sharif since Fall 2024, including head TA of Electronics I and II. Hover a row on the die or in the list.',
+ ch:[
+ {k:'head',id:'E1',name:'Head teaching assistant',sh:'Head TA bank',one:'4 offerings',r:[583,683,118,172],full:'teaching',meta:'Bank E1 · 4 word lines',html:P('Head TA of Electronics I and II, and project head TA of two programming courses.','lede')+rowList(0,4)},
+ {k:'ta',id:'E2',name:'Teaching assistant',sh:'TA bank',one:'9 offerings',r:[748,683,134,172],full:'teaching',meta:'Bank E2 · 9 word lines',html:P('Courses from circuits and electronics to communication systems, solid-state devices, mathematics and probability.','lede')+rowList(4,13)}]},
+{k:'pads',id:'F',name:'I/O pad ring',sub:'Contact',c:'#e6d9b8',r:null,z:[560,600,440,400],full:'contact',
+ lede:'Four pads are bonded out. Click one on the die, or use the list.',ch:[],
+ extra:()=>padList()+P('Tehran, Iran · CV available on request','note')}
+];
+const NODE={};
+BL.forEach(b=>{b.path=b.k;b.depth=1;NODE[b.k]=b;b.ch.forEach(c=>{c.parent=b;c.c=b.c;c.path=b.k+'/'+c.k;c.depth=2;NODE[c.path]=c})});
+const TOUR=[
+ ['','A concept die with six blocks, one for each part of my work. Illustrative layout, not a fabricated chip.'],
+ ['rf','A · RF front-end: antennas and phased arrays.'],
+ ['rf/array','A1 · An eight-element, circularly polarized array at 10.5 GHz, steered by progressive phase shifts.'],
+ ['cryo','B · Device test structures for my thesis on cryogenic CMOS.'],
+ ['cryo/temps','B1 · Temperature-dependent MOSFET physics in 65-nm CMOS, at 77 K and potentially 4 K.'],
+ ['dsp','C · Signal processing and optimization, in standard cells.'],
+ ['analog/opamp','D1 · A two-stage op-amp: 60.5 dB DC gain and 61.9° phase margin.'],
+ ['sram','E · Teaching: 13 course offerings, one word line each.'],
+ ['pads','F · The pad ring. Gmail is the best way to reach me.']];
+
+/* ---------- 5×7 font for etched text ---------- */
+const FONT={"A":"01110100011000111111100011000110001","B":"11110100011000111110100011000111110","C":"01110100011000010000100001000101110","D":"11110100011000110001100011000111110","E":"11111100001000011110100001000011111","F":"11111100001000011110100001000010000","G":"01110100011000010111100011000101111","H":"10001100011000111111100011000110001","I":"01110001000010000100001000010001110","K":"10001100101010011000101001001010001","L":"10000100001000010000100001000011111","M":"10001110111010110101100011000110001","N":"10001100011100110101100111000110001","O":"01110100011000110001100011000101110","P":"11110100011000111110100001000010000","Q":"01110100011000110001101011001001101","R":"11110100011000111110101001001010001","S":"01111100001000001110000010000111110","T":"11111001000010000100001000010000100","U":"10001100011000110001100011000101110","W":"10001100011000110101101011010101010","Y":"10001100010101000100001000010000100","Z":"11111000010001000100010001000011111","0":"01110100011001110101110011000101110","1":"00100011000010000100001000010001110","2":"01110100010000100010001000100011111","3":"11111000100010000010000011000101110","4":"00010001100101010010111110001000010","5":"11111100001111000001000011000101110","6":"00110010001000011110100011000101110","7":"11111000010001000100010000100001000","8":"01110100011000101110100011000101110","9":"01110100011000101111000010001001100","-":"00000000000000011111000000000000000","+":"00000001000010011111001000010000000",".":"00000000000000000000000000110001100"," ":"00000000000000000000000000000000000"};
+
+/* ---------- die generation: seeded, die units 0..1000 = 2.0 mm nominal ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(2027),U=(a,b)=>a+(b-a)*R(),PK=a=>a[(R()*a.length)|0];
+const cv=$('#die'),ctx=cv.getContext('2d');
+const LY={},ORD=[];let MIPS=[];
+const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach((s,i)=>g.addColorStop(i/(st.length-1),s));return g};
+function L(n,fill,o){o=o||{};const l={n,p:new Path2D(),fill,a:o.a==null?1:o.a,lw:o.lw,st:o.st};LY[n]=l;ORD.push(l);return l}
+const rc=(n,x,y,w,h)=>LY[n].p.rect(x,y,w,h);
+function pl(n,pts,close){const p=LY[n].p;p.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)p.lineTo(pts[i][0],pts[i][1]);if(close)p.closePath()}
+const inB=(x,y,m)=>BL.some(b=>b.r&&x>b.r[0]-m&&x<b.r[0]+b.r[2]+m&&y>b.r[1]-m&&y<b.r[1]+b.r[3]+m);
+function txt(str,x,y,s,n){let cx=x;for(const ch of str){const g=FONT[ch]||FONT[' '];for(let i=0;i<35;i++)if(g[i]==='1')rc(n||'art',cx+(i%5)*s,y+((i/5)|0)*s,s*.88,s*.88);cx+=6*s}}
+const tw=(str,s)=>str.length*6*s-s;
+const ROWR=[],PADR=[];
+
+function gen(){
+ const c=ctx;
+ L('sub',lin(c,0,0,1000,1000,['#1b1729','#141b22','#1c1727']));
+ L('dfill','#3b3448',{a:.55});
+ L('bA',lin(c,110,110,500,430,['#10252a','#17303a','#132429']));
+ L('bB',lin(c,515,110,890,430,['#151a2b','#1c2233','#171b2a']));
+ L('bC',lin(c,110,445,560,890,['#141d1e','#1b2227','#191b26']));
+ L('bD',lin(c,575,445,890,660,['#1d1628','#251c31','#1c1726']));
+ L('bE',lin(c,575,675,890,890,['#121924','#18212c','#131a25']));
+ L('mac','#0f0e16',{a:.72});
+ L('pgs','#6a55a0',{a:.45});
+ L('decap','#211f30');L('io','#1a1925');
+ L('c1','#25343a');L('c2','#2a3037');L('c3','#2f2d3d');L('c4','#22292f');
+ L('diff','#2c6d70');L('poly','#7c64b9');L('cont','#0c0b11',{a:.85});
+ L('base','#6b4f9a',{a:.55});
+ L('m4','#7d6a4c',{a:.62});
+ L('m1','#a5653e',{a:.92});L('m2','#5a9a9c',{a:.85});L('m3','#b28f4e',{a:.8});
+ L('res','#4c86a6');
+ L('mim','#7a69a8');L('mimT','#cbb98c');
+ L('sram',null);
+ L('strap','#c9a65e',{a:.5});L('bus','#a98a52',{a:.75});
+ L('node','#e3c47e');
+ L('under',null,{st:'#b97240',lw:4.5});
+ L('spir',null,{st:lin(c,350,330,440,420,['#f2d692','#b48a43','#ecca82','#a68240']),lw:6});
+ L('ring',null,{st:'#dcc07c',lw:1.7});
+ L('feed',null,{st:'#d4b26c',lw:2.2});
+ L('feedT',null,{st:'#d9bd7a',lw:5});
+ L('gring',null,{st:'#9c8150',lw:4,a:.9});
+ L('patch',lin(c,120,140,490,180,['#eed38f','#b8914a','#e9cd88','#a98744']));
+ L('pad',lin(c,0,0,1000,1000,['#e4c98a','#b8954f','#dcc07c','#a98a4a']));
+ L('popen',lin(c,0,0,1000,1000,['#efe0b4','#cdb27a','#eadbae']),{a:.9});
+ L('scrub','#7d6538',{a:.75});
+ L('via','#f3e6bf',{a:.9});
+ L('art','#e3c98b');L('eng','#2a2434',{a:.9});
+ L('seal',null,{st:'#7b6a48',lw:2});L('seal2',null,{st:'#4e4636',lw:1.2});L('sealv','#8a7650',{a:.8});
+
+ for(let y=102;y<898;y+=6)for(let x=102;x<898;x+=6){
+  if(inB(x,y,2)||inB(x+3,y+3,2))continue;
+  if(x>498&&x<517&&y<432)continue; if(y>428&&y<447)continue;
+  rc('dfill',x+((y/6)%2?1.5:0),y,3,3);
+ }
+ for(let i=0;i<5;i++){rc('bus',501+i*2.6,110,1.2,320);rc('bus',110,431+i*2.6,780,1.2)}
+ for(const b of BL)if(b.r)rc('b'+b.id,b.r[0],b.r[1],b.r[2],b.r[3]);
+ genRF();genDev();genDig();genAna();genMem();genPads();
+}
+function spiral(cx,cy,R0,turns,w,s){
+ const n=Math.round(turns*8),a0=Math.PI,out=[];
+ const ln=i=>{const t=a0+i*Math.PI/4;return[Math.cos(t),Math.sin(t),R0-(w+s)*i/8]};
+ for(let i=-1;i<n;i++){const[a1,b1,c1]=ln(i),[a2,b2,c2]=ln(i+1),d=a1*b2-a2*b1;out.push([cx+(c1*b2-c2*b1)/d,cy+(a1*c2-a2*c1)/d])}
+ return out;
+}
+function pgs(cx,cy,h){for(let x=-h+3;x<h;x+=5){const e=h-Math.abs(x);rc('pgs',cx+x-.8,cy-h,1.6,e-2.5);rc('pgs',cx+x-.8,cy+2.5+Math.abs(x),1.6,e-2.5)}
+ for(let y=-h+3;y<h;y+=5){const e=h-Math.abs(y);rc('pgs',cx-h,cy+y-.8,e-2.5,1.6);rc('pgs',cx+2.5+Math.abs(y),cy+y-.8,e-2.5,1.6)}}
+function guard(x,y,w,h){rc('diff',x,y,w,3);rc('diff',x,y+h-3,w,3);rc('diff',x,y,3,h);rc('diff',x+w-3,y,3,h);
+ for(let i=x+4;i<x+w-4;i+=4){rc('cont',i,y+1,1,1);rc('cont',i,y+h-2,1,1)}for(let j=y+4;j<y+h-4;j+=4){rc('cont',x+1,j,1,1);rc('cont',x+w-2,j,1,1)}}
+function fingers(x,y,w,h,n,vert){ // diffusion with n poly fingers and metal straps
+ rc('diff',x,y,w,h);
+ if(vert){const p=w/n;for(let i=0;i<n;i++){rc('poly',x+p*(i+.5)-.75,y-3,1.5,h+6);rc('m1',x+p*i+.3,y+2,Math.min(1.6,p-1.9),h-4)}rc('m1',x+w-1.9,y+2,1.6,h-4)}
+ else{const p=h/n;for(let i=0;i<n;i++){rc('poly',x-3,y+p*(i+.5)-.75,w+6,1.5);rc('m1',x+2,y+p*i+.3,w-4,Math.min(1.6,p-1.9))}}
+}
+function genRF(){
+ LY.gring.p.rect(116,116,378,308);
+ // A1: eight truncated-corner CP patches, phase shifters, three-level Wilkinson tree
+ rc('mac',122,122,366,196);
+ const xs=[0,1,2,3,4,5,6,7].map(i=>151+i*44);
+ for(const x of xs){
+  pl('patch',[[x-9,143],[x+15,143],[x+15,167],[x+9,173],[x-15,173],[x-15,149]],true);
+  rc('m4',x-1.2,173,2.4,13);
+  rc('decap',x-8,186,16,22);rc('m2',x-5.5,189,11,1);rc('m2',x-5.5,193,1,11);rc('m2',x+4.5,193,1,11);rc('m2',x-5.5,203,11,1);
+  for(const v of[190.5,196,201.5])rc('via',x-1,v,2,2);
+  LY.feed.p.moveTo(x,208);
+ }
+ const Y=[240,272,300];
+ function wil(xc,y,kids){ // kids: [x,ytop] of the two outputs
+  LY.ring.p.moveTo(xc+6,y);LY.ring.p.arc(xc,y,6,0,Math.PI*2);
+  rc('res',xc-4.2,y-5.6,8.4,2.6);
+  for(const[i,k]of kids.entries()){const ox=xc+(i?4.2:-4.2);pl('feed',[[ox,y-4.2],[ox,y-11],[k[0],y-11],[k[0],k[1]]])}
+  return[xc,y+6];
+ }
+ let lvl=xs.map(x=>[x,208]);
+ for(const y of Y){const nx=[];for(let j=0;j<lvl.length;j+=2)nx.push(wil((lvl[j][0]+lvl[j+1][0])/2,y,[lvl[j],lvl[j+1]]));lvl=nx}
+ pl('feedT',[[305,306],[305,322],[112,322],[100,331],[56,331]]);
+ pl('gring',[[56,265],[116,265]]);pl('gring',[[56,397],[116,397]]);
+ // A2: printed dipole over a truncated ground with parallel-strip feed
+ rc('mac',122,330,190,88);
+ rc('m4',168,386,98,28);rc('mac',206,392,22,22);
+ rc('patch',134,349,80,7);rc('patch',220,349,80,7);
+ rc('patch',210.5,356,3.4,44);rc('patch',220.1,356,3.4,44);
+ rc('pad',208,404,18,10);
+ // receive chain: inductor over a patterned ground shield, LNA fingers, MIM caps
+ pgs(395,372,42);
+ const sp=spiral(395,372,34,2.5,6,3),e=sp[sp.length-1];
+ pl('under',[e,[e[0],e[1]+12],[e[0]+44,e[1]+46]]);pl('spir',sp);rc('via',e[0]-2.5,e[1]-2.5,5,5);
+ fingers(446,346,36,18,9,true);
+ for(let i=0;i<2;i++){rc('mim',446+i*20,378,16,32);rc('mimT',448+i*20,380,12,28)}
+ pl('feed',[[sp[0][0],sp[0][1]],[340,sp[0][1]],[340,342],[446,342]]);
+}
+function genDev(){
+ const labs=['300K','77K','4K'];
+ for(let i=0;i<3;i++){const x0=531+i*117;
+  txt(labs[i],x0+(109-tw(labs[i],1.5))/2,124,1.5);
+  guard(x0,138,109,196);
+  for(let k=0;k<6;k++){for(const y of[143,319]){rc('pad',x0+6+k*17.2,y,12,12);rc('popen',x0+7.5+k*17.2,y+1.5,9,9)}}
+  for(let col=0;col<4;col++){const cx=x0+16+col*25.5;rc('m1',cx-9,155,1,162);
+   for(let row=0;row<6;row++){const cy=171+row*25,w=4+col*2.6,nf=1+row%3;
+    rc('diff',cx-7,cy-w/2,14,w);for(let f=0;f<nf;f++)rc('poly',cx-5+f*(10/nf)+(5/nf)-.4,cy-w/2-2.5,.8+(row>2?.5:0),w+5);
+    rc('m2',cx-9,cy+w/2+2,20,.8)}}
+  for(let k=0;k<6;k++){rc('m1',x0+11.5+k*17.2,155,1,6);rc('m1',x0+11.5+k*17.2,311,1,8)}
+ }
+ const lb=['DUT','OPEN','SHORT'];
+ for(let j=0;j<3;j++){const x0=531+j*117;
+  txt(lb[j],x0+(109-tw(lb[j],1))/2,352,1);
+  for(const x of[x0+3,x0+92])for(const[q,y]of[[0,361],[1,380],[2,399]]){rc('pad',x,y,14,14);rc('popen',x+1.5,y+1.5,11,11)}
+  rc('m4',x0+17,362,75,4);rc('m4',x0+17,407,75,4);
+  if(j===0){fingers(x0+36,374,38,24,10,true);rc('m3',x0+17,385,19,2.4);rc('m3',x0+74,385,18,2.4)}
+  else if(j===1){rc('m3',x0+17,385,26,2.4);rc('m3',x0+66,385,26,2.4)}
+  else{rc('m3',x0+17,385,75,2.4);rc('m3',x0+53,366,2.4,41)}
+ }
+}
+function genDig(){
+ const x0=114,x1=556,y0=449,y1=886,H=7,cells=['c1','c2','c3','c4'];
+ const M=[[128,463,200,172],[342,700,200,172]],inM=(x,y,w)=>M.some(m=>y+H>m[1]-4&&y<m[1]+m[3]+4&&x+w>m[0]-4&&x<m[0]+m[2]+4);
+ const hseg=(x,y,w,h,n)=>{let a=x;const ms=M.filter(m=>y+h>m[1]-2&&y<m[1]+m[3]+2).sort((p,q)=>p[0]-q[0]);for(const m of ms){if(m[0]-2>a)rc(n,a,y,m[0]-2-a,h);a=Math.max(a,m[0]+m[2]+2)}if(x+w>a)rc(n,a,y,x+w-a,h)};
+ const vseg=(x,y,w,h,n)=>{let a=y;const ms=M.filter(m=>x+w>m[0]-2&&x<m[0]+m[2]+2).sort((p,q)=>p[1]-q[1]);for(const m of ms){if(m[1]-2>a)rc(n,x,a,w,m[1]-2-a);a=Math.max(a,m[1]+m[3]+2)}if(y+h>a)rc(n,x,a,w,y+h-a)};
+ for(let y=y0;y<y1-H+.1;y+=H){
+  hseg(110,y,450,.7,'m1');
+  let x=x0;
+  while(x<x1-2){
+   let w=PK([2.4,3.2,3.2,4,4,4.8,5.6,6.4,8,9.6,12]);if(x+w>x1)w=x1-x;if(w<1.6)break;
+   if(inM(x,y,w)){x+=w;continue}
+   if(R()<.06){x+=1.6;continue}
+   rc(PK(cells),x+.15,y+1,w-.3,H-1.6);
+   const n=Math.max(1,Math.floor(w/1.6)-1);for(let i=0;i<n;i++)rc('poly',x+.9+i*1.6,y+1.6,.34,H-2.8);
+   x+=w;
+  }
+ }
+ for(let i=0;i<480;i++){const y=y0+((U(0,62)|0)*H)+U(2.2,5),x=U(x0,x1-20),l=Math.min(U(6,70),x1-x);if(!inM(x,y-3,l))rc('m2',x,y,l,.55)}
+ for(let i=0;i<280;i++){const x=U(x0,x1),y=U(y0,y1-20),l=Math.min(U(8,90),y1-y);if(!M.some(m=>x>m[0]-3&&x<m[0]+m[2]+3&&y+l>m[1]&&y<m[1]+m[3]))rc('m3',x,y,.6,l)}
+ for(let x=140;x<556;x+=46)vseg(x,445,4.5,445,'strap');
+ for(let y=474;y<886;y+=92)hseg(110,y,450,3.5,'strap');
+ // C1: one graph at three time steps (time-vertex), temporal links dashed
+ const m=M[0];rc('mac',m[0],m[1],m[2],m[3]);LY.gring.p.rect(m[0]+2,m[1]+2,m[2]-4,m[3]-4);
+ const g=rng(11),N=[];for(let i=0;i<8;i++)N.push([6+g()*42,(i+.5)*17.5+g()*6]);
+ const E=new Set();N.forEach((a,i)=>{N.map((b,j)=>[j,Math.hypot(a[0]-b[0],a[1]-b[1])]).filter(q=>q[0]!==i).sort((p,q)=>p[1]-q[1]).slice(0,2).forEach(q=>E.add(Math.min(i,q[0])+'-'+Math.max(i,q[0])))});
+ const T=['T-1','T','T+1'];
+ for(let j=0;j<3;j++){const sx=m[0]+12+j*64,sy=m[1]+20;
+  txt(T[j],sx+27-tw(T[j],1.2)/2,m[1]+8,1.2);
+  for(const e of E){const[a,b]=e.split('-').map(Number),A=N[a],B=N[b];rc('m3',sx+Math.min(A[0],B[0]),sy+A[1]-.6,Math.abs(A[0]-B[0])+1.2,1.2);rc('m3',sx+B[0]-.6,sy+Math.min(A[1],B[1]),1.2,Math.abs(A[1]-B[1]))}
+  for(const n of N){rc('node',sx+n[0]-3,sy+n[1]-3,6,6);rc('eng',sx+n[0]-1,sy+n[1]-1,2,2);
+   if(j<2)for(let d=sx+n[0]+5;d<sx+64+n[0]-6;d+=5)rc('m2',d,sy+n[1]-.45,3,.9)}
+ }
+ // C2: matrix engine, symmetric diagonal
+ const q=M[1];rc('mac',q[0],q[1],q[2],q[3]);LY.gring.p.rect(q[0]+2,q[1]+2,q[2]-4,q[3]-4);
+ txt('QCQP',q[0]+8,q[1]+7,1.1);
+ for(let j=0;j<8;j++)for(let i=0;i<8;i++){const x=q[0]+8+i*23.2,y=q[1]+20+j*18.6;
+  rc(i===j?'node':'c3',x,y,20,15.5);rc(i===j?'eng':'m2',x+3,y+7,14,1);if(i!==j)rc('poly',x+9.4,y+2,1,11.5)}
+ for(let i=0;i<9;i++){rc('m1',q[0]+6.8+i*23.2,q[1]+18,.9,150);rc('m1',q[0]+6,q[1]+18.4+i*18.6,188,.7)}
+}
+function genAna(){
+ // D1: two-stage op-amp
+ guard(585,455,174,195);
+ fingers(597,470,100,30,16,true);rc('poly',597,465,100,2);rc('poly',597,503,100,2);
+ fingers(597,513,100,24,12,true);rc('poly',597,540,100,2);
+ fingers(708,468,44,88,14,false);
+ rc('mim',597,552,96,92);rc('mimT',600,555,90,86);
+ for(let j=0;j<9;j++)for(let i=0;i<10;i++)rc('via',606+i*8.6,566+j*8.6,2,2);
+ txt('CC',602,557,2,'eng');
+ txt('RZ',708,563,1.3);
+ for(let i=0;i<6;i++){rc('res',706+i*7.8,574,3.6,64);rc('res',706+i*7.8,(i%2?572:636),11.4,3)}
+ rc('m2',693,520,15,1.4);rc('m2',693,600,13,1.4);rc('m2',700,520,1.4,82);
+ // D2: differential stage and complementary BJT output
+ guard(771,455,109,195);
+ fingers(781,467,88,22,10,true);
+ const bjt=(x,y)=>{guard(x,y,40,52);rc('base',x+7,y+7,26,38);for(let i=0;i<3;i++)rc('patch',x+10,y+11+i*11.5,20,3.2);rc('m1',x+5,y+5,1.4,42);rc('m1',x+33.6,y+5,1.4,42)};
+ txt('NPN',781,497,1.1);bjt(781,506);bjt(828,506);
+ txt('PNP',781,571,1.1);bjt(781,580);bjt(828,580);
+}
+function genMem(){
+ MIPS=[.5,1,2,4,8,16].map(k=>{const T=document.createElement('canvas');T.width=Math.round(6*k);T.height=Math.round(4*k);const t=T.getContext('2d');
+  const f=(c,x,y,w,h)=>{t.fillStyle=c;t.fillRect(x*k,y*k,w*k,h*k)};
+  f('#161f2a',0,0,6,4);f('#2c6d70',.5,.55,5,.85);f('#2c6d70',.5,2.6,5,.85);
+  for(const x of[1.3,4.2])for(const y of[.15,2.2])f('#7c64b9',x,y,.5,1.6);
+  f('#7c64b9',0,1.75,6,.32);f('rgba(165,101,62,.85)',.15,0,.45,4);f('rgba(165,101,62,.85)',5.4,0,.45,4);
+  for(const x of[.75,2.9,5])for(const y of[.75,2.8])f('#0c0b11',x,y,.32,.32);
+  const p=ctx.createPattern(T,'repeat');p.setTransform(new DOMMatrix([1/k,0,0,1/k,0,0]));return[k,p]});
+ const banks=[[583,118,0,4,705],[748,134,4,9,725]];
+ for(const[bx,bw,a,n,dx]of banks){LY.sram.p.rect(bx,683,bw,172);const h=172/n;
+  for(let j=0;j<n;j++){const y=683+j*h;ROWR[a+j]=[bx,y,bw,h];if(j)rc('m3',bx,y-.6,bw,1.2);
+   rc('c2',dx,y+.8,19,h-1.6);for(let yy=y+2.5;yy<y+h-2;yy+=3.2)rc('poly',dx+2,yy,15,.5)}}
+ for(let x=583;x<882;x+=6){rc('c3',x+.2,860,5.6,24);rc('diff',x+1,863,3.6,18);rc('poly',x+2.4,861,.6,22)}
+ rc('m2',580,857,306,1.2);rc('m2',580,886,306,1.2);
+}
+function genPads(){
+ for(let k=0;k<12;k++){const c=133+k*66;
+  for(const sd of[0,1,2,3]){
+   let x,y;if(sd===0){x=c-22;y=18}else if(sd===1){x=c-22;y=938}else if(sd===2){x=18;y=c-22}else{x=938;y=c-22}
+   rc('pad',x,y,44,44);rc('popen',x+4,y+4,36,36);
+   const vert=sd<2;
+   if(R()<.7){if(vert)rc('scrub',x+U(14,26),y+U(10,22),3.2,11);else rc('scrub',x+U(10,22),y+U(14,26),11,3.2)}
+   if(sd===2&&k>=2&&k<=4)continue;
+   if(sd===1&&k>=8){const p=PADS[k-8],s=Math.min(1.25,40/(p.lab.length*6));PADR[k-8]=[x,y,44,44];
+    txt(p.lab,c-tw(p.lab,s)/2,914-3.5*s,s);rc('m1',c-6,903,12,1);rc('m1',c-6,927,12,1);continue}
+   let ix,iy,iw,ih;if(sd===0){ix=x;iy=66;iw=44;ih=36}else if(sd===1){ix=x;iy=898;iw=44;ih=36}else if(sd===2){ix=66;iy=y;iw=36;ih=44}else{ix=898;iy=y;iw=36;ih=44}
+   rc('io',ix,iy,iw,ih);
+   for(let i=0;i<5;i++){if(vert){rc('diff',ix+3,iy+3+i*6.6,iw-6,3.6);rc('poly',ix+3,iy+7+i*6.6,iw-6,1.2)}else{rc('diff',ix+3+i*6.6,iy+3,3.6,ih-6);rc('poly',ix+7+i*6.6,iy+3,1.2,ih-6)}}
+   if(vert)rc('m1',x+15,sd===0?62:934,14,4);else rc('m1',sd===2?62:934,y+15,4,14);
+  }}
+ LY.seal.p.rect(4,4,992,992);LY.seal2.p.rect(10,10,980,980);
+ for(let t=12;t<988;t+=5){rc('sealv',t,6.4,1.6,1.6);rc('sealv',t,992,1.6,1.6);rc('sealv',6.4,t,1.6,1.6);rc('sealv',992,t,1.6,1.6)}
+ txt('MY',27,36,5);rc('art',22,22,2,62);rc('art',22,22,62,2);
+ // marking area
+ rc('art',906,906,76,.8);rc('art',906,906,.8,76);
+ txt('MY-2027',913,918,1.4);txt('65NM',913,934,1);txt('TEHRAN 2026',913,962,.6);
+}
+
+/* ---------- rendering ---------- */
+const hero=$('.hero'),slot=$('#slot'),htag=$('#htag'),nav=$('#nav'),film=$('#film'),panel=$('#panel');
+const mini=$('#mini'),minic=$('#minic'),mctx=minic.getContext('2d');
+let W=0,H=0,dpr=1,home={ax:0,ay:0,cx:500,cy:500,s:1},cam={ax:0,ay:0,cx:500,cy:500,s:1},anim=null;
+let path=[],hover=null,hoverRow=-1,hoverPad=-1,mips=[],raf=0,visible=true,dirty=true;
+let intro=null,view=null,viewKey='',vecA=0,lastT=0,sheen=null;
+const light={x:0,y:0,tx:0,ty:0};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+function paintDie(c,S,TX,TY){
+ c.setTransform(S,0,0,S,TX,TY);
+ for(const l of ORD){c.globalAlpha=l.a;
+  if(l.st){c.strokeStyle=l.st;c.lineWidth=l.lw;c.lineJoin='miter';c.lineCap='butt';c.stroke(l.p)}
+  else{let f=l.fill;if(l.n==='sram')f=(MIPS.find(m=>m[0]>=S)||MIPS[MIPS.length-1])[1];c.fillStyle=f;c.fill(l.p)}}
+ c.globalAlpha=1;c.globalCompositeOperation='soft-light';
+ c.fillStyle=sheen||(sheen=lin(c,0,1000,1000,0,['rgba(150,110,220,.4)','rgba(0,0,0,0)','rgba(80,200,190,.26)','rgba(0,0,0,0)','rgba(240,190,100,.36)']));c.fillRect(0,0,1000,1000);
+ c.globalCompositeOperation='source-over';
+}
+function bake(){
+ const N=2048,b=document.createElement('canvas');b.width=b.height=N;paintDie(b.getContext('2d'),N/1000,0,0);mips=[[N,b]];
+ let src=b;for(let n=N/2;n>=128;n/=2){const m=document.createElement('canvas');m.width=m.height=n;const mc=m.getContext('2d');mc.imageSmoothingQuality='high';mc.drawImage(src,0,0,n,n);mips.unshift([n,m]);src=m}
+}
+const mipFor=px=>mips.find(m=>m[0]>=px*.95)||mips[mips.length-1];
+function layout(){
+ mob=MM.matches;root.classList.toggle('mob',mob);
+ const hr=hero.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+ W=hr.width;H=hr.height;dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ home={ax:sr.left-hr.left+sr.width/2,ay:sr.top-hr.top+sr.height/2,cx:500,cy:500,s:sr.width/1000};
+ if(!light.x){light.x=light.tx=home.ax-home.s*170;light.y=light.ty=home.ay-home.s*210}
+ sheetMetrics();
+ if(!anim&&!intro)cam=camFor(cur());
+ view=null;req();
+}
+const cur=()=>path.length?NODE[path.join('/')]:null;
+function area(){
+ const vw=innerWidth,vh=innerHeight,nh=nav.offsetHeight;
+ if(mob)return[10,nh+40,vw-10,vh-sheet.peek-12-(touring?tourEl.offsetHeight+8:0)];
+ const pw=panel.offsetWidth||400;return[28,nh+24,vw-pw-48,vh-64];
+}
+function camFor(n){
+ if(!n)return{...home};
+ let z=n.z;if(!z){const r=n.r,p=Math.max(r[2],r[3])*.07+4;z=[r[0]-p,r[1]-p,r[2]+2*p,r[3]+2*p]}
+ const[x0,y0,x1,y1]=area(),s=Math.min((x1-x0)/z[2],(y1-y0)/z[3]);
+ return{ax:(x0+x1)/2,ay:(y0+y1)/2,cx:z[0]+z[2]/2,cy:z[1]+z[3]/2,s};
+}
+function fly(to,dur){if(reduce){cam={...to};anim=null}else anim={from:{...cam},to,t:performance.now(),d:dur||1000};vecA=0;req()}
+const toDie=(x,y)=>[(x-cam.ax)/cam.s+cam.cx,(y-cam.ay)/cam.s+cam.cy];
+const toScr=(x,y)=>[(x-cam.cx)*cam.s+cam.ax,(y-cam.cy)*cam.s+cam.ay];
+const inR=(r,u,v)=>r&&u>=r[0]&&u<=r[0]+r[2]&&v>=r[1]&&v<=r[1]+r[3];
+function hitNode(u,v){
+ if(u<0||v<0||u>1000||v>1000)return null;
+ const c=cur(),blk=c?(c.parent||c):null;
+ if(blk)for(const ch of blk.ch)if(inR(ch.r,u,v))return ch;
+ for(const b of BL)if(b.r&&inR(b.r,u,v))return b;
+ return(u<100||v<100||u>900||v>900)?NODE.pads:null;
+}
+function req(d){if(d!==false)dirty=true;if(!raf&&visible)raf=requestAnimationFrame(frame)}
+function frame(now){
+ raf=0;let more=false;const dt=Math.min(64,now-(lastT||now));lastT=now;
+ if(intro){const t=Math.min(1,(now-intro.t)/intro.d),e=1-Math.pow(1-t,3),f=intro.from,g=home;
+  cam={ax:g.ax,ay:g.ay,cx:f.cx+(500-f.cx)*e,cy:f.cy+(500-f.cy)*e,s:Math.exp(Math.log(f.s)+(Math.log(g.s)-Math.log(f.s))*e)};
+  intro.t1=t;dirty=true;if(t>=1){intro=null;cam={...home}}else more=true}
+ else if(anim){const t=Math.min(1,(now-anim.t)/anim.d),e=ease(t),f=anim.from,g=anim.to;
+  cam={ax:f.ax+(g.ax-f.ax)*e,ay:f.ay+(g.ay-f.ay)*e,cx:f.cx+(g.cx-f.cx)*e,cy:f.cy+(g.cy-f.cy)*e,s:Math.exp(Math.log(f.s)+(Math.log(g.s)-Math.log(f.s))*e)};
+  dirty=true;if(t>=1){cam={...g};anim=null}more=true}
+ if(!anim&&!intro&&cam.s*dpr*1000>2048*.95&&vecA<1){vecA=reduce?1:Math.min(1,vecA+dt/220);dirty=true;more=true}
+ const dx=light.tx-light.x,dy=light.ty-light.y;
+ if(!reduce&&Math.abs(dx)+Math.abs(dy)>.5){light.x+=dx*.07;light.y+=dy*.07;more=true}else{light.x=light.tx;light.y=light.ty}
+ film.style.setProperty('--lx',light.x.toFixed(0)+'px');film.style.setProperty('--ly',light.y.toFixed(0)+'px');
+ if(dirty){dirty=false;draw();inst();drawMini()}
+ if(more)req(false);
+}
+function draw(){
+ const c=ctx;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,cv.width,cv.height);
+ const s=cam.s,tx=cam.ax-cam.cx*s,ty=cam.ay-cam.cy*s,need=s*dpr*1000;
+ c.setTransform(dpr*s,0,0,dpr*s,dpr*tx,dpr*ty);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ if(intro){ // wafer: neighbouring dies, defocused, then focus pull
+  const t=intro.t1||0,nA=1-sm(.55,1,t),foc=sm(.4,.92,t),fade=sm(0,.18,t);
+  c.globalAlpha=fade*nA;c.fillStyle='#15131c';c.fillRect(-1200,-1200,3400,3400);
+  const bl=mipFor(Math.max(128,need/6))[1];
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(i||j)c.drawImage(bl,i*1060,j*1060,1000,1000);
+  c.globalAlpha=fade;c.drawImage(bl,0,0,1000,1000);
+  c.globalAlpha=fade*foc;c.drawImage(mipFor(need)[1],0,0,1000,1000);c.globalAlpha=1;
+ }else{
+  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=50*dpr;c.shadowOffsetY=14*dpr;c.fillStyle='#16131f';c.fillRect(0,0,1000,1000);c.restore();
+  c.drawImage(mipFor(need)[1],0,0,1000,1000);
+  if(!anim&&need>2048*.95){
+   const key=[cv.width,cv.height,s,tx,ty].map(v=>v.toFixed(2)).join();
+   if(!view||view.width!==cv.width||view.height!==cv.height){view=document.createElement('canvas');view.width=cv.width;view.height=cv.height;viewKey=''}
+   if(key!==viewKey){const v=view.getContext('2d');v.setTransform(1,0,0,1,0,0);v.clearRect(0,0,view.width,view.height);paintDie(v,dpr*s,dpr*tx,dpr*ty);viewKey=key}
+   c.setTransform(1,0,0,1,0,0);c.globalAlpha=vecA;c.drawImage(view,0,0);c.globalAlpha=1;c.setTransform(dpr*s,0,0,dpr*s,dpr*tx,dpr*ty);
+  }
+ }
+ const n=cur();
+ if(n){const p=new Path2D();if(n.r){p.rect(-2000,-2000,5000,5000);p.rect(n.r[0],n.r[1],n.r[2],n.r[3])}else p.rect(100,100,800,800);
+  c.fillStyle='rgba(9,8,13,.58)';c.fill(p,'evenodd')}
+ if(hoverRow>=0&&ROWR[hoverRow]){const r=ROWR[hoverRow];c.fillStyle='rgba(190,210,230,.22)';c.fillRect(r[0],r[1],r[2],r[3])}
+ c.setTransform(dpr,0,0,dpr,0,0);
+ if(n&&!intro){const blk=n.parent||n;c.font='500 10px "IBM Plex Mono",monospace';c.textBaseline='top';
+  for(const ch of blk.ch){if(ch===n)continue;const[a,b,e,f]=sr(ch.r);if(e-a<40)continue;
+   c.setLineDash([3,4]);c.lineWidth=1;c.strokeStyle='rgba(236,230,216,.35)';c.strokeRect(Math.round(a)+.5,Math.round(b)+.5,Math.round(e-a),Math.round(f-b));c.setLineDash([]);
+   const label=ch.id+' '+ch.sh.toUpperCase(),w=c.measureText(label).width+10;
+   if(e-a>w+8){c.fillStyle='rgba(11,10,16,.85)';c.fillRect(a,b-19,w,17);c.fillStyle='rgba(236,230,216,.88)';c.fillText(label,a+5,b-15)}}}
+ if(hover&&hover!==n)bracket(hover,.75);
+ if(n)bracket(n,1);
+ if(hoverRow>=0&&ROWR[hoverRow]){const[a,b,e,f]=sr(ROWR[hoverRow]);c.strokeStyle='#cfe0ef';c.lineWidth=1;c.strokeRect(a+.5,b+.5,e-a,f-b)}
+ if(hoverPad>=0){const[a,b,e,f]=sr(PADR[hoverPad]);c.strokeStyle='#fff3cf';c.lineWidth=1.5;c.strokeRect(a-2,b-2,e-a+4,f-b+4)}
+ placeTag();
+}
+const sr=r=>{const[a,b]=toScr(r[0],r[1]),[e,f]=toScr(r[0]+r[2],r[1]+r[3]);return[a,b,e,f]};
+function bracket(n,al){
+ const c=ctx,[x0,y0,x1,y1]=sr(n.r||[0,0,1000,1000]),k=Math.min(14,(x1-x0)/5);
+ c.globalAlpha=al;c.lineWidth=1;c.strokeStyle='rgba(236,230,216,.5)';c.strokeRect(Math.round(x0)+.5,Math.round(y0)+.5,Math.round(x1-x0),Math.round(y1-y0));
+ if(!n.r){const[a,b,e,f]=sr([100,100,800,800]);c.strokeRect(Math.round(a)+.5,Math.round(b)+.5,Math.round(e-a),Math.round(f-b))}
+ c.strokeStyle=n.c;c.lineWidth=2;c.beginPath();
+ for(const[x,y,sx,sy]of[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){c.moveTo(x+sx*k,y-sy*3);c.lineTo(x-sx*3,y-sy*3);c.lineTo(x-sx*3,y+sy*k)}
+ c.stroke();c.globalAlpha=1;
+}
+function placeTag(){
+ let html=null,r=null;
+ if(hoverPad>=0){const p=PADS[hoverPad];html='F · '+p.lab+'<i>'+p.t+' ↗</i>';r=PADR[hoverPad]}
+ else if(hoverRow>=0){const w=ROWS[hoverRow];html=w[0].toUpperCase()+'<i>'+w[1]+' · '+w[2]+'</i>';r=ROWR[hoverRow]}
+ else if(hover&&hover!==cur()){html=hover.id+' · '+(hover.sh||hover.name).toUpperCase()+'<i>'+(hover.one||hover.sub)+'</i>';r=hover.r||[0,0,1000,1000]}
+ if(!html||intro){htag.classList.remove('on');return}
+ if(htag._h!==html){htag.innerHTML=html;htag._h=html}
+ const[a,b]=sr(r),w=htag.offsetWidth,xm=(path.length&&!mob?area()[2]:W)-w-8;let x=Math.max(8,Math.min(xm,a-2)),y=b-32;
+ if(y<nav.offsetHeight+6){y=b+8;x=Math.max(8,Math.min(xm,a+8))}
+ htag.style.transform='none';htag.style.left=x+'px';htag.style.top=y+'px';htag.classList.add('on');
+}
+/* instrument: objective, scale bar, stage XY (2.0 mm nominal die: 1 unit = 2 µm) */
+const objEl=$('#obj'),barEl=$('#bar'),bartx=$('#bartx'),xyEl=$('#xy');
+function inst(){
+ const z=cam.s/home.s,m=5*z,ob=[5,10,20,50,100].filter(o=>o<=m*1.06).pop()||5;
+ objEl.textContent=ob+'×';
+ const pxum=cam.s/2,L=[10,20,50,100,200,500,1000].filter(l=>l*pxum<=120).pop()||10;
+ barEl.style.width=Math.round(L*pxum)+'px';bartx.textContent=L>=1000?'1 mm':L+' µm';
+}
+const fmt=v=>(Math.round(v*10)/10).toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function stageXY(x,y){const[u,v]=toDie(x,y);xyEl.textContent=(u<0||v<0||u>1000||v>1000)?'X —  Y —':'X '+fmt(u*2)+'  Y '+fmt((1000-v)*2)+' µm'}
+function drawMini(){
+ if(!mips.length)return;const S=224;mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,S,S);
+ mctx.drawImage(mips[1][1],8,8,S-16,S-16);
+ const[a,b]=toDie(0,0),[e,f]=toDie(W,H),k=(S-16)/1000;
+ const x0=8+Math.max(0,a)*k,y0=8+Math.max(0,b)*k,x1=8+Math.min(1000,e)*k,y1=8+Math.min(1000,f)*k;
+ if(path.length){mctx.fillStyle='rgba(9,8,13,.45)';mctx.fillRect(8,8,S-16,S-16);mctx.drawImage(mips[1][1],(x0-8)/k*mips[1][0]/1000,(y0-8)/k*mips[1][0]/1000,(x1-x0)/k*mips[1][0]/1000,(y1-y0)/k*mips[1][0]/1000,x0,y0,x1-x0,y1-y0);
+  mctx.strokeStyle='#ece6d8';mctx.lineWidth=2;mctx.strokeRect(x0+1,y0+1,x1-x0-2,y1-y0-2)}
+}
+
+/* ---------- navigation ---------- */
+const crumbs=$('#crumbs'),pTitle=$('#p-title'),pMeta=$('#p-meta'),pBody=$('#p-body'),pPrev=$('#p-prev'),pNext=$('#p-next'),pFull=$('#p-full'),live=$('#live'),intro_=$('#intro');
+let lastNav=0,returnFocus=null;
+const sibs=n=>n.parent?n.parent.ch:BL;
+function bodyFor(n){
+ if(n.depth===2)return n.html;
+ let h=P(n.lede,'lede')+(n.note?P(n.note,'note'):'');
+ if(n.ch.length)h+='<h3>Inside this block</h3><ul class="subs">'+n.ch.map(c=>'<li><button type="button" data-go="'+c.path+'"><span class="cd">'+c.id+'</span><span class="nm">'+c.sh+'<small>'+c.one+'</small></span><span class="go">zoom in →</span></button></li>').join('')+'</ul>';
+ if(n.k==='sram')h+='<h3>E1 · Head TA</h3>'+rowList(0,4)+'<h3>E2 · Teaching assistant</h3>'+rowList(4,13);
+ if(n.extra)h+=n.extra();
+ return h;
+}
+function renderPanel(n){
+ panel.style.setProperty('--c',n.c);
+ const trail=[['DIE','']].concat(n.parent?[[n.parent.sh||n.parent.name.split(' ')[0],n.parent.path]]:[]);
+ const nm=x=>(x.depth===1?{rf:'RF',cryo:'Cryo devices',dsp:'DSP',analog:'Analog',sram:'Teaching',pads:'I/O'}[x.k]:x.sh);
+ crumbs.innerHTML=[['Die',''],...(n.parent?[[nm(n.parent),n.parent.path]]:[])].map(t=>'<li><button type="button" data-go="'+t[1]+'">'+t[0]+'</button></li>').join('')+'<li aria-current="location">'+nm(n)+'</li>';
+ pTitle.textContent=n.name;pMeta.textContent=n.meta||(n.id+' · '+n.sub);
+ const swap=()=>{pBody.innerHTML=bodyFor(n);pBody.scrollTop=0;pBody.classList.remove('swap')};
+ if(panel.getAttribute('aria-hidden')==='false'&&!reduce){pBody.classList.add('swap');setTimeout(swap,140)}else swap();
+ const s=sibs(n),i=s.indexOf(n),pv=s[(i+s.length-1)%s.length],nx=s[(i+1)%s.length];
+ const one=s.length>1;pNext.hidden=!one;pPrev.hidden=!one||s.length===2;
+ pPrev.innerHTML='← '+pv.id+'<span class="bn"> '+nm(pv)+'</span>';pPrev.dataset.go=pv.path;pPrev.setAttribute('aria-label','Previous: '+pv.name);
+ pNext.innerHTML=nx.id+'<span class="bn"> '+nm(nx)+'</span> →';pNext.dataset.go=nx.path;pNext.setAttribute('aria-label','Next: '+nx.name);
+ pFull.setAttribute('href','#'+n.full);
+}
+function setHist(p,mode){if(mode==='none')return;const url=p?'#'+p:location.href.split('#')[0];
+ try{history[mode==='replace'?'replaceState':'pushState']({die:p},'',url)}catch(e){}}
+function go(p,o){
+ o=o||{};const key=typeof p==='string'?p:p.join('/');
+ if(key&&!NODE[key])return;
+ if(!o.fromTour&&touring)endTour(false);
+ if(intro)skipIntro();
+ if(key===path.join('/')){return}
+ const was=path.length;path=key?key.split('/'):[];lastNav=performance.now();
+ hover=null;hoverRow=-1;hoverPad=-1;keyHot(null);
+ const n=cur();
+ if(n&&!was)returnFocus=o.focusBack||document.activeElement;
+ if(n&&scrollY>0)window.scrollTo(0,0);
+ root.classList.toggle('zoomed',!!n);intro_.inert=!!n;mini.inert=!n||touring;
+ if(n){
+  renderPanel(n);panel.setAttribute('aria-hidden','false');panel.inert=false;
+  if(mob)setSheet(was?sheet.state:'peek',true);
+  live.textContent='Zoomed to '+n.id+', '+n.name+'. Escape zooms out.';
+  if(o.focus)setTimeout(()=>{if(cur()===n)pTitle.focus({preventScroll:true})},reduce?0:420);
+ }else{
+  panel.setAttribute('aria-hidden','true');panel.inert=true;live.textContent='Overview of the whole die.';
+  if(o.focus!==false&&returnFocus&&document.body.contains(returnFocus)&&(panel.contains(document.activeElement)||document.activeElement===document.body)){const f=returnFocus;requestAnimationFrame(()=>f.focus({preventScroll:true}))}
+ }
+ setHist(key,o.hist||'push');
+ fly(camFor(n),o.dur||(n&&n.depth===2&&was?850:1050));
+}
+const up=()=>{const n=cur();if(n)go(n.parent?n.parent.path:'',{focus:true})};
+
+/* hero key */
+const keyEl=$('#key');
+keyEl.innerHTML=BL.map(b=>'<li><button type="button" data-go="'+b.path+'" style="--c:'+b.c+'"><span class="cd">'+b.id+'</span><span class="nm">'+b.name+'<small>'+b.sub+'</small></span></button></li>').join('');
+function keyHot(b){keyEl.querySelectorAll('button').forEach(x=>x.classList.toggle('hot',!!b&&x.dataset.go===b.path))}
+keyEl.addEventListener('mouseover',e=>{const t=e.target.closest('button');if(t&&!path.length){hover=NODE[t.dataset.go];keyHot(hover);req()}});
+keyEl.addEventListener('mouseleave',()=>{if(!path.length){hover=null;keyHot(null);req()}});
+keyEl.addEventListener('focusin',e=>{const t=e.target.closest('button');if(t&&!path.length){hover=NODE[t.dataset.go];req()}});
+keyEl.addEventListener('focusout',()=>{if(!path.length){hover=null;req()}});
+
+/* delegated data-go buttons (key, crumbs, subs, prev/next) */
+document.addEventListener('click',e=>{const t=e.target.closest('button[data-go]');if(t){e.preventDefault();go(t.dataset.go,{focus:true,focusBack:keyEl.contains(t)?t:undefined})}});
+pBody.addEventListener('mouseover',e=>{const t=e.target.closest('[data-go],[data-row],[data-pad]');
+ if(!t){return}if(t.dataset.go!==undefined){hover=NODE[t.dataset.go]||null}else if(t.dataset.row){hoverRow=+t.dataset.row}else if(t.dataset.pad){hoverPad=+t.dataset.pad}req()});
+pBody.addEventListener('mouseout',e=>{if(!pBody.contains(e.relatedTarget)||!e.relatedTarget.closest('[data-go],[data-row],[data-pad]')){hover=null;hoverRow=-1;hoverPad=-1;req()}});
+$('#p-x').addEventListener('click',up);
+
+/* canvas pointer */
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+function rowsActive(){const n=cur();return n&&(n.k==='sram'||(n.parent&&n.parent.k==='sram'))}
+function padsActive(){const n=cur();return n&&n.k==='pads'}
+function probe(x,y){
+ const[u,v]=toDie(x,y);let r=-1,p=-1,h=null;
+ if(rowsActive())r=ROWR.findIndex(q=>inR(q,u,v));
+ if(padsActive())p=PADR.findIndex(q=>inR(q,u,v));
+ if(r<0&&p<0)h=hitNode(u,v);
+ return{r,p,h};
+}
+cv.addEventListener('pointermove',e=>{if(intro)return;const[x,y]=pos(e);light.tx=x;light.ty=y;stageXY(x,y);
+ const q=probe(x,y),n=cur();
+ if(q.r!==hoverRow||q.p!==hoverPad||q.h!==hover){hoverRow=q.r;hoverPad=q.p;hover=(q.h===n)?null:q.h;
+  pBody.querySelectorAll('[data-row]').forEach(li=>li.classList.toggle('hot',+li.dataset.row===hoverRow));
+  if(!n)keyHot(hover);req()}
+ cv.style.cursor=q.p>=0||(q.h&&q.h!==n)?'pointer':(n&&!q.h?'zoom-out':'default');
+ req(false)},{passive:true});
+cv.addEventListener('pointerleave',()=>{hover=null;hoverRow=-1;hoverPad=-1;xyEl.textContent='X —  Y —';if(!path.length)keyHot(null);req()});
+cv.addEventListener('click',e=>{
+ if(intro){skipIntro();return}
+ const[x,y]=pos(e),q=probe(x,y),n=cur();
+ if(q.p>=0){const p=PADS[q.p];window.open(p.href,p.href.startsWith('http')?'_blank':'_self','noopener');return}
+ if(q.r>=0&&n&&n.k==='sram'){const[u,v]=toDie(x,y),bank=n.ch.find(c=>inR(c.r,u,v));if(bank){go(bank.path);return}}
+ if(q.r>=0){const li=pBody.querySelector('[data-row="'+q.r+'"]');if(li){li.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});li.classList.add('hot')}return}
+ if(q.h&&q.h!==n)go(q.h.path);
+ else if(!q.h&&n)up();
+});
+let wacc=0;
+cv.addEventListener('wheel',e=>{
+ if(intro){skipIntro()}
+ const n=cur();if(!n&&(e.deltaY>0||scrollY>0))return;
+ e.preventDefault();if(anim||performance.now()-lastNav<450)return;
+ wacc+=e.deltaY;if(Math.abs(wacc)<40)return;const d=wacc;wacc=0;
+ const[x,y]=pos(e),q=probe(x,y);
+ if(d<0){if(q.h&&q.h!==n&&(!n||q.h.depth>n.depth||q.h.parent===n))go(q.h.path)}
+ else if(n)up();
+},{passive:false});
+
+/* keyboard */
+addEventListener('keydown',e=>{
+ if(intro&&!['Shift','Control','Alt','Meta'].includes(e.key))skipIntro();
+ const tag=(document.activeElement||{}).tagName;if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+ if(e.key==='Escape'){if(touring){endTour(false);e.preventDefault()}else if(path.length){e.preventDefault();up()}}
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  if(touring){e.preventDefault();tourStep(e.key==='ArrowRight'?1:-1)}
+  else if(path.length){e.preventDefault();const n=cur(),s=sibs(n),i=s.indexOf(n);go(s[(i+(e.key==='ArrowRight'?1:s.length-1))%s.length].path)}}
+});
+
+/* history */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));return NODE[h]?h:(h===''?'':null)}
+addEventListener('popstate',()=>{const h=fromHash();if(h!==null)go(h,{hist:'none'})});
+addEventListener('hashchange',()=>{const h=fromHash();if(h!==null)go(h,{hist:'none'})});
+
+/* minimap */
+mini.addEventListener('click',e=>{const r=minic.getBoundingClientRect(),u=(e.clientX-r.left)/r.width*1000*224/208-8*1000/208,v=(e.clientY-r.top)/r.height*1000*224/208-8*1000/208;
+ let t=null;for(const b of BL)if(b.r&&inR(b.r,u,v)){t=b;for(const c of b.ch)if(inR(c.r,u,v)&&cur()&&(cur()===b||cur().parent===b))t=c}
+ if(!t&&u>=0&&v>=0&&u<=1000&&v<=1000)t=NODE.pads;if(t)go(t.path)});
+
+/* ---------- mobile bottom sheet ---------- */
+const sheet={state:'peek',peek:0,full:0,h:0,y:0};
+function sheetMetrics(){const vh=innerHeight;sheet.h=vh*.86;sheet.peek=Math.round(vh*.46);root.style.setProperty('--sheet-peek',sheet.peek+'px')}
+function setSheet(st,quiet){sheet.state=st;sheet.y=st==='full'?0:sheet.h-sheet.peek;panel.style.setProperty('--sy',sheet.y+'px')}
+(()=>{const grip=$('#grip'),ph=$('#ph');let d=null;
+ const start=e=>{if(!mob||!path.length)return;if(e.target.closest('button')&&e.target!==grip)return d={y0:e.clientY,b:sheet.y,id:e.pointerId,moved:false,btn:true};d={y0:e.clientY,b:sheet.y,id:e.pointerId,moved:false}};
+ const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(!d.moved&&Math.abs(dy)<6)return;
+  if(!d.moved){d.moved=true;panel.classList.add('drag');try{ph.setPointerCapture(e.pointerId)}catch(_){}}
+  sheet.y=Math.max(0,Math.min(sheet.h,d.b+dy));panel.style.setProperty('--sy',sheet.y+'px')};
+ const end=e=>{if(!d)return;const was=d;d=null;panel.classList.remove('drag');if(!was.moved)return;
+  const pk=sheet.h-sheet.peek;
+  if(sheet.y>pk+70)go('',{});else setSheet(sheet.y<pk*.55?'full':'peek')};
+ ph.addEventListener('pointerdown',start);grip.addEventListener('pointerdown',start);
+ addEventListener('pointermove',move,{passive:true});addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ grip.addEventListener('click',()=>setSheet(sheet.state==='full'?'peek':'full'));
+})();
+
+/* ---------- guided tour ---------- */
+let touring=false,tIdx=0,tPlay=true,tTimer=0;
+const tourEl=$('#tour'),tCap=$('#t-cap'),tN=$('#t-n'),tPlayB=$('#t-play'),tIco=$('#t-ico');
+function tourShow(i){tIdx=i;clearTimeout(tTimer);const[p,cap]=TOUR[i];tCap.textContent=cap;tN.textContent=(i+1)+' / '+TOUR.length;
+ if(p!==path.join('/'))go(p,{hist:'replace',fromTour:true});
+ if(tPlay)tTimer=setTimeout(()=>tourStep(1,true),(reduce?0:1100)+5000)}
+function tourStep(d,auto){if(!touring)return;const j=tIdx+d;if(j>=TOUR.length){if(auto){endTour(true)}return}if(j<0)return;tourShow(j)}
+function setPlay(v){tPlay=v;tPlayB.setAttribute('aria-label',v?'Pause tour':'Play tour');tIco.innerHTML=v?'<path d="M4 2.5h2v9H4zM8 2.5h2v9H8z" fill="currentColor"/>':'<path d="M4 2.2v9.6L11.4 7z" fill="currentColor"/>';clearTimeout(tTimer);if(v)tTimer=setTimeout(()=>tourStep(1,true),4200)}
+function startTour(){if(intro)skipIntro();touring=true;root.classList.add('touring');tourEl.inert=false;mini.inert=true;setPlay(true);tourShow(0);setTimeout(()=>tPlayB.focus({preventScroll:true}),60)}
+function endTour(goHome){touring=false;clearTimeout(tTimer);root.classList.remove('touring');tourEl.inert=true;mini.inert=!path.length;if(goHome)go('',{hist:'replace'});const b=$('#tour-start');if(tourEl.contains(document.activeElement))b.focus({preventScroll:true})}
+$('#tour-start').addEventListener('click',startTour);
+$('#t-next').addEventListener('click',()=>{setPlay(false);if(tIdx===TOUR.length-1)endTour(true);else tourStep(1)});
+$('#t-prev').addEventListener('click',()=>{setPlay(false);tourStep(-1)});
+tPlayB.addEventListener('click',()=>{if(!tPlay&&tIdx===TOUR.length-1){tourShow(0)}setPlay(!tPlay)});
+$('#t-close').addEventListener('click',()=>endTour(false));
+
+/* ---------- intro: defocused wafer view, focus pull, settle ---------- */
+function startIntro(){intro={t:performance.now(),d:1650,from:{cx:560,cy:470,s:home.s*.38}};root.classList.add('introing');setTimeout(()=>root.classList.remove('introing'),1250);req()}
+function skipIntro(){root.classList.remove('introing');if(!intro)return;intro=null;cam=camFor(cur());req()}
+['pointerdown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(intro)skipIntro()},{passive:true}));
+addEventListener('scroll',()=>{if(intro)skipIntro()},{passive:true});
+
+/* ---------- long form: plates, teaching lists, nav ---------- */
+function plates(){
+ const src=mips[mips.length-1][1],k=src.width/1000;
+ document.querySelectorAll('.plate button[data-node]').forEach(b=>{const key=b.dataset.node,n=NODE[key];if(!n)return;
+  let r=n.r?n.r.slice():[560,600,440,400];if(n.r){const p=Math.max(r[2],r[3])*.05;r=[r[0]-p,r[1]-p,r[2]+2*p,r[3]+2*p]}
+  const c=b.querySelector('canvas'),w=520,h=Math.round(w*r[3]/r[2]);c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';
+  g.drawImage(src,r[0]*k,r[1]*k,r[2]*k,r[3]*k,0,0,w,h);
+  b.addEventListener('click',()=>{go(key,{focus:true,focusBack:b})})});
+}
+$('#list-head').innerHTML=rowList(0,4).replace(/^<ul class="rows">|<\/ul>$/g,'');
+$('#list-ta').innerHTML=rowList(4,13).replace(/^<ul class="rows">|<\/ul>$/g,'');
+function jump(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+ if(el.matches('section,article')){el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}}
+document.querySelectorAll('a[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=a.dataset.go;if(path.length)go('',{hist:'push',focus:false});
+ if(id==='top'){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}setTimeout(()=>jump(id),path.length?40:0)}));
+pFull.addEventListener('click',e=>{e.preventDefault();const id=pFull.getAttribute('href').slice(1);go('',{focus:false});setTimeout(()=>jump(id),60)});
+let st=0;addEventListener('scroll',()=>{if(st)return;st=requestAnimationFrame(()=>{st=0;nav.classList.toggle('solid',scrollY>24)})},{passive:true});
+const links=[...nav.querySelectorAll('ul a')];
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>spy.observe(s));
+new IntersectionObserver(es=>{const i=es[0].isIntersecting;visible=i&&!document.hidden;if(visible)req();else if(!i&&path.length&&!touring)go('',{hist:'replace',focus:false})}).observe(hero);
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)req()});
+let rz=0;const relayout=()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{layout();if(path.length&&!anim)cam=camFor(cur())})};
+addEventListener('resize',relayout,{passive:true});
+if(window.ResizeObserver)new ResizeObserver(relayout).observe(slot);
+
+/* ---------- init ---------- */
+gen();bake();layout();plates();
+const h0=fromHash();
+if(h0){go(h0,{hist:'replace'});cam=camFor(cur());anim=null}
+else if(!reduce)startIntro();
+req();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();req()});
+})();
+</script>
+</body>
+</html>

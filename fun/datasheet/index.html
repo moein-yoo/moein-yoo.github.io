@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moein Yousefinia · MY-2027 Datasheet · RF, Analog and Cryogenic Devices</title>
+<meta name="description" content="An alternate, playful view of Moein Yousefinia's site: his work in RF and analog circuits, semiconductor devices and cryogenic CMOS, presented as an IC datasheet.">
+<link rel="canonical" href="https://moein-yoo.github.io/fun/datasheet/">
+<meta name="theme-color" content="#f6f6f3">
+<meta property="og:type" content="website"><meta property="og:url" content="https://moein-yoo.github.io/fun/datasheet/">
+<meta property="og:title" content="Moein Yousefinia · MY-2027 Datasheet"><meta property="og:description" content="An alternate, playful view of Moein Yousefinia's site: his work in RF and analog circuits, semiconductor devices and cryogenic CMOS, presented as an IC datasheet.">
+<meta property="og:image" content="https://moein-yoo.github.io/fun/datasheet/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Moein Yousefinia"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://moein-yoo.github.io/fun/datasheet/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c8102e'/%3E%3Crect x='9' y='6' width='14' height='20' fill='%23fff'/%3E%3Cg fill='%23fff'%3E%3Crect x='5' y='8' width='3' height='2'/%3E%3Crect x='5' y='13' width='3' height='2'/%3E%3Crect x='5' y='18' width='3' height='2'/%3E%3Crect x='5' y='23' width='3' height='2'/%3E%3Crect x='24' y='8' width='3' height='2'/%3E%3Crect x='24' y='13' width='3' height='2'/%3E%3Crect x='24' y='18' width='3' height='2'/%3E%3Crect x='24' y='23' width='3' height='2'/%3E%3C/g%3E%3Ccircle cx='12' cy='9' r='1.2' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111214;--ink2:#3b3c40;--mute:#6a6b70;--hair:#d7d7d2;--hair2:#ebebe7;--paper:#fff;--viewer:#d5d5d0;--chrome:#f6f6f3;--red:#c8102e;--redt:#fcebee;--z:1;--sbw:264px;--tb:46px;
+--sans:'Archivo',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--tb) + 14px)}
+body{margin:0;background:var(--viewer);color:var(--ink);font:400 14px/1.5 var(--sans);font-kerning:normal;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:underline;text-decoration-color:#b5b5af;text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{color:var(--red);text-decoration-color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+button{font:inherit;color:inherit}
+.skip{position:fixed;left:8px;top:8px;transform:translateY(-200%);background:var(--ink);color:#fff;padding:8px 12px;z-index:60;font:500 12px var(--mono);text-decoration:none}
+.skip:focus{transform:none;color:#fff}
+.skip:not(:focus){clip-path:inset(50%);opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---------- toolbar */
+.tbar{position:fixed;inset:0 0 auto 0;height:var(--tb);z-index:40;background:var(--chrome);border-bottom:1px solid #c9c9c4;display:flex;align-items:center;gap:6px;padding:0 10px;font:500 12px/1 var(--sans)}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;min-width:30px;padding:0 9px;border:1px solid transparent;background:none;border-radius:999px;cursor:pointer;color:var(--ink2);text-decoration:none;white-space:nowrap;font:500 12px/1 var(--sans)}
+.tbtn:hover{background:#e9e9e5;color:var(--ink)}
+.tbtn[aria-pressed="true"],.tbtn.on{background:#fff;border-color:#c9c9c4;color:var(--ink)}
+.tbtn:disabled{opacity:.35;cursor:default;background:none}
+.tbtn svg{width:16px;height:16px;flex:none}
+.tsep{width:1px;height:20px;background:#d2d2cd;margin:0 4px;flex:none}
+.tbrand{display:flex;align-items:center;gap:8px;margin:0 6px;min-width:0;text-decoration:none}
+.tbrand b{font:800 14px/1 var(--sans);font-variation-settings:'wdth' 76;letter-spacing:.01em}
+.tbrand span.t{font:400 12.5px/1 var(--sans);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk{display:inline-grid;place-items:center;width:16px;height:16px;background:var(--red);color:#fff;font:800 7.5px/1 var(--sans);font-variation-settings:'wdth' 72;letter-spacing:.02em;flex:none}
+.tmid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px}
+.pgi{font:500 12px/1 var(--mono);color:var(--ink2);min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.pgi b{color:var(--ink);font-weight:600}
+.tright{margin-left:auto;display:flex;align-items:center;gap:4px}
+.seg{display:inline-flex;background:#e9e9e5;border-radius:999px;padding:2px}
+.seg .tbtn{height:26px;padding:0 10px}
+.tbtn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tbtn.pri:hover{background:#000;color:#fff}
+.tsec{display:none}
+.thome{border-color:#d2d2cd;background:#fff;margin-left:2px}
+.thome:hover{border-color:var(--ink)}
+.altnote{max-width:816px;margin:-12px auto 14px;text-align:center;font:400 12px/1.4 var(--sans);color:#55554f}
+.altnote a{color:var(--ink)}
+/* ---------- sidebar */
+.side{position:fixed;top:var(--tb);bottom:0;left:0;width:var(--sbw);z-index:30;background:#efefeb;border-right:1px solid #c9c9c4;overflow-y:auto;overscroll-behavior:contain;padding:14px 0 24px;transition:transform .22s cubic-bezier(.3,.7,.2,1)}
+body.sb-closed .side{transform:translateX(-100%);visibility:hidden;transition:transform .22s cubic-bezier(.3,.7,.2,1),visibility 0s .22s}
+.side h2{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 16px 10px}
+.bm{list-style:none;margin:0;padding:0}
+.bm a{display:flex;gap:8px;align-items:baseline;padding:5px 14px 5px 16px;font:500 12.5px/1.3 var(--sans);color:var(--ink2);text-decoration:none;border-left:2px solid transparent}
+.bm a .n{font:500 11px/1.3 var(--mono);color:var(--mute);min-width:2.3em;flex:none}
+.bm ol{list-style:none;margin:0 0 4px;padding:0}
+.bm ol a{padding-left:26px;font-weight:400;font-size:12px}
+.bm a:hover{background:#e5e5e0;color:var(--ink)}
+.bm a.cur{border-left-color:var(--red);color:var(--ink);background:#fff;font-weight:600}
+.bm a.cur .n{color:var(--red)}
+.bm a.curp{color:var(--ink)}
+.side-foot{margin:18px 16px 0;padding-top:12px;border-top:1px solid #d7d7d2;font:400 11px/1.5 var(--mono);color:var(--mute)}
+.side-foot a{color:var(--ink2)}
+.scrim{display:none}
+/* ---------- viewer */
+.viewer{padding:calc(var(--tb) + 26px) 24px 40px;margin-left:var(--sbw);transition:margin-left .22s cubic-bezier(.3,.7,.2,1)}
+body.sb-closed .viewer{margin-left:0}
+.page{zoom:var(--z);position:relative;width:816px;height:1056px;margin:0 auto 26px;background:var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.10),0 10px 30px -8px rgba(0,0,0,.16);padding:30px 50px 22px;display:flex;flex-direction:column;font-size:11px;line-height:1.48}
+.ph{display:flex;justify-content:space-between;align-items:center;border-bottom:.75px solid var(--ink);padding-bottom:6px;font:400 .78em/1 var(--mono);letter-spacing:.04em;color:var(--ink2)}
+.ph-l{display:flex;align-items:center;gap:7px}
+.ph-l b{font:800 1.35em/1 var(--sans);font-variation-settings:'wdth' 76;color:var(--ink);letter-spacing:.02em}
+.ph .mk{width:13px;height:13px;font-size:6px}
+.pb{flex:1;min-height:0;padding-top:16px}
+.pf{display:flex;justify-content:space-between;align-items:baseline;border-top:.75px solid var(--hair);padding-top:7px;font:400 .78em/1.2 var(--mono);color:var(--mute)}
+.pf a{color:var(--ink2)}
+.pf-n{font-weight:600;color:var(--ink);font-size:1.15em}
+/* ---------- type inside pages */
+.page p{margin:0 0 .65em}
+.page h1,.page h2,.page h3,.page h4{margin:0;color:var(--ink);font-family:var(--sans)}
+.page h2{font-size:1.32em;line-height:1.2;font-weight:700;font-variation-settings:'wdth' 90;margin:1.35em 0 .55em;display:flex;gap:.55em;align-items:baseline;scroll-margin-top:70px}
+.page h3{font-size:1.1em;line-height:1.25;font-weight:700;font-variation-settings:'wdth' 92;margin:1.2em 0 .45em;display:flex;gap:.5em;align-items:baseline;scroll-margin-top:70px}
+.page h4{font-size:1.02em;line-height:1.3;font-weight:700;margin:1em 0 .3em;display:flex;gap:.5em;align-items:baseline;scroll-margin-top:70px}
+.page .n{font-variant-numeric:tabular-nums;flex:none}
+.page .tt{flex:1}
+.pb>section:first-child>h2:first-child,.pb>section:first-child>h3:first-child,.c3>section>h2:first-child,.c2>section>h3:first-child,.c2>section>h4:first-child,.feats .feat>h4:first-child{margin-top:0}
+.page h2.plain{display:block}
+.pinb{flex:none;font:600 .74em/1 var(--mono);letter-spacing:.05em;color:var(--mute);text-decoration:none;border:1px solid var(--hair);padding:.32em .5em;border-radius:999px;align-self:center;white-space:nowrap}
+.pinb:hover{color:var(--red);border-color:var(--red)}
+.small{font-size:.92em}
+.mut{color:var(--mute)}
+.page ul.bl{list-style:none;margin:0 0 .6em;padding:0}
+.page ul.bl li{position:relative;padding-left:1.25em;margin-bottom:.38em}
+.page ul.bl li::before{content:'';position:absolute;left:.15em;top:.6em;width:.42em;height:.42em;background:var(--ink)}
+.page ul.bl ul{list-style:none;padding:0;margin:.25em 0 0}
+.page ul.bl ul li{padding-left:1.1em;margin-bottom:.15em;color:var(--ink2)}
+.page ul.bl ul li::before{width:.55em;height:1px;top:.72em;background:var(--ink2)}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%,30%{background:var(--redt);box-shadow:-6px 0 0 var(--redt),6px 0 0 var(--redt)}100%{background:transparent;box-shadow:-6px 0 0 transparent,6px 0 0 transparent}}
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw+.tw{margin-top:.9em}
+.page table{width:100%;border-collapse:collapse;font:400 .88em/1.38 var(--mono)}
+.page th{font:600 .82em/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;text-align:left;vertical-align:bottom;border-top:1.25px solid var(--ink);border-bottom:.75px solid var(--ink);padding:.5em .55em .45em;background:#f4f4f1}
+.page td{border-bottom:.75px solid var(--hair);padding:.38em .55em;vertical-align:top}
+.page td.num,.page th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.page td.c,.page th.c{text-align:center}
+.page td.b{font-weight:600}
+.page td.nw{white-space:nowrap}
+.page tr.grp td{font:600 .86em/1.2 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding:.55em .55em .35em;border-bottom-color:var(--ink2)}
+.tcap{font:700 .95em/1.3 var(--sans);margin:1em 0 .4em!important;text-align:left}
+.tn{font:400 .8em/1.45 var(--mono);color:var(--mute);margin:.45em 0 0!important}
+.tn p{margin:0 0 .2em}
+.cond{font:400 .86em/1.4 var(--mono);color:var(--mute);margin:-.1em 0 .6em!important}
+.cap{font:700 .93em/1.35 var(--sans);text-align:center;margin:.55em 0 0}
+.capn{display:block;font:400 .84em/1.4 var(--mono);color:var(--mute);margin-top:.2em}
+sup{font-size:.68em;line-height:0}
+.st{display:inline-block;font:600 .82em/1 var(--mono);letter-spacing:.06em;color:var(--mute);border:1px solid var(--hair);padding:.25em .4em}
+.st.on{color:var(--red);border-color:var(--red)}
+/* grids */
+.c3{display:grid;grid-template-columns:1.05fr .95fr 1.15fr;gap:0 22px;font-size:1.05em}
+.c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px}
+/* page 1 */
+.fp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:-4px}
+.fp-brand{display:flex;align-items:center;gap:14px}
+.mk.lg{width:34px;height:34px;font-size:14px}
+.fp-folder{display:flex;gap:6px}
+.fp-folder a{display:flex;align-items:center;gap:6px;border:1px solid var(--hair);padding:.35em .6em .35em .45em;text-decoration:none;font:600 .78em/1.15 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.fp-folder a:hover{border-color:var(--red);color:var(--red)}
+.fp-folder .ico{width:15px;height:15px;flex:none}
+.fp-pn{text-align:right;font:800 3.1em/0.9 var(--sans);font-variation-settings:'wdth' 66;letter-spacing:-.005em}
+.fp-pn small{display:none;font:400 .245em/1.3 var(--mono);letter-spacing:.04em;color:var(--ink2);margin-top:.55em;font-variation-settings:normal}
+.fp-title{border-top:2px solid var(--ink);border-bottom:.75px solid var(--ink);margin:14px 0 16px;padding:10px 0 11px}
+.page h1{font:700 2.05em/1.1 var(--sans);font-variation-settings:'wdth' 86;letter-spacing:-.01em}
+.h1pn{color:var(--ink)}
+.h1sub{display:block;font:400 .62em/1.25 var(--sans);font-variation-settings:'wdth' 94;margin-top:.3em;color:var(--ink)}
+.side-note{margin-top:.8em!important;font-size:.92em;color:var(--ink2);border-top:.75px solid var(--hair);padding-top:.6em}
+.fp-low{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 0;margin-top:14px;border-top:.75px solid var(--hair);padding-top:16px}
+.sbd{font-size:1.12em}
+.fp-bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+.hl .tcap,.devinfo .tcap{margin-top:0!important}
+.hlist{margin:0;padding:0;list-style:none;counter-reset:h}
+.hlist li{counter-increment:h;position:relative;padding-left:1.9em;margin-bottom:.5em}
+.hlist li::before{content:counter(h);position:absolute;left:0;top:.05em;width:1.35em;height:1.35em;display:grid;place-items:center;border:1px solid var(--ink);font:600 .8em/1 var(--mono)}
+.hlist b{font-weight:700}
+.sbd{margin:0}
+.sbd-in{position:relative;padding:0 40px}
+.sbd-chip{position:relative;border:1.25px solid var(--ink);padding:20px 12px 12px}
+.sbd-tag{position:absolute;top:5px;left:8px;font:600 .74em/1 var(--mono);letter-spacing:.08em;color:var(--mute)}
+.sbd-row{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:stretch}
+.blk{border:1px solid var(--ink);padding:.5em .55em;background:#fff}
+.blk b{display:block;font:700 .8em/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.blk span{display:block;font-size:.86em;color:var(--ink2);margin-top:.2em;line-height:1.3}
+.arr{position:relative;display:block}
+.arr::before{content:'';position:absolute;left:2px;right:5px;top:50%;height:1px;background:var(--ink)}
+.arr::after{content:'';position:absolute;right:1px;top:calc(50% - 3.5px);border:3.5px solid transparent;border-left:5px solid var(--ink);border-right:0}
+.sbd-up{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;height:20px}
+.sbd-up i{position:relative}
+.sbd-up i:nth-child(2){grid-column:3}.sbd-up i:nth-child(3){grid-column:5}
+.sbd-up i::before{content:'';position:absolute;left:50%;top:5px;bottom:1px;width:1px;background:var(--ink)}
+.sbd-up i::after{content:'';position:absolute;left:calc(50% - 3px);top:0;border:3.5px solid transparent;border-bottom:5px solid var(--ink);border-top:0}
+.bus{border:1px dashed var(--ink2);padding:.45em .55em}
+.bus b{font:700 .78em/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-right:.6em}
+.bus span{font:400 .84em/1.3 var(--mono);color:var(--ink2)}
+.sbd-io{position:absolute;top:44px;font:600 .72em/1 var(--mono);letter-spacing:.07em;width:38px}
+.sbd-io::after{content:'';display:block;height:1px;background:var(--ink);margin-top:4px}
+.sbd-io::before{content:'';position:absolute;right:0;top:9px;border:3.5px solid transparent;border-left:5px solid var(--ink);border-right:0}
+.sbd-io.in{left:0}.sbd-io.out{right:0;text-align:right}
+.devinfo .tcap{margin-top:0!important}
+/* toc */
+.toc{list-style:none;margin:0 0 6px;padding:0;columns:2;column-gap:30px;font-size:1em}
+.toc>li{break-inside:avoid}
+.toc a{display:flex;align-items:baseline;gap:.5em;text-decoration:none;padding:.16em 0}
+.toc>li>a{font-weight:600}
+.toc .n{min-width:2.2em;font-variant-numeric:tabular-nums}
+.toc ol{list-style:none;margin:0;padding:0 0 0 2.2em;color:var(--ink2)}
+.toc .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.toc .d{flex:1;border-bottom:1px dotted #9e9e98;min-width:10px;transform:translateY(-3px)}
+.toc .p{font:500 .92em var(--mono)}
+.toc a:hover .t,.toc a:hover .p{color:var(--red)}
+.fam td:first-child{white-space:nowrap}
+/* pinout */
+.pinlay{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0 26px;align-items:start}
+.pinfig{margin:0}
+.pkgsw{display:flex;justify-content:center;gap:2px;background:#efefeb;border-radius:999px;padding:2px;width:max-content;margin:0 auto 8px}
+.pkgsw button{border:0;background:none;border-radius:999px;padding:.45em .9em;font:600 .8em/1 var(--mono);letter-spacing:.04em;color:var(--mute);cursor:pointer}
+.pkgsw button[aria-checked="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #d0d0cb}
+.pinsvg{display:block;width:100%;height:auto;overflow:visible}
+.pinsvg .body{fill:#fafaf8;stroke:var(--ink);stroke-width:1.5}
+.pinsvg .dot{fill:var(--ink)}
+.pinsvg .tpad{fill:none;stroke:#b9b9b3;stroke-width:1;stroke-dasharray:4 3}
+.pinsvg .lead{fill:#fff;stroke:var(--ink);stroke-width:1.2}
+.pinsvg .pnum{font:500 10.5px var(--mono);fill:var(--ink2)}
+.pinsvg .pname{font:600 13px var(--mono);fill:var(--ink);letter-spacing:.04em}
+.pinsvg .wire{fill:none;stroke:#a7a7a1;stroke-width:.9;stroke-linecap:round}
+.pinsvg .die{fill:#f0f0ed;stroke:#8a8a85;stroke-width:1}
+.pinsvg .pad{fill:#d6d6d1}
+.pinsvg .dielbl{font:600 7px var(--mono);fill:#8a8a85;letter-spacing:.08em}
+.pinsvg .dgrid{stroke:#e0e0db;stroke-width:.5}
+.pinsvg .ann{font:500 8.5px var(--mono);fill:#a5a59f;letter-spacing:.08em}
+.pinsvg a{cursor:pointer;outline:none;text-decoration:none}
+.pinsvg text{text-decoration:none}
+.pinsvg .hit{fill:transparent}
+.pinsvg a.act .lead{fill:var(--red);stroke:var(--red)}
+.pinsvg a.act .pname,.pinsvg a.act .pnum{fill:var(--red)}
+.pinsvg a.act .wire{stroke:var(--red);stroke-width:1.7}
+.pinsvg a.act .pad{fill:var(--red)}
+.pinsvg a:focus-visible .hit{stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 2}
+.pinsvg.anim a.act .wire{stroke-dasharray:var(--L) var(--L);animation:trace .45s cubic-bezier(.3,.7,.2,1) both}
+@keyframes trace{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}
+.pinsvg .pkg{transition:opacity .2s}
+.pinread{border-top:.75px solid var(--ink);margin-top:4px;padding-top:.5em;min-height:4.3em;font:400 .9em/1.45 var(--mono);color:var(--ink2)}
+.pinread b{color:var(--red);font-weight:600}
+.pinread .go{color:var(--ink)}
+.pintable tbody tr{cursor:pointer}
+.pintable tbody tr:hover td,.pintable tbody tr.act td{background:var(--redt)}
+.pintable tbody tr.act td:first-child,.pintable tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--red)}
+.pintable tbody tr:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.pintable td a{text-decoration:none;color:var(--mute);white-space:nowrap}
+.pintable td a::before{content:'§'}
+/* figures */
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 26px}
+.span2{grid-column:1/-1}
+.fig{margin:0 0 6px}
+.illus{display:inline-block;font:600 .72em/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);border:1px solid var(--hair);padding:.2em .45em;margin-bottom:.4em}
+.plothost{position:relative;width:100%;touch-action:pan-y;cursor:crosshair;outline:none}
+.plothost svg{display:block;width:100%;height:auto}
+.plothost text{font-family:var(--mono)}
+.plothost:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.readout{font:400 .9em/1.45 var(--mono);color:var(--ink2);text-align:center;min-height:2.9em;padding:.3em 0 .5em;border-bottom:.75px solid var(--hair);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.readout b{color:var(--red);font-weight:600}
+.steer{display:flex;align-items:center;justify-content:center;gap:10px;font:400 .88em var(--mono);margin-top:.3em;flex-wrap:wrap}
+.steer input{width:150px;accent-color:var(--red)}
+.steer output{min-width:12em;font-variant-numeric:tabular-nums}
+/* detailed */
+.tools td:first-child{white-space:nowrap}
+.feats{gap:4px 26px}
+.feat{border-top:.75px solid var(--hair);padding-top:.75em;margin-top:.4em}
+.feats .feat:nth-child(-n+2){border-top:0;padding-top:0;margin-top:0}
+.meta{font:400 .86em/1.45 var(--mono);color:var(--mute);margin-bottom:.45em!important}
+.tags{font:500 .84em/1.5 var(--mono);color:var(--ink2)}
+.tags span+span::before{content:' · ';color:#a5a5a0}
+/* application */
+.note{border-left:2px solid var(--ink);padding:.15em 0 .15em .8em;font-size:.95em;color:var(--ink2);margin:0 0 .6em}
+.note b{font:700 .82em var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-right:.5em}
+.ta{margin:.4em 0 .8em}
+.ta-grid{display:grid;grid-template-columns:minmax(0,1.15fr) 80px minmax(0,1fr) 80px minmax(0,1.15fr);align-items:center;padding:14px 0 6px;font-size:1.06em}
+.ta-col{gap:16px!important}
+.ta-col{display:flex;flex-direction:column;gap:12px}
+.tb{border:1px solid var(--ink);padding:.45em .6em;background:#fff}
+.tb b{display:block;font:700 .82em/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.tb span{display:block;font-size:.88em;color:var(--ink2)}
+.ta-wires{display:flex;flex-direction:column;gap:12px;align-self:stretch;justify-content:space-around}
+.ta-wires i{position:relative;display:block;height:1px;background:var(--ink)}
+.ta-wires em{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;font:600 .72em/1 var(--mono);font-style:normal;letter-spacing:.05em;white-space:nowrap;color:var(--red)}
+.ta-wires i::after{content:'';position:absolute;top:-3.5px;border:3.5px solid transparent}
+.ta-wires.l i::after{right:0;border-left:5px solid var(--ink);border-right:0}
+.ta-wires.r i::after{right:0;border-left:5px solid var(--ink);border-right:0}
+.ta-ic{position:relative;border:1.5px solid var(--ink);align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.2em .6em;background:repeating-linear-gradient(0deg,transparent 0 11px,#f3f3f0 11px 12px)}
+.ta-ic::before{content:'';position:absolute;top:8px;left:8px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.ta-pn{font:800 1.5em/1 var(--sans);font-variation-settings:'wdth' 70;background:#fff;padding:0 .2em}
+.ta-sub{font:400 .8em/1.35 var(--mono);color:var(--ink2);margin-top:.45em;background:#fff;padding:0 .2em}
+.ta-gnd{display:none;position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font:600 .72em/1 var(--mono);color:var(--mute);padding-top:12px;border-left:0}
+.ta-gnd::before{content:'';position:absolute;left:50%;top:-1px;height:10px;width:1px;background:var(--ink)}
+.steps{margin:0;padding-left:1.3em}
+.steps li{margin-bottom:.3em}
+.ex{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0 26px;border-top:.75px solid var(--hair);padding-top:.9em;margin-top:.9em}
+.ex:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.ex .tcap{margin-top:.2em!important}
+.gh{display:inline-flex;align-items:center;gap:.45em;font:500 .9em var(--mono)}
+.gh .ico{width:13px;height:13px}
+/* layout / support */
+.tz{border:1px solid var(--ink);padding:.7em .8em}
+.tzr{display:grid;grid-template-columns:6.5em auto 1fr;align-items:baseline;gap:.8em;padding:.25em 0}
+.tzr b{font:600 1.6em/1 var(--mono);font-variant-numeric:tabular-nums}
+.tzr .mut{font:400 .86em var(--mono);text-align:right}
+.tzd{border-top:.75px solid var(--hair);margin-top:.45em;padding-top:.45em;font:400 .86em/1.4 var(--mono);color:var(--ink2)}
+.mt{margin-top:.9em}
+.core{margin-top:.6em!important;line-height:1.6}
+/* revisions + ordering */
+.revh{font:700 .98em/1.35 var(--sans);margin:.95em 0 .25em!important}
+.revl{list-style:none;margin:0;padding:0}
+.revl a{display:flex;gap:.6em;align-items:baseline;text-decoration:none;padding:.14em 0}
+.revl a::before{content:'';flex:none;width:.38em;height:.38em;background:var(--ink);transform:translateY(-.15em)}
+.revl .w{font:400 .88em var(--mono);color:var(--mute);white-space:nowrap}
+.revl .d{flex:1;border-bottom:1px dotted #9e9e98;min-width:12px;transform:translateY(-3px)}
+.revl .p{font:500 .9em var(--mono);white-space:nowrap}
+.revl a:hover .t,.revl a:hover .p{color:var(--red)}
+.ord{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:0 26px;align-items:start}
+.photo{margin:2.4em 0 0}
+.photo img{display:block;width:150px;height:150px;object-fit:cover;border:1px solid var(--hair)}
+.photo.nophoto{display:none}
+.orderbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:1em!important}
+.btn{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--ink);border-radius:999px;padding:.55em 1em;font:600 .9em/1 var(--sans);text-decoration:none;color:var(--ink)}
+.btn .ico{width:14px;height:14px}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{color:var(--red);border-color:var(--red)}
+.notice{margin-top:1.2em;border:1px solid var(--ink);padding:.7em .9em;font-size:.92em;color:var(--ink2)}
+.notice b{font:700 .82em var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin-right:.5em}
+.vfoot{text-align:center;font:400 11px var(--mono);color:#6f6f6a;margin:0 0 8px}
+/* ---------- tablet: sidebar overlays */
+@media screen and (max-width:1199px){
+ .viewer{margin-left:0!important}
+ .side{box-shadow:8px 0 30px -10px rgba(0,0,0,.25)}
+ body:not(.sb-closed) .scrim{display:block;position:fixed;inset:var(--tb) 0 0 0;background:rgba(20,20,20,.18);z-index:25}
+}
+@media screen and (max-width:900px){.tbrand span.t{display:none}}
+/* ---------- phone: one continuous sheet */
+@media screen and (max-width:899px){
+ :root{--tb:50px}
+ body{background:#fff}
+ .tbar{padding:0 6px;gap:2px}
+ .tmid,.tright .seg,.tright .tsep,#btnPrint,#zLbl,.tbrand b+span{display:none}
+ .tbtn.pri span{display:none}
+ .thome .thl{display:none}
+ .thome{padding:0 7px}
+ .altnote{margin:0;padding:10px 18px;background:#f3f3f0;border-bottom:1px solid #e2e2dd;text-align:left;font-size:12.5px}
+ .tbtn.pri{padding:0 10px}
+ .tsec{display:block;flex:1;min-width:0;font:500 11.5px/1.25 var(--mono);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+ .tsec b{display:block;font:800 13px/1.1 var(--sans);font-variation-settings:'wdth' 76;color:var(--ink)}
+ .tbrand{margin:0 2px}
+ .tbrand b{display:none}
+ .tright{margin-left:0}
+ .viewer{padding:var(--tb) 0 0}
+ .page{zoom:1!important;width:auto;height:auto;margin:0;box-shadow:none;padding:18px 18px 10px;font-size:14px;border-bottom:8px solid #ededea}
+ .ph{display:none}
+ .pb{padding-top:4px}
+ .pf{margin-top:18px;font-size:10.5px}
+ .pf .pf-c{display:none}
+ .c3,.c2,.fp-low,.pinlay,.figs,.ex,.ord{grid-template-columns:minmax(0,1fr)}
+ .c3>section+section,.c2>section+section{margin-top:.6em}
+ .c3>section+section>h2:first-child,.c2>section+section>h3:first-child{margin-top:1.1em}
+ .feats .feat:nth-child(2){border-top:.75px solid var(--hair);padding-top:.75em;margin-top:.4em}
+ .fp-top{flex-direction:column-reverse;align-items:stretch;gap:12px}
+ .fp-pn{text-align:left;font-size:2.4em}
+ .fp-folder{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1}
+ .fp-brand .mk.lg{display:none}
+ .fp-folder a{padding:.55em .6em}
+ .page h1{font-size:1.85em}
+ .toc{columns:1}
+ .sbd-in{padding:0}
+ .sbd-io{display:none}
+ .sbd-row{grid-template-columns:minmax(0,1fr)}
+ .sbd-row .arr{height:16px}
+ .sbd-row .arr::before{left:50%;right:auto;top:2px;bottom:5px;width:1px;height:auto}
+ .sbd-row .arr::after{left:calc(50% - 3.5px);right:auto;top:auto;bottom:0;border:3.5px solid transparent;border-top:5px solid var(--ink);border-bottom:0}
+ .sbd-up{grid-template-columns:1fr;height:18px}.sbd-up i:nth-child(n+2){display:none}
+ .fp-bot{grid-template-columns:minmax(0,1fr);gap:1em}
+ .pinfig{max-width:420px;margin:0 auto}
+ .ta-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .ta-wires{flex-direction:row;justify-content:center;height:34px;gap:28px}
+ .ta-wires i{width:1px;height:100%}
+ .ta-wires i::after{top:auto;bottom:-1px;left:-3.5px;right:auto!important;border:3.5px solid transparent!important;border-top:5px solid var(--ink)!important;border-bottom:0!important}
+ .ta-wires em{display:none}
+ .ta-ic{padding:1em}
+ .ta-gnd{display:none}
+ .ta-col{gap:8px}
+ .photo{margin:1em 0 0}
+ .tzr{grid-template-columns:5.5em auto 1fr}
+ .tw{margin:0 -2px}
+ .page table.fam{min-width:620px}
+ .page table.ect{min-width:520px}
+ .ect th:nth-child(3),.ect td:nth-child(3){display:none}
+ .ex .tcap{margin-top:.8em!important}
+ .side{width:min(86vw,320px)}
+ .vfoot{padding:14px 0 18px;margin:0;background:#ededea}
+}
+
+@media screen and (min-width:600px) and (max-width:899px){
+ .page{padding-left:max(24px,calc(50% - 330px));padding-right:max(24px,calc(50% - 330px))}
+ .altnote{padding-left:max(24px,calc(50% - 330px));padding-right:max(24px,calc(50% - 330px))}
+}
+@media screen and (max-width:480px){
+ .revl a{flex-wrap:wrap;column-gap:.6em;row-gap:0}
+ .revl .t{flex:1 1 calc(100% - 1.2em)}
+ .revl .w{margin-left:1em}
+}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}.pinsvg.anim a.act .wire{animation:none;stroke-dasharray:none}.side,.viewer,.pinsvg .pkg{transition:none!important}}
+/* ---------- print: one page per sheet */
+@page{size:letter;margin:0}
+@media print{
+ body{background:#fff}
+ .tbar,.side,.scrim,.skip,.steer,.readout,.pinread,.pkgsw,.vfoot,.pinb,.altnote{display:none!important}
+ .viewer{padding:0!important;margin:0!important}
+ .page{zoom:1!important;width:8.5in;height:11in;margin:0;box-shadow:none;break-after:page;page-break-after:always;font-size:11px!important;padding:30px 50px 22px!important;border:0!important}
+ .page:last-of-type{break-after:auto;page-break-after:auto}
+ .ph{display:flex!important}
+ a{text-decoration:none}
+}
+</style>
+</head><body>
+<a class="skip" href="#page-1">Skip to the datasheet</a>
+<header class="tbar" role="toolbar" aria-label="Datasheet viewer">
+<button class="tbtn" id="btnSide" type="button" aria-controls="side" aria-expanded="true" title="Bookmarks"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h11v10h-11zM6 3v10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Toggle bookmarks</span></button>
+<a class="tbrand" href="#top"><span class="mk" aria-hidden="true">MY</span><b>MY-2027</b><span class="t">Moein Yousefinia · Datasheet</span></a>
+<a class="tbtn thome" href="../../" title="Main site: moein-yoo.github.io"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="thl">Main site</span></a>
+<div class="tsec" id="tsec" aria-hidden="true"></div>
+<div class="tmid"><button class="tbtn" id="pgPrev" type="button" title="Previous page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Previous page</span></button><span class="pgi" aria-live="polite"><span class="sr">Page </span><b id="pgCur">1</b> / 10</span><button class="tbtn" id="pgNext" type="button" title="Next page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Next page</span></button></div>
+<div class="tright">
+<button class="tbtn" id="btnBack" type="button" title="Previous view (back)" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2.5 7.5 6 11M3 7.5h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Previous view</span></button>
+<span class="tsep"></span>
+<span class="seg" role="group" aria-label="Zoom"><button class="tbtn" id="zFit" type="button" aria-pressed="true">Fit width</button><button class="tbtn" id="z100" type="button" aria-pressed="false">100%</button></span>
+<span class="pgi" id="zLbl" aria-hidden="true" style="min-width:44px">100%</span>
+<span class="tsep"></span>
+<button class="tbtn" id="btnPrint" type="button" title="Print or save as PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1h-1.5M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Print</span></button>
+<a class="tbtn pri" href="mailto:moein.yoo@gmail.com" title="Email moein.yoo@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8.5H2zM2.3 4.3L8 9l5.7-4.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Contact</span></a>
+</div></header>
+<nav class="side" id="side" aria-label="Bookmarks"><h2>Bookmarks</h2><ol class="bm"><li><a href="#features"><span class="n">1</span><span class="t">Features</span></a></li><li><a href="#applications"><span class="n">2</span><span class="t">Applications</span></a></li><li><a href="#description"><span class="n">3</span><span class="t">Description</span></a></li><li><a href="#comparison"><span class="n">4</span><span class="t">Device Comparison</span></a></li><li><a href="#pins"><span class="n">5</span><span class="t">Pin Configuration and Functions</span></a></li><li><a href="#specs"><span class="n">6</span><span class="t">Specifications</span></a><ol><li><a href="#amr"><span class="n">6.1</span><span class="t">Absolute Maximum Ratings</span></a></li><li><a href="#roc"><span class="n">6.2</span><span class="t">Recommended Operating Conditions</span></a></li><li><a href="#ec"><span class="n">6.3</span><span class="t">Electrical Characteristics</span></a></li><li><a href="#tpc"><span class="n">6.4</span><span class="t">Typical Characteristics</span></a></li></ol></li><li><a href="#detailed"><span class="n">7</span><span class="t">Detailed Description</span></a><ol><li><a href="#overview"><span class="n">7.1</span><span class="t">Overview</span></a></li><li><a href="#fbd"><span class="n">7.2</span><span class="t">Functional Block Diagram</span></a></li><li><a href="#features-desc"><span class="n">7.3</span><span class="t">Feature Description</span></a></li></ol></li><li><a href="#application"><span class="n">8</span><span class="t">Application and Implementation</span></a><ol><li><a href="#appinfo"><span class="n">8.1</span><span class="t">Application Information</span></a></li><li><a href="#typapp"><span class="n">8.2</span><span class="t">Typical Application</span></a></li><li><a href="#examples"><span class="n">8.3</span><span class="t">Application Examples</span></a></li></ol></li><li><a href="#layout"><span class="n">9</span><span class="t">Layout</span></a><ol><li><a href="#layout-g"><span class="n">9.1</span><span class="t">Layout Guidelines</span></a></li></ol></li><li><a href="#support"><span class="n">10</span><span class="t">Device and Documentation Support</span></a><ol><li><a href="#devsupport"><span class="n">10.1</span><span class="t">Development Support</span></a></li><li><a href="#teaching"><span class="n">10.2</span><span class="t">Training: Teaching</span></a></li><li><a href="#courses"><span class="n">10.3</span><span class="t">Coursework</span></a></li></ol></li><li><a href="#revisions"><span class="n">11</span><span class="t">Revision History</span></a></li><li><a href="#ordering"><span class="n">12</span><span class="t">Mechanical, Packaging, and Orderable Information</span></a></li></ol>
+<div class="side-foot">MY-2027 · Rev. A<br>Updated December 2026<br><a href="mailto:moein.yoo@gmail.com">moein.yoo@gmail.com</a><br><a href="../../">← Main site</a></div></nav><div class="scrim" id="scrim"></div>
+<main class="viewer" id="viewer">
+<p class="altnote">An alternate, playful view of my main site. For the plain version, visit <a href="../../">moein-yoo.github.io</a>.</p>
+<article class="page front" id="page-1" data-page="1" aria-label="Page 1: Front page"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<div class="fp-top">
+ <div class="fp-brand"><span class="mk lg" aria-hidden="true">MY</span><span class="fp-folder">
+  <a href="https://github.com/moein-yoo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path fill="currentColor" d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></svg><span>Tools &amp;<br>software</span></a>
+  <a href="mailto:moein.yoo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="2.75" y="5.25" width="18.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Order<br>now</span></a>
+  <a href="#ordering"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6 2.75h8.5l3.75 3.75v14.75H6z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14.25 2.75V6.75h4M8.75 11h6.5M8.75 14h6.5M8.75 17h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Technical<br>documents</span></a>
+  <a href="https://www.linkedin.com/in/moein-yousefinia-335269284" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="2.75" y="2.75" width="18.5" height="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M7 10h2.2v7H7zM8.1 6.6a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM10.9 10H13v1c.35-.6 1.15-1.2 2.35-1.2 2.2 0 2.65 1.4 2.65 3.3V17h-2.2v-3.4c0-.85-.05-1.9-1.2-1.9-1.2 0-1.4.9-1.4 1.85V17h-2.3z"/></svg><span>Support &amp;<br>community</span></a></span></div>
+ <div class="fp-pn"><span aria-hidden="true">MY-2027</span><small>SLMY2027A – DECEMBER 2026</small></div>
+</div>
+<header class="fp-title"><h1 id="top" tabindex="-1"><span class="h1pn">MY-2027</span> Moein Yousefinia<span class="h1sub">Electrical Engineer: RF, Analog and Cryogenic Devices</span></h1></header>
+<div class="c3">
+ <section aria-labelledby="features"><h2 id="features" tabindex="-1"><span class="n">1</span>Features</h2>
+  <ul class="bl">
+   <li>B.Sc. Electrical Engineering, Sharif University of Technology: GPA 19.26 / 20</li>
+   <li>Cryogenic CMOS thesis: 65-nm MOSFET physics at 77 K, potentially 4 K</li>
+   <li>RF / mmWave design
+    <ul><li>28-GHz printed dipole antenna</li><li>10.5-GHz eight-element phased array, 14.06 dBi peak gain</li></ul></li>
+   <li>Analog IC design: two-stage CMOS op-amp, 60.5 dB DC gain, 61.9° phase margin</li>
+   <li>Signal processing and nonconvex optimization</li>
+   <li>Head TA, Electronics I and II; 13 course offerings since Fall 2024</li>
+   <li>4th nationwide, Iranian University Entrance Examination, among about 150,000 applicants</li>
+  </ul></section>
+ <section aria-labelledby="applications"><h2 id="applications" tabindex="-1"><span class="n">2</span>Applications</h2>
+  <ul class="bl">
+   <li><a href="#f-cryo">Cryogenic RF and quantum interface electronics</a></li>
+   <li><a href="#x-array">RF / mmWave circuits and phased-array systems</a></li>
+   <li><a href="#overview">Semiconductor physics and nanoelectronics</a></li>
+   <li><a href="#x-opamp">Analog and mixed-signal integrated circuits</a></li>
+  </ul>
+  <p class="side-note">Languages: Turkish and Persian (native), English (professional working proficiency). Based in Tehran, Iran.</p>
+ </section>
+ <section aria-labelledby="description"><h2 id="description" tabindex="-1"><span class="n">3</span>Description</h2>
+  <p>I am a fourth-year Electrical Engineering student at Sharif University of Technology. I work where device physics meets circuit design: how transistors behave, and how to build RF and analog circuits on top of them.</p>
+  <p>My current research looks at MOSFETs at cryogenic temperatures, with the long-term aim of reliable RF and mixed-signal interfaces for quantum systems. Alongside it I have worked on antennas and phased arrays, on nonconvex optimization, and on graph signal processing.</p>
+ </section>
+</div>
+<div class="fp-low">
+ <figure class="sbd" id="sbd">
+<div class="sbd-in" role="img" aria-label="Simplified block diagram: device physics feeds analog and RF circuits, which feed fields and antenna arrays. A control and compute bus of methods, programming and digital tools supports all three.">
+ <span class="sbd-io in" aria-hidden="true">SPEC</span>
+ <div class="sbd-chip"><span class="sbd-tag">MY-2027</span>
+  <div class="sbd-row">
+   <div class="blk"><b>Device physics</b><span>MOSFETs from 300 K to 4 K</span></div><i class="arr"></i>
+   <div class="blk"><b>Analog / RF circuits</b><span>bias, feedback, compensation</span></div><i class="arr"></i>
+   <div class="blk"><b>Fields &amp; arrays</b><span>antennas, S-parameters</span></div>
+  </div>
+  <div class="sbd-up" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bus"><b>Control &amp; compute bus</b><span>signal processing · convex optimization · MATLAB · Python · Verilog</span></div>
+ </div>
+ <span class="sbd-io out" aria-hidden="true">DESIGN</span>
+</div>
+<figcaption class="cap">Simplified Block Diagram</figcaption></figure>
+ <div class="fp-bot">
+ <div class="hl"><p class="tcap">Product Highlights</p>
+  <ol class="hlist">
+   <li><b>From transistor to antenna.</b> Device physics, analog circuit design and RF arrays in one part.</li>
+   <li><b>Cryogenic-ready.</b> Thesis on 65-nm MOSFET physics from 300 K down to 77 K, with 4 K as the target.</li>
+   <li><b>Field-proven support.</b> Head TA of Electronics I and II, 13 course offerings since Fall 2024.</li>
+  </ol></div>
+ <div class="devinfo">
+  <p class="tcap">Device Information</p>
+  <div class="tw"><table><thead><tr><th>Part number</th><th>Package<sup>(1)</sup></th><th>Body size (nom)</th></tr></thead>
+  <tbody><tr><td rowspan="2">MY-2027</td><td>PDIP (16)</td><td>19.30 mm × 6.35 mm</td></tr><tr><td>QFN (16)</td><td>3.00 mm × 3.00 mm</td></tr></tbody></table></div>
+  <p class="tn">(1) For all available packages, see the orderable addendum at the <a href="#ordering">end of the data sheet</a>.</p>
+ </div>
+ </div>
+</div>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">1</span></div></article><article class="page " id="page-2" data-page="2" aria-label="Page 2: Contents and device comparison"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section class="tocwrap" aria-labelledby="toc-h"><h2 id="toc-h" class="plain">Table of Contents</h2><ol class="toc"><li><a href="#features"><span class="n">1</span><span class="t">Features</span><span class="d"></span><span class="p">1</span></a></li><li><a href="#applications"><span class="n">2</span><span class="t">Applications</span><span class="d"></span><span class="p">1</span></a></li><li><a href="#description"><span class="n">3</span><span class="t">Description</span><span class="d"></span><span class="p">1</span></a></li><li><a href="#comparison"><span class="n">4</span><span class="t">Device Comparison</span><span class="d"></span><span class="p">2</span></a></li><li><a href="#pins"><span class="n">5</span><span class="t">Pin Configuration and Functions</span><span class="d"></span><span class="p">3</span></a></li><li><a href="#specs"><span class="n">6</span><span class="t">Specifications</span><span class="d"></span><span class="p">4</span></a><ol><li><a href="#amr"><span class="n">6.1</span><span class="t">Absolute Maximum Ratings</span><span class="d"></span><span class="p">4</span></a></li><li><a href="#roc"><span class="n">6.2</span><span class="t">Recommended Operating Conditions</span><span class="d"></span><span class="p">4</span></a></li><li><a href="#ec"><span class="n">6.3</span><span class="t">Electrical Characteristics</span><span class="d"></span><span class="p">4</span></a></li><li><a href="#tpc"><span class="n">6.4</span><span class="t">Typical Characteristics</span><span class="d"></span><span class="p">5</span></a></li></ol></li><li><a href="#detailed"><span class="n">7</span><span class="t">Detailed Description</span><span class="d"></span><span class="p">6</span></a><ol><li><a href="#overview"><span class="n">7.1</span><span class="t">Overview</span><span class="d"></span><span class="p">6</span></a></li><li><a href="#fbd"><span class="n">7.2</span><span class="t">Functional Block Diagram</span><span class="d"></span><span class="p">6</span></a></li><li><a href="#features-desc"><span class="n">7.3</span><span class="t">Feature Description</span><span class="d"></span><span class="p">6</span></a></li></ol></li><li><a href="#application"><span class="n">8</span><span class="t">Application and Implementation</span><span class="d"></span><span class="p">7</span></a><ol><li><a href="#appinfo"><span class="n">8.1</span><span class="t">Application Information</span><span class="d"></span><span class="p">7</span></a></li><li><a href="#typapp"><span class="n">8.2</span><span class="t">Typical Application</span><span class="d"></span><span class="p">7</span></a></li><li><a href="#examples"><span class="n">8.3</span><span class="t">Application Examples</span><span class="d"></span><span class="p">8</span></a></li></ol></li><li><a href="#layout"><span class="n">9</span><span class="t">Layout</span><span class="d"></span><span class="p">9</span></a><ol><li><a href="#layout-g"><span class="n">9.1</span><span class="t">Layout Guidelines</span><span class="d"></span><span class="p">9</span></a></li></ol></li><li><a href="#support"><span class="n">10</span><span class="t">Device and Documentation Support</span><span class="d"></span><span class="p">9</span></a><ol><li><a href="#devsupport"><span class="n">10.1</span><span class="t">Development Support</span><span class="d"></span><span class="p">9</span></a></li><li><a href="#teaching"><span class="n">10.2</span><span class="t">Training: Teaching</span><span class="d"></span><span class="p">9</span></a></li><li><a href="#courses"><span class="n">10.3</span><span class="t">Coursework</span><span class="d"></span><span class="p">9</span></a></li></ol></li><li><a href="#revisions"><span class="n">11</span><span class="t">Revision History</span><span class="d"></span><span class="p">10</span></a></li><li><a href="#ordering"><span class="n">12</span><span class="t">Mechanical, Packaging, and Orderable Information</span><span class="d"></span><span class="p">10</span></a></li></ol></section>
+<section aria-labelledby="comparison"><h2 id="comparison" tabindex="-1"><span class="n">4</span>Device Comparison</h2>
+ <p class="tcap">Table 4-1. Device Comparison</p>
+ <div class="tw"><table class="fam"><thead><tr><th>Device</th><th>Function</th><th>Type</th><th>Dates</th><th>Status<sup>(1)</sup></th><th>Key parameters</th><th class="num">See</th></tr></thead><tbody><tr><td class="b">MY-2027C</td><td>Cryogenic CMOS device modeling and RF circuit design</td><td>B.Sc. thesis</td><td class="nw">Oct 2026 –</td><td><span class="st on">ACTIVE</span></td><td>65 nm CMOS, 77 K / 4 K</td><td class="num"><a href="#f-cryo">7.3.1</a></td></tr><tr><td class="b">MY-2027R</td><td>28-GHz printed dipole antenna for 5G</td><td>Research</td><td class="nw">Feb 2026 –</td><td><span class="st on">ACTIVE</span></td><td>28 GHz, Ansys HFSS</td><td class="num"><a href="#f-antenna">7.3.2</a></td></tr><tr><td class="b">MY-2027G</td><td>Time-vertex graph signal forecasting</td><td>Internship, METU</td><td class="nw">Mar – Sep 2026</td><td><span class="st">COMPLETED</span></td><td>graphs, Python</td><td class="num"><a href="#f-gsp">7.3.3</a></td></tr><tr><td class="b">MY-2027X</td><td>(Non)convex optimization</td><td>Research, SPM Lab</td><td class="nw">Oct 2025 –</td><td><span class="st on">ACTIVE</span></td><td>QCQP, SDP relaxation, MM</td><td class="num"><a href="#f-opt">7.3.4</a></td></tr><tr><td class="b">MY-2027A</td><td>Two-stage CMOS operational amplifier</td><td>Design project</td><td class="nw">Spring 2026</td><td><span class="st">COMPLETED</span></td><td>60.5 dB, 436.5 MHz UGF</td><td class="num"><a href="#x-opamp">8.3.1</a></td></tr><tr><td class="b">MY-2027P</td><td>10.5-GHz eight-element phased array</td><td>Design project</td><td class="nw">Spring 2026</td><td><span class="st">COMPLETED</span></td><td>14.06 dBi peak gain</td><td class="num"><a href="#x-array">8.3.2</a></td></tr><tr><td class="b">MY-2027D</td><td>MOS differential and power amplifier</td><td>Design project</td><td class="nw">Spring 2025</td><td><span class="st">COMPLETED</span></td><td>16.5 Vpp, 0.04 % THD</td><td class="num"><a href="#x-pa">8.3.3</a></td></tr></tbody></table></div>
+ <p class="tn">(1) ACTIVE = in progress as of December 2026. Suffix letters are a naming convention of this data sheet; all devices share one die.</p>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">2</span></div></article><article class="page " id="page-3" data-page="3" aria-label="Page 3: Pin configuration"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="pins"><h2 id="pins" tabindex="-1"><span class="n">5</span>Pin Configuration and Functions</h2>
+<div class="pinlay">
+ <figure class="pinfig" id="pinfig">
+  <div class="pkgsw" role="radiogroup" aria-label="Package">
+   <button type="button" role="radio" aria-checked="true" data-pkg="pdip">N (PDIP-16)</button><button type="button" role="radio" aria-checked="false" data-pkg="qfn">RGT (QFN-16)</button>
+  </div>
+  <svg class="pinsvg anim" id="pinsvg" viewBox="0 0 470 540" role="group" aria-labelledby="fig51cap"><g class="pkg pkg-pdip" data-pkg="pdip"><path class="body" d="M165 30H221A14 14 0 0 0 249 30H305V510H165Z"/><circle cx="179" cy="46" r="3.5" class="dot"/><rect class="die" x="205" y="240" width="60" height="60"/><line class="dgrid" x1="217" y1="250" x2="217" y2="290"/><line class="dgrid" x1="229" y1="250" x2="229" y2="290"/><line class="dgrid" x1="241" y1="250" x2="241" y2="290"/><line class="dgrid" x1="253" y1="250" x2="253" y2="290"/><text class="dielbl" x="235" y="273" text-anchor="middle">MY</text><a href="#f-antenna" data-pin="1" aria-label="Pin 1, RF: RF / mmWave: 28-GHz printed dipole antenna for 5G (HFSS). Go to section 7.3.2."><rect class="hit" x="40" y="48" width="150" height="52"/><rect class="lead" x="133" y="66" width="32" height="16"/><text class="pname" x="125" y="78.5" text-anchor="end">RF</text><text class="pnum" x="171" y="78">1</text><path class="wire" d="M186 74C208 74 225.0 204.4 225 244"/><rect class="pad" x="222.5" y="241.5" width="5" height="5"/></a><a href="#x-opamp" data-pin="2" aria-label="Pin 2, ANLG: Analog IC design: two-stage CMOS op-amp, TSMC 180 nm. Go to section 8.3.1."><rect class="hit" x="40" y="104" width="150" height="52"/><rect class="lead" x="133" y="122" width="32" height="16"/><text class="pname" x="125" y="134.5" text-anchor="end">ANLG</text><text class="pnum" x="171" y="134">2</text><path class="wire" d="M186 130C208 130 213.0 204.4 213 244"/><rect class="pad" x="210.5" y="241.5" width="5" height="5"/></a><a href="#overview" data-pin="3" aria-label="Pin 3, DEV: Semiconductor physics and nanoelectronics. Go to section 7.1."><rect class="hit" x="40" y="160" width="150" height="52"/><rect class="lead" x="133" y="178" width="32" height="16"/><text class="pname" x="125" y="190.5" text-anchor="end">DEV</text><text class="pnum" x="171" y="190">3</text><path class="wire" d="M186 186C208 186 169.4 252.0 209 252"/><rect class="pad" x="206.5" y="249.5" width="5" height="5"/></a><a href="#f-cryo" data-pin="4" aria-label="Pin 4, CRYO: Cryogenic CMOS: 65-nm MOSFET physics at 77 K, potentially 4 K (B.Sc. thesis). Go to section 7.3.1."><rect class="hit" x="40" y="216" width="150" height="52"/><rect class="lead" x="133" y="234" width="32" height="16"/><text class="pname" x="125" y="246.5" text-anchor="end">CRYO</text><text class="pnum" x="171" y="246">4</text><path class="wire" d="M186 242C208 242 169.4 264.0 209 264"/><rect class="pad" x="206.5" y="261.5" width="5" height="5"/></a><a href="#f-gsp" data-pin="5" aria-label="Pin 5, DSP: Graph signal processing: time-vertex forecasting, METU Ankara. Go to section 7.3.3."><rect class="hit" x="40" y="272" width="150" height="52"/><rect class="lead" x="133" y="290" width="32" height="16"/><text class="pname" x="125" y="302.5" text-anchor="end">DSP</text><text class="pnum" x="171" y="302">5</text><path class="wire" d="M186 298C208 298 169.4 276.0 209 276"/><rect class="pad" x="206.5" y="273.5" width="5" height="5"/></a><a href="#f-opt" data-pin="6" aria-label="Pin 6, OPT: (Non)convex optimization: QCQP, SDP relaxation, MM. Go to section 7.3.4."><rect class="hit" x="40" y="328" width="150" height="52"/><rect class="lead" x="133" y="346" width="32" height="16"/><text class="pname" x="125" y="358.5" text-anchor="end">OPT</text><text class="pnum" x="171" y="358">6</text><path class="wire" d="M186 354C208 354 169.4 288.0 209 288"/><rect class="pad" x="206.5" y="285.5" width="5" height="5"/></a><a href="#x-pa" data-pin="7" aria-label="Pin 7, PA: MOS differential stages and a class-B power amplifier. Go to section 8.3.3."><rect class="hit" x="40" y="384" width="150" height="52"/><rect class="lead" x="133" y="402" width="32" height="16"/><text class="pname" x="125" y="414.5" text-anchor="end">PA</text><text class="pnum" x="171" y="414">7</text><path class="wire" d="M186 410C208 410 213.0 335.6 213 296"/><rect class="pad" x="210.5" y="293.5" width="5" height="5"/></a><a href="#ec" data-pin="8" aria-label="Pin 8, GND: Reference: education, honors and languages. Go to section 6.3."><rect class="hit" x="40" y="440" width="150" height="52"/><rect class="lead" x="133" y="458" width="32" height="16"/><text class="pname" x="125" y="470.5" text-anchor="end">GND</text><text class="pnum" x="171" y="470">8</text><path class="wire" d="M186 466C208 466 225.0 335.6 225 296"/><rect class="pad" x="222.5" y="293.5" width="5" height="5"/></a><a href="#teaching" data-pin="9" aria-label="Pin 9, TEACH: Head TA of Electronics I and II; 13 course offerings. Go to section 10.2."><rect class="hit" x="280" y="440" width="150" height="52"/><rect class="lead" x="305" y="458" width="32" height="16"/><text class="pname" x="345" y="470.5">TEACH</text><text class="pnum" x="299" y="470" text-anchor="end">9</text><path class="wire" d="M284 466C262 466 245.0 335.6 245 296"/><rect class="pad" x="242.5" y="293.5" width="5" height="5"/></a><a href="#revisions" data-pin="10" aria-label="Pin 10, CLK: Timing: revision history, 2019 to present. Go to section 11."><rect class="hit" x="280" y="384" width="150" height="52"/><rect class="lead" x="305" y="402" width="32" height="16"/><text class="pname" x="345" y="414.5">CLK</text><text class="pnum" x="299" y="414" text-anchor="end">10</text><path class="wire" d="M284 410C262 410 257.0 335.6 257 296"/><rect class="pad" x="254.5" y="293.5" width="5" height="5"/></a><a href="#fbd" data-pin="11" aria-label="Pin 11, TOOL: Toolchain: functional blocks and tools. Go to section 7.2."><rect class="hit" x="280" y="328" width="150" height="52"/><rect class="lead" x="305" y="346" width="32" height="16"/><text class="pname" x="345" y="358.5">TOOL</text><text class="pnum" x="299" y="358" text-anchor="end">11</text><path class="wire" d="M284 354C262 354 300.6 288.0 261 288"/><rect class="pad" x="258.5" y="285.5" width="5" height="5"/></a><a href="#tpc" data-pin="12" aria-label="Pin 12, TPC: Typical characteristics: figures 6-1 to 6-4. Go to section 6.4."><rect class="hit" x="280" y="272" width="150" height="52"/><rect class="lead" x="305" y="290" width="32" height="16"/><text class="pname" x="345" y="302.5">TPC</text><text class="pnum" x="299" y="302" text-anchor="end">12</text><path class="wire" d="M284 298C262 298 300.6 276.0 261 276"/><rect class="pad" x="258.5" y="273.5" width="5" height="5"/></a><a href="#x-array" data-pin="13" aria-label="Pin 13, ARRAY: 10.5-GHz eight-element phased array, beam steering. Go to section 8.3.2."><rect class="hit" x="280" y="216" width="150" height="52"/><rect class="lead" x="305" y="234" width="32" height="16"/><text class="pname" x="345" y="246.5">ARRAY</text><text class="pnum" x="299" y="246" text-anchor="end">13</text><path class="wire" d="M284 242C262 242 300.6 264.0 261 264"/><rect class="pad" x="258.5" y="261.5" width="5" height="5"/></a><a href="#typapp" data-pin="14" aria-label="Pin 14, APPS: Typical application: where this device fits in a group. Go to section 8.2."><rect class="hit" x="280" y="160" width="150" height="52"/><rect class="lead" x="305" y="178" width="32" height="16"/><text class="pname" x="345" y="190.5">APPS</text><text class="pnum" x="299" y="190" text-anchor="end">14</text><path class="wire" d="M284 186C262 186 300.6 252.0 261 252"/><rect class="pad" x="258.5" y="249.5" width="5" height="5"/></a><a href="#ordering" data-pin="15" aria-label="Pin 15, I/O: Contact and orderable information (Gmail first). Go to section 12."><rect class="hit" x="280" y="104" width="150" height="52"/><rect class="lead" x="305" y="122" width="32" height="16"/><text class="pname" x="345" y="134.5">I/O</text><text class="pnum" x="299" y="134" text-anchor="end">15</text><path class="wire" d="M284 130C262 130 257.0 204.4 257 244"/><rect class="pad" x="254.5" y="241.5" width="5" height="5"/></a><a href="#description" data-pin="16" aria-label="Pin 16, VDD: Supply: description, who I am and what drives the work. Go to section 3."><rect class="hit" x="280" y="48" width="150" height="52"/><rect class="lead" x="305" y="66" width="32" height="16"/><text class="pname" x="345" y="78.5">VDD</text><text class="pnum" x="299" y="78" text-anchor="end">16</text><path class="wire" d="M284 74C262 74 245.0 204.4 245 244"/><rect class="pad" x="242.5" y="241.5" width="5" height="5"/></a></g><g class="pkg pkg-qfn" data-pkg="qfn" style="display:none"><rect class="body" x="120" y="155" width="230" height="230" rx="6"/><circle cx="136" cy="171" r="3.5" class="dot"/><rect class="tpad" x="173" y="208" width="124" height="124"/><text class="ann" x="235" y="324" text-anchor="middle">THERMAL PAD</text><rect class="die" x="201" y="236" width="68" height="68"/><line class="dgrid" x1="214.6" y1="246" x2="214.6" y2="294"/><line class="dgrid" x1="228.2" y1="246" x2="228.2" y2="294"/><line class="dgrid" x1="241.8" y1="246" x2="241.8" y2="294"/><line class="dgrid" x1="255.4" y1="246" x2="255.4" y2="294"/><text class="dielbl" x="235" y="273" text-anchor="middle">MY</text><a href="#f-antenna" data-pin="1" aria-label="Pin 1, RF: RF / mmWave: 28-GHz printed dipole antenna for 5G (HFSS). Go to section 7.3.2."><rect class="hit" x="30" y="171" width="125" height="48"/><rect class="lead" x="114" y="188" width="22" height="14"/><text class="pname" x="106" y="199.5" text-anchor="end">RF</text><text class="pnum" x="141" y="199">1</text><path class="wire" d="M156 195C182 195 184.0 248.0 204 248"/><rect class="pad" x="201.5" y="245.5" width="5" height="5"/></a><a href="#x-opamp" data-pin="2" aria-label="Pin 2, ANLG: Analog IC design: two-stage CMOS op-amp, TSMC 180 nm. Go to section 8.3.1."><rect class="hit" x="30" y="221" width="125" height="48"/><rect class="lead" x="114" y="238" width="22" height="14"/><text class="pname" x="106" y="249.5" text-anchor="end">ANLG</text><text class="pnum" x="141" y="249">2</text><path class="wire" d="M156 245C182 245 184.0 262.5 204 262.5"/><rect class="pad" x="201.5" y="260.0" width="5" height="5"/></a><a href="#overview" data-pin="3" aria-label="Pin 3, DEV: Semiconductor physics and nanoelectronics. Go to section 7.1."><rect class="hit" x="30" y="271" width="125" height="48"/><rect class="lead" x="114" y="288" width="22" height="14"/><text class="pname" x="106" y="299.5" text-anchor="end">DEV</text><text class="pnum" x="141" y="299">3</text><path class="wire" d="M156 295C182 295 184.0 277.5 204 277.5"/><rect class="pad" x="201.5" y="275.0" width="5" height="5"/></a><a href="#f-cryo" data-pin="4" aria-label="Pin 4, CRYO: Cryogenic CMOS: 65-nm MOSFET physics at 77 K, potentially 4 K (B.Sc. thesis). Go to section 7.3.1."><rect class="hit" x="30" y="321" width="125" height="48"/><rect class="lead" x="114" y="338" width="22" height="14"/><text class="pname" x="106" y="349.5" text-anchor="end">CRYO</text><text class="pnum" x="141" y="349">4</text><path class="wire" d="M156 345C182 345 184.0 292.0 204 292"/><rect class="pad" x="201.5" y="289.5" width="5" height="5"/></a><a href="#f-gsp" data-pin="5" aria-label="Pin 5, DSP: Graph signal processing: time-vertex forecasting, METU Ankara. Go to section 7.3.3."><rect class="hit" x="136" y="349" width="48" height="98"/><rect class="lead" x="153" y="369" width="14" height="22"/><text class="pname" transform="translate(164.5 399) rotate(90)">DSP</text><text class="pnum" x="160" y="361" text-anchor="middle">5</text><path class="wire" d="M160 349C160 323 213.0 321.0 213 301"/><rect class="pad" x="210.5" y="298.5" width="5" height="5"/></a><a href="#f-opt" data-pin="6" aria-label="Pin 6, OPT: (Non)convex optimization: QCQP, SDP relaxation, MM. Go to section 7.3.4."><rect class="hit" x="186" y="349" width="48" height="98"/><rect class="lead" x="203" y="369" width="14" height="22"/><text class="pname" transform="translate(214.5 399) rotate(90)">OPT</text><text class="pnum" x="210" y="361" text-anchor="middle">6</text><path class="wire" d="M210 349C210 323 227.5 321.0 227.5 301"/><rect class="pad" x="225.0" y="298.5" width="5" height="5"/></a><a href="#x-pa" data-pin="7" aria-label="Pin 7, PA: MOS differential stages and a class-B power amplifier. Go to section 8.3.3."><rect class="hit" x="236" y="349" width="48" height="98"/><rect class="lead" x="253" y="369" width="14" height="22"/><text class="pname" transform="translate(264.5 399) rotate(90)">PA</text><text class="pnum" x="260" y="361" text-anchor="middle">7</text><path class="wire" d="M260 349C260 323 242.5 321.0 242.5 301"/><rect class="pad" x="240.0" y="298.5" width="5" height="5"/></a><a href="#ec" data-pin="8" aria-label="Pin 8, GND: Reference: education, honors and languages. Go to section 6.3."><rect class="hit" x="286" y="349" width="48" height="98"/><rect class="lead" x="303" y="369" width="14" height="22"/><text class="pname" transform="translate(314.5 399) rotate(90)">GND</text><text class="pnum" x="310" y="361" text-anchor="middle">8</text><path class="wire" d="M310 349C310 323 257.0 321.0 257 301"/><rect class="pad" x="254.5" y="298.5" width="5" height="5"/></a><a href="#teaching" data-pin="9" aria-label="Pin 9, TEACH: Head TA of Electronics I and II; 13 course offerings. Go to section 10.2."><rect class="hit" x="315" y="321" width="125" height="48"/><rect class="lead" x="334" y="338" width="22" height="14"/><text class="pname" x="364" y="349.5">TEACH</text><text class="pnum" x="329" y="349" text-anchor="end">9</text><path class="wire" d="M314 345C288 345 286.0 292.0 266 292"/><rect class="pad" x="263.5" y="289.5" width="5" height="5"/></a><a href="#revisions" data-pin="10" aria-label="Pin 10, CLK: Timing: revision history, 2019 to present. Go to section 11."><rect class="hit" x="315" y="271" width="125" height="48"/><rect class="lead" x="334" y="288" width="22" height="14"/><text class="pname" x="364" y="299.5">CLK</text><text class="pnum" x="329" y="299" text-anchor="end">10</text><path class="wire" d="M314 295C288 295 286.0 277.5 266 277.5"/><rect class="pad" x="263.5" y="275.0" width="5" height="5"/></a><a href="#fbd" data-pin="11" aria-label="Pin 11, TOOL: Toolchain: functional blocks and tools. Go to section 7.2."><rect class="hit" x="315" y="221" width="125" height="48"/><rect class="lead" x="334" y="238" width="22" height="14"/><text class="pname" x="364" y="249.5">TOOL</text><text class="pnum" x="329" y="249" text-anchor="end">11</text><path class="wire" d="M314 245C288 245 286.0 262.5 266 262.5"/><rect class="pad" x="263.5" y="260.0" width="5" height="5"/></a><a href="#tpc" data-pin="12" aria-label="Pin 12, TPC: Typical characteristics: figures 6-1 to 6-4. Go to section 6.4."><rect class="hit" x="315" y="171" width="125" height="48"/><rect class="lead" x="334" y="188" width="22" height="14"/><text class="pname" x="364" y="199.5">TPC</text><text class="pnum" x="329" y="199" text-anchor="end">12</text><path class="wire" d="M314 195C288 195 286.0 248.0 266 248"/><rect class="pad" x="263.5" y="245.5" width="5" height="5"/></a><a href="#x-array" data-pin="13" aria-label="Pin 13, ARRAY: 10.5-GHz eight-element phased array, beam steering. Go to section 8.3.2."><rect class="hit" x="286" y="93" width="48" height="98"/><rect class="lead" x="303" y="149" width="14" height="22"/><text class="pname" transform="translate(314.5 141) rotate(-90)">ARRAY</text><text class="pnum" x="310" y="187" text-anchor="middle">13</text><path class="wire" d="M310 191C310 217 257.0 219.0 257 239"/><rect class="pad" x="254.5" y="236.5" width="5" height="5"/></a><a href="#typapp" data-pin="14" aria-label="Pin 14, APPS: Typical application: where this device fits in a group. Go to section 8.2."><rect class="hit" x="236" y="93" width="48" height="98"/><rect class="lead" x="253" y="149" width="14" height="22"/><text class="pname" transform="translate(264.5 141) rotate(-90)">APPS</text><text class="pnum" x="260" y="187" text-anchor="middle">14</text><path class="wire" d="M260 191C260 217 242.5 219.0 242.5 239"/><rect class="pad" x="240.0" y="236.5" width="5" height="5"/></a><a href="#ordering" data-pin="15" aria-label="Pin 15, I/O: Contact and orderable information (Gmail first). Go to section 12."><rect class="hit" x="186" y="93" width="48" height="98"/><rect class="lead" x="203" y="149" width="14" height="22"/><text class="pname" transform="translate(214.5 141) rotate(-90)">I/O</text><text class="pnum" x="210" y="187" text-anchor="middle">15</text><path class="wire" d="M210 191C210 217 227.5 219.0 227.5 239"/><rect class="pad" x="225.0" y="236.5" width="5" height="5"/></a><a href="#description" data-pin="16" aria-label="Pin 16, VDD: Supply: description, who I am and what drives the work. Go to section 3."><rect class="hit" x="136" y="93" width="48" height="98"/><rect class="lead" x="153" y="149" width="14" height="22"/><text class="pname" transform="translate(164.5 141) rotate(-90)">VDD</text><text class="pnum" x="160" y="187" text-anchor="middle">16</text><path class="wire" d="M160 191C160 217 213.0 219.0 213 239"/><rect class="pad" x="210.5" y="236.5" width="5" height="5"/></a></g></svg>
+  <div class="pinread" id="pinread" aria-live="polite"></div>
+  <figcaption class="cap" id="fig51cap">Figure 5-1. <span id="pkgname">N Package, 16-Pin PDIP</span> (Top View)<span class="capn">Die and bond wires shown. Hover or tap a pin; click to open its section.</span></figcaption>
+ </figure>
+ <div class="pintw">
+  <p class="tcap">Table 5-1. Pin Functions</p>
+  <div class="tw"><table class="pintable"><thead><tr><th class="num">Pin</th><th>Name</th><th class="c">Type<sup>(1)</sup></th><th>Description</th></tr></thead><tbody><tr data-pin="1" data-target="f-antenna" tabindex="0"><td class="num">1</td><td class="b">RF</td><td class="c">I</td><td>RF / mmWave: 28-GHz printed dipole antenna for 5G (HFSS). <a href="#f-antenna" tabindex="-1">7.3.2</a></td></tr><tr data-pin="2" data-target="x-opamp" tabindex="0"><td class="num">2</td><td class="b">ANLG</td><td class="c">I</td><td>Analog IC design: two-stage CMOS op-amp, TSMC 180 nm. <a href="#x-opamp" tabindex="-1">8.3.1</a></td></tr><tr data-pin="3" data-target="overview" tabindex="0"><td class="num">3</td><td class="b">DEV</td><td class="c">I</td><td>Semiconductor physics and nanoelectronics. <a href="#overview" tabindex="-1">7.1</a></td></tr><tr data-pin="4" data-target="f-cryo" tabindex="0"><td class="num">4</td><td class="b">CRYO</td><td class="c">I</td><td>Cryogenic CMOS: 65-nm MOSFET physics at 77 K, potentially 4 K (B.Sc. thesis). <a href="#f-cryo" tabindex="-1">7.3.1</a></td></tr><tr data-pin="5" data-target="f-gsp" tabindex="0"><td class="num">5</td><td class="b">DSP</td><td class="c">I</td><td>Graph signal processing: time-vertex forecasting, METU Ankara. <a href="#f-gsp" tabindex="-1">7.3.3</a></td></tr><tr data-pin="6" data-target="f-opt" tabindex="0"><td class="num">6</td><td class="b">OPT</td><td class="c">I</td><td>(Non)convex optimization: QCQP, SDP relaxation, MM. <a href="#f-opt" tabindex="-1">7.3.4</a></td></tr><tr data-pin="7" data-target="x-pa" tabindex="0"><td class="num">7</td><td class="b">PA</td><td class="c">I</td><td>MOS differential stages and a class-B power amplifier. <a href="#x-pa" tabindex="-1">8.3.3</a></td></tr><tr data-pin="8" data-target="ec" tabindex="0"><td class="num">8</td><td class="b">GND</td><td class="c">P</td><td>Reference: education, honors and languages. <a href="#ec" tabindex="-1">6.3</a></td></tr><tr data-pin="9" data-target="teaching" tabindex="0"><td class="num">9</td><td class="b">TEACH</td><td class="c">O</td><td>Head TA of Electronics I and II; 13 course offerings. <a href="#teaching" tabindex="-1">10.2</a></td></tr><tr data-pin="10" data-target="revisions" tabindex="0"><td class="num">10</td><td class="b">CLK</td><td class="c">I</td><td>Timing: revision history, 2019 to present. <a href="#revisions" tabindex="-1">11</a></td></tr><tr data-pin="11" data-target="fbd" tabindex="0"><td class="num">11</td><td class="b">TOOL</td><td class="c">I</td><td>Toolchain: functional blocks and tools. <a href="#fbd" tabindex="-1">7.2</a></td></tr><tr data-pin="12" data-target="tpc" tabindex="0"><td class="num">12</td><td class="b">TPC</td><td class="c">O</td><td>Typical characteristics: figures 6-1 to 6-4. <a href="#tpc" tabindex="-1">6.4</a></td></tr><tr data-pin="13" data-target="x-array" tabindex="0"><td class="num">13</td><td class="b">ARRAY</td><td class="c">I</td><td>10.5-GHz eight-element phased array, beam steering. <a href="#x-array" tabindex="-1">8.3.2</a></td></tr><tr data-pin="14" data-target="typapp" tabindex="0"><td class="num">14</td><td class="b">APPS</td><td class="c">O</td><td>Typical application: where this device fits in a group. <a href="#typapp" tabindex="-1">8.2</a></td></tr><tr data-pin="15" data-target="ordering" tabindex="0"><td class="num">15</td><td class="b">I/O</td><td class="c">I/O</td><td>Contact and orderable information (Gmail first). <a href="#ordering" tabindex="-1">12</a></td></tr><tr data-pin="16" data-target="description" tabindex="0"><td class="num">16</td><td class="b">VDD</td><td class="c">P</td><td>Supply: description, who I am and what drives the work. <a href="#description" tabindex="-1">3</a></td></tr></tbody></table></div>
+  <p class="tn">(1) I = input (a field I work in), O = output, I/O = input/output, P = power. Pin numbers are identical in both packages.</p>
+ </div>
+</div>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">3</span></div></article><article class="page " id="page-4" data-page="4" aria-label="Page 4: Specifications"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="specs"><h2 id="specs" tabindex="-1"><span class="n">6</span>Specifications</h2>
+<div class="c2">
+ <section aria-labelledby="amr"><h3 id="amr" tabindex="-1"><span class="n">6.1</span><span class="tt">Absolute Maximum Ratings</span></h3>
+  <p class="cond">over operating free-air temperature range (unless otherwise noted)<sup>(1)</sup></p>
+  <div class="tw"><table><thead><tr><th>Parameter</th><th class="num">Min</th><th class="num">Max</th><th>Unit</th></tr></thead><tbody>
+  <tr><td>Operating temperature, T<sub>A</sub></td><td class="num">4<sup>(2)</sup></td><td class="num">300</td><td>K</td></tr>
+  <tr><td>Design frequency, f</td><td class="num">DC</td><td class="num">28</td><td>GHz</td></tr>
+    </tbody></table></div>
+  <div class="tn"><p>(1) Stresses beyond those listed under Absolute Maximum Ratings have not been tested.</p><p>(2) Operation at 4 K is a goal of the current thesis and has not been characterized; the thesis targets 77 K first.</p></div>
+ </section>
+ <section aria-labelledby="roc"><h3 id="roc" tabindex="-1"><span class="n">6.2</span><span class="tt">Recommended Operating Conditions</span></h3>
+  <p class="cond">operating points of the work in Sections 7 and 8</p>
+  <div class="tw"><table><thead><tr><th>Parameter</th><th class="num">Min</th><th class="num">Nom</th><th class="num">Max</th><th>Unit</th></tr></thead><tbody>
+  <tr><td>Thesis temperature, T<sub>A</sub></td><td class="num">4</td><td class="num">77</td><td class="num">300</td><td>K</td></tr>
+  <tr><td>Antenna frequency</td><td></td><td class="num">28</td><td></td><td>GHz</td></tr>
+  <tr><td>Array frequency</td><td></td><td class="num">10.5</td><td></td><td>GHz</td></tr>
+  <tr><td>Op-amp supply, V<sub>DD</sub></td><td></td><td class="num">1.8</td><td></td><td>V</td></tr>
+  <tr><td>Technology node, thesis</td><td></td><td class="num">65</td><td></td><td>nm</td></tr>
+  </tbody></table></div>
+ </section>
+</div>
+<section aria-labelledby="ec"><h3 id="ec" tabindex="-1"><span class="n">6.3</span><span class="tt">Electrical Characteristics</span><a class="pinb" href="#pin-8" title="Show pin 8 in Figure 5-1">PIN 8 · GND</a></h3>
+ <p class="cond">T<sub>A</sub> = 300 K (room temperature), unless otherwise noted</p>
+ <div class="tw"><table class="ect"><thead><tr><th>Parameter</th><th>Test conditions</th><th class="num">Min</th><th class="num">Typ</th><th class="num">Max</th><th>Unit</th></tr></thead><tbody>
+ <tr class="grp"><td colspan="6">Education</td></tr>
+ <tr><td>GPA, B.Sc. Electrical Engineering</td><td>Sharif University of Technology, Sep 2023 – present</td><td></td><td class="num">19.26</td><td class="num">20</td><td>—</td></tr>
+ <tr><td>GPA, high school diploma (Mathematics)</td><td>Allameh Helli School (NODET / SAMPAD), Sep 2020 – Jul 2023</td><td></td><td class="num">19.68</td><td class="num">20</td><td>—</td></tr>
+ <tr class="grp"><td colspan="6">Honors</td></tr>
+ <tr><td>Nationwide rank, Iranian University Entrance Examination</td><td>about 150,000 applicants, 2023</td><td></td><td class="num">4th</td><td></td><td>rank</td></tr>
+ <tr><td>Singapore and Asian Schools Math Olympiad (SASMO)</td><td>2019</td><td></td><td class="num">Gold</td><td></td><td>medal</td></tr>
+ <tr><td>International Junior Math Olympiad (IJMO)</td><td>Malaysia, 2019</td><td></td><td class="num">Bronze</td><td></td><td>medal</td></tr>
+ <tr class="grp"><td colspan="6">Languages</td></tr>
+ <tr><td>Turkish</td><td>spoken and written</td><td></td><td class="num">Native</td><td></td><td></td></tr>
+ <tr><td>Persian</td><td>spoken and written</td><td></td><td class="num">Native</td><td></td><td></td></tr>
+ <tr><td>English</td><td>spoken and written</td><td></td><td class="num">Professional</td><td></td><td>working</td></tr>
+ <tr class="grp"><td colspan="6">Teaching</td></tr>
+ <tr><td>Course offerings as TA or head TA</td><td>Sharif, Fall 2024 – Fall 2026</td><td></td><td class="num">13</td><td></td><td>courses</td></tr>
+ </tbody></table></div>
+</section>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">4</span></div></article><article class="page " id="page-5" data-page="5" aria-label="Page 5: Typical characteristics"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="tpc"><h3 id="tpc" tabindex="-1"><span class="n">6.4</span><span class="tt">Typical Characteristics</span><a class="pinb" href="#pin-12" title="Show pin 12 in Figure 5-1">PIN 12 · TPC</a></h3>
+<p class="cond">Figures 6-1 and 6-2: TSMC 180 nm, V<sub>DD</sub> = 1.8 V, C<sub>C</sub> = 1 pF, R<sub>Z</sub> = 2.6 kΩ; two-pole model. Figure 6-3: N = 8, d = λ/2. Figure 6-4: textbook model. Hover, drag or tap a plot to read values.</p>
+<div class="figs">
+ <figure class="fig" id="fig61"><span class="illus">Two-pole model fitted to reported simulation values</span>
+  <div class="plothost" id="pG" role="img" aria-label="Open-loop gain versus frequency, two-pole model: 60.5 dB DC gain, unity gain at 436.5 MHz."></div>
+  <figcaption class="cap">Figure 6-1. Open-Loop Gain vs Frequency</figcaption></figure>
+ <figure class="fig" id="fig62"><span class="illus">Two-pole model fitted to reported simulation values</span>
+  <div class="plothost" id="pP" role="img" aria-label="Open-loop phase versus frequency, two-pole model: phase margin 61.9 degrees at the unity-gain frequency."></div>
+  <figcaption class="cap">Figure 6-2. Open-Loop Phase vs Frequency</figcaption></figure>
+ <div class="readout span2" id="bodeR" aria-live="off">A(f) = A₀ / [(1 + jf/f₁)(1 + jf/f₂)]; A₀ = 60.5 dB, f₁ = 467 kHz, f₂ = 815 MHz give f<sub>u</sub> = 436.5 MHz and PM = 61.9°. Not simulator output.</div>
+ <figure class="fig" id="fig63"><span class="illus">Illustrative: ideal uniform array factor</span>
+  <div class="plothost" id="pA" role="img" aria-label="Illustrative normalized array factor of an ideal eight-element uniform array, broadside and steered."></div>
+  <div class="steer"><label for="th0">Steer θ<sub>0</sub></label><input id="th0" type="range" min="-40" max="40" step="1" value="18"><output id="th0o" for="th0">+18°, Δφ = +55.6°</output></div>
+  <figcaption class="cap">Figure 6-3. Normalized Array Factor vs Angle<span class="capn">AF = |sin(Nψ/2) / (N sin(ψ/2))|, ψ = π(sin θ − sin θ<sub>0</sub>). Element pattern and coupling not included.</span></figcaption></figure>
+ <figure class="fig" id="fig64"><span class="illus">Illustrative: textbook model, not measured</span>
+  <div class="plothost" id="pS" role="img" aria-label="Illustrative subthreshold swing versus temperature: falls linearly with temperature and saturates at low temperature because of band tails."></div>
+  <figcaption class="cap">Figure 6-4. Subthreshold Swing vs Temperature<span class="capn">SS = n·ln10·(k/q)·√(T² + T<sub>0</sub>²), n = 1.3, band-tail T<sub>0</sub> = 35 K; dashed: n = 1, T<sub>0</sub> = 0 (Boltzmann limit).</span></figcaption></figure>
+ <div class="readout span2" id="figR" aria-live="off"></div>
+</div>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">5</span></div></article><article class="page " id="page-6" data-page="6" aria-label="Page 6: Detailed description"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="detailed"><h2 id="detailed" tabindex="-1"><span class="n">7</span>Detailed Description</h2>
+<div class="c2">
+ <section aria-labelledby="overview"><h3 id="overview" tabindex="-1"><span class="n">7.1</span><span class="tt">Overview</span><a class="pinb" href="#pin-3" title="Show pin 3 in Figure 5-1">PIN 3 · DEV</a></h3>
+  <p>The MY-2027 works where device physics meets circuit design: how transistors behave, and how RF and analog circuits are built on top of them. The current research line looks at MOSFETs at cryogenic temperatures, with the long-term aim of reliable RF and mixed-signal interfaces for quantum systems. Antennas and phased arrays, nonconvex optimization and graph signal processing complete the feature set.</p>
+  <p class="tcap">Research interests</p>
+  <ul class="bl"><li>RF / mmWave circuits and phased arrays</li><li>Cryogenic RF and quantum interfaces</li><li>Semiconductor physics and nanoelectronics</li><li>Analog and mixed-signal ICs</li></ul>
+ </section>
+ <section aria-labelledby="fbd"><h3 id="fbd" tabindex="-1"><span class="n">7.2</span><span class="tt">Functional Block Diagram</span><a class="pinb" href="#pin-11" title="Show pin 11 in Figure 5-1">PIN 11 · TOOL</a></h3>
+  <p class="small">The blocks of the <a href="#sbd">simplified block diagram</a> on page 1, with the tools used in each.</p>
+  <div class="tw"><table class="tools"><thead><tr><th>Block</th><th>Tools and methods</th></tr></thead><tbody>
+   <tr><td class="b">Analog / RF</td><td>Keysight ADS, LTspice, PSpice; biasing, small-signal analysis, feedback, compensation, noise</td></tr>
+   <tr><td class="b">Fields &amp; arrays</td><td>Ansys HFSS, COMSOL; S-parameters, antenna arrays</td></tr>
+   <tr><td class="b">Digital / embedded</td><td>Verilog, ModelSim, Vivado, MPLAB X, MIPS assembly</td></tr>
+   <tr><td class="b">Programming</td><td>MATLAB, Python, C / C++, Java, Git, LaTeX</td></tr>
+   <tr><td class="b">Methods</td><td>signal processing, convex optimization</td></tr>
+  </tbody></table></div>
+ </section>
+</div>
+<section aria-labelledby="features-desc"><h3 id="features-desc" tabindex="-1"><span class="n">7.3</span><span class="tt">Feature Description</span></h3>
+<div class="c2 feats">
+<section class="feat" aria-labelledby="f-cryo"><h4 id="f-cryo" tabindex="-1"><span class="n">7.3.1</span><span class="tt">Cryogenic CMOS device modeling and RF circuit design</span><a class="pinb" href="#pin-4" title="Show pin 4 in Figure 5-1">PIN 4 · CRYO</a></h4><p class="meta">B.Sc. thesis · Sharif University of Technology<br>Prof. Mohammad Fakharzadeh · Oct 2026 – present</p><p>Investigating temperature-dependent MOSFET physics in a 65-nm technology: carrier mobility, threshold-voltage shift, subthreshold conduction and small-signal behavior at cryogenic temperatures (77 K and potentially 4 K).</p><p class="tags"><span>65 nm CMOS</span><span>77 K / 4 K</span><span>device physics</span><span>compact modeling</span></p></section><section class="feat" aria-labelledby="f-antenna"><h4 id="f-antenna" tabindex="-1"><span class="n">7.3.2</span><span class="tt">28-GHz printed dipole antenna for 5G</span><a class="pinb" href="#pin-1" title="Show pin 1 in Figure 5-1">PIN 1 · RF</a></h4><p class="meta">Research · Sharif University of Technology<br>Prof. Mohammad Fakharzadeh · Feb 2026 – present</p><p>Designing and optimizing a 28-GHz printed dipole antenna in Ansys HFSS: impedance bandwidth, matching and radiation pattern.</p><p class="tags"><span>HFSS</span><span>28 GHz</span><span>antennas</span><span>mmWave</span></p></section><section class="feat" aria-labelledby="f-gsp"><h4 id="f-gsp" tabindex="-1"><span class="n">7.3.3</span><span class="tt">Time-vertex graph signal forecasting</span><a class="pinb" href="#pin-5" title="Show pin 5 in Figure 5-1">PIN 5 · DSP</a></h4><p class="meta">Research internship (on site) · Middle East Technical University, Ankara<br>Prof. Elif Vural · Mar 2026 – Sep 2026</p><p>Studied classical and learning-based forecasting of signals on graphs that evolve in time, and how forecasting methods transfer from one graph to another.</p><p class="tags"><span>graph signal processing</span><span>forecasting</span><span>Python</span></p></section><section class="feat" aria-labelledby="f-opt"><h4 id="f-opt" tabindex="-1"><span class="n">7.3.4</span><span class="tt">(Non)convex optimization</span><a class="pinb" href="#pin-6" title="Show pin 6 in Figure 5-1">PIN 6 · OPT</a></h4><p class="meta">Research · Signal Processing and Multimedia Lab, Sharif University of Technology<br>Prof. Arash Amini · Oct 2025 – present</p><p>Analyzing nonconvex optimization problems and developing solution methods; implementing QCQP solvers with semidefinite relaxation and majorization–minimization in MATLAB/CVX.</p><p class="tags"><span>QCQP</span><span>SDP relaxation</span><span>MM</span><span>MATLAB / CVX</span></p></section></div></section></section></div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">6</span></div></article><article class="page " id="page-7" data-page="7" aria-label="Page 7: Application and implementation"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="application"><h2 id="application" tabindex="-1"><span class="n">8</span>Application and Implementation</h2>
+<h3 id="appinfo" tabindex="-1"><span class="n">8.1</span><span class="tt">Application Information</span></h3><div class="note"><b>Note</b> Information in the following sections comes from course and lab design projects. Values are the reported simulation results of each project; design files are on GitHub.</div>
+<section aria-labelledby="typapp"><h3 id="typapp" tabindex="-1"><span class="n">8.2</span><span class="tt">Typical Application</span><a class="pinb" href="#pin-14" title="Show pin 14 in Figure 5-1">PIN 14 · APPS</a></h3>
+ <figure class="ta" id="fig81">
+<div class="ta-grid" role="img" aria-label="Typical application block diagram: inside a cryogenic RF and mixed-signal research group, the MY-2027 takes measurement data, technology data and research direction as inputs, and delivers device models, circuit designs, simulations and teaching.">
+ <div class="ta-col ta-l">
+  <div class="tb"><b>Research direction</b><span>supervisor / PI</span></div>
+  <div class="tb"><b>Measurement data</b><span>cryostat, probe station</span></div>
+  <div class="tb"><b>Technology</b><span>PDK, process data</span></div>
+ </div>
+ <div class="ta-wires l" aria-hidden="true"><i><em>CLK</em></i><i><em>CRYO · DEV</em></i><i><em>ANLG</em></i></div>
+ <div class="ta-ic"><span class="ta-pn">MY-2027</span><span class="ta-sub">device physics · analog / RF · arrays</span><span class="ta-gnd">GND</span></div>
+ <div class="ta-wires r" aria-hidden="true"><i><em>CRYO</em></i><i><em>ANLG · RF</em></i><i><em>TEACH</em></i></div>
+ <div class="ta-col ta-r">
+  <div class="tb"><b>Device models</b><span>to circuit designers</span></div>
+  <div class="tb"><b>RF / mixed-signal blocks</b><span>to tape-out and test</span></div>
+  <div class="tb"><b>Students</b><span>labs, recitations</span></div>
+ </div>
+</div>
+<figcaption class="cap">Figure 8-1. Typical Application: Cryogenic RF / Mixed-Signal Research Group<span class="capn">Describes the intended role in a group; not an existing lab.</span></figcaption></figure>
+ <div class="c2">
+  <section aria-labelledby="dreq"><h4 id="dreq"><span class="n">8.2.1</span>Design Requirements</h4>
+   <div class="tw"><table><thead><tr><th>Design parameter</th><th>Value</th></tr></thead><tbody>
+    <tr><td>Field</td><td>Cryogenic CMOS, RF / mmWave, analog ICs</td></tr>
+    <tr><td>Operating temperature</td><td>300 K to 77 K, then 4 K</td></tr>
+    <tr><td>Working language</td><td>English</td></tr>
+    <tr><td>Interfaces</td><td>email (<a href="mailto:moein.yoo@gmail.com">moein.yoo@gmail.com</a>), GitHub</td></tr>
+   </tbody></table></div>
+  </section>
+  <section aria-labelledby="dproc"><h4 id="dproc"><span class="n">8.2.2</span>Detailed Design Procedure</h4>
+   <ol class="steps"><li>Start from the device: how temperature changes mobility, threshold voltage and subthreshold conduction.</li>
+   <li>Carry the device model into circuit design: bias, small-signal behavior, feedback and compensation.</li>
+   <li>Close the loop at RF: matching, S-parameters, antennas and arrays.</li></ol>
+   <h4 id="acurves"><span class="n">8.2.3</span>Application Curves</h4>
+   <p class="small">See <a href="#fig61">Figure 6-1</a>, <a href="#fig62">Figure 6-2</a> (op-amp) and <a href="#fig63">Figure 6-3</a> (array, illustrative).</p>
+  </section>
+ </div>
+</section>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">7</span></div></article><article class="page " id="page-8" data-page="8" aria-label="Page 8: Application examples"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="examples"><h3 id="examples" tabindex="-1"><span class="n">8.3</span><span class="tt">Application Examples</span></h3>
+<section class="ex" aria-labelledby="x-opamp"><div><h4 id="x-opamp" tabindex="-1"><span class="n">8.3.1</span><span class="tt">Two-stage CMOS operational amplifier</span><a class="pinb" href="#pin-2" title="Show pin 2 in Figure 5-1">PIN 2 · ANLG</a></h4><p class="meta">TSMC 180 nm · Keysight ADS · 1.8 V · Spring 2026</p><p>Designed a two-stage op-amp and compared three compensation schemes; 1-pF Miller compensation with a 2.6-kΩ nulling resistor gave the best phase margin. Verified unity-gain and gain-of-10 operation, capacitive-load stability and slew rate.</p><p class="small">Application curves: <a href="#fig61">Figures 6-1 and 6-2</a>, a two-pole model fitted to these values.</p><p><a class="gh" href="https://github.com/moein-yoo/CMOS-OpAmp-Design-ADS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path fill="currentColor" d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></svg>github.com/moein-yoo/CMOS-OpAmp-Design-ADS</a></p></div><div><p class="tcap">Table 8-1. Reported Performance</p><div class="tw"><table><thead><tr><th>Parameter</th><th class="num">Value</th></tr></thead><tbody><tr><td>DC gain</td><td class="num">60.5 dB</td></tr><tr><td>Phase margin</td><td class="num">61.9°</td></tr><tr><td>Unity-gain frequency</td><td class="num">436.5 MHz</td></tr><tr><td>Output swing</td><td class="num">1.741 Vpp</td></tr><tr><td>Slew rate</td><td class="num">≈ 42 V/µs</td></tr><tr><td>DC power</td><td class="num">4.66 µW</td></tr></tbody></table></div></div></section>
+<section class="ex" aria-labelledby="x-array"><div><h4 id="x-array" tabindex="-1"><span class="n">8.3.2</span><span class="tt">10.5-GHz eight-element phased array</span><a class="pinb" href="#pin-13" title="Show pin 13 in Figure 5-1">PIN 13 · ARRAY</a></h4><p class="meta">HFSS · ADS · RT/duroid 5880 · Spring 2026</p><p>Co-designed an eight-element circularly polarized array with a 1:8 Wilkinson feed and phase shifters; simulated beam steering through progressive phase shifts.</p><p class="small">For the ideal array factor of eight elements, see <a href="#fig63">Figure 6-3</a> (illustrative).</p><p><a class="gh" href="https://github.com/moein-yoo/10.5GHz-Phased-Array-Design" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path fill="currentColor" d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></svg>github.com/moein-yoo/10.5GHz-Phased-Array-Design</a></p></div><div><p class="tcap">Table 8-2. Reported Performance</p><div class="tw"><table><thead><tr><th>Parameter</th><th class="num">Value</th></tr></thead><tbody><tr><td>Elements</td><td class="num">8</td></tr><tr><td>Frequency</td><td class="num">10.5 GHz</td></tr><tr><td>Peak gain</td><td class="num">14.06 dBi</td></tr><tr><td>Active matching</td><td class="num">below −10 dB</td></tr><tr><td>Beam steering</td><td class="num">≈ ±18° and ±37°</td></tr></tbody></table></div></div></section>
+<section class="ex" aria-labelledby="x-pa"><div><h4 id="x-pa" tabindex="-1"><span class="n">8.3.3</span><span class="tt">MOS differential and power amplifier</span><a class="pinb" href="#pin-7" title="Show pin 7 in Figure 5-1">PIN 7 · PA</a></h4><p class="meta">LTspice · Spring 2025</p><p>MOS differential stages with current-mirror biasing and a feedback-stabilized complementary BJT class-B output stage.</p><p><a class="gh" href="https://github.com/moein-yoo/ElectronicsII_Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path fill="currentColor" d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></svg>github.com/moein-yoo/ElectronicsII_Project</a></p></div><div><p class="tcap">Table 8-3. Reported Performance</p><div class="tw"><table><thead><tr><th>Parameter</th><th class="num">Value</th></tr></thead><tbody><tr><td>Gain</td><td class="num">≈ 2 V/V into 100 Ω</td></tr><tr><td>Output swing</td><td class="num">16.5 Vpp</td></tr><tr><td>THD</td><td class="num">0.04 %</td></tr><tr><td>Quiescent power</td><td class="num">54 mW</td></tr></tbody></table></div></div></section>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">8</span></div></article><article class="page " id="page-9" data-page="9" aria-label="Page 9: Layout and support"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="layout"><h2 id="layout" tabindex="-1"><span class="n">9</span>Layout</h2>
+<div class="c2">
+ <section aria-labelledby="layout-g"><h3 id="layout-g" tabindex="-1"><span class="n">9.1</span><span class="tt">Layout Guidelines</span></h3>
+  <ul class="bl">
+   <li>Route correspondence to <a href="mailto:moein.yoo@gmail.com">moein.yoo@gmail.com</a>. The Sharif address, moein.yoo84@sharif.edu, also reaches the device.</li>
+   <li>Use English as the working language; Turkish and Persian are native.</li>
+   <li>Allow for the Asia/Tehran time zone (UTC+03:30) when scheduling calls.</li>
+   <li>A full CV is available on request.</li>
+  </ul>
+ </section>
+ <section aria-labelledby="layout-x"><h3 id="layout-x"><span class="n">9.2</span><span class="tt">Layout Example</span></h3>
+  <div class="tz" id="tz" aria-live="off">
+   <div class="tzr"><span>Tehran</span><b id="tzT">--:--</b><span class="mut">UTC+03:30</span></div>
+   <div class="tzr"><span>Your time</span><b id="tzL">--:--</b><span class="mut" id="tzLo"></span></div>
+   <div class="tzd" id="tzD">Time difference is computed from your browser's clock.</div>
+  </div>
+  <p class="cap">Figure 9-1. Local Time, Tehran and Visitor</p>
+ </section>
+</div>
+</section>
+<section aria-labelledby="support"><h2 id="support" tabindex="-1"><span class="n">10</span>Device and Documentation Support</h2>
+<div class="c2">
+ <section aria-labelledby="devsupport"><h3 id="devsupport" tabindex="-1"><span class="n">10.1</span><span class="tt">Development Support</span></h3>
+  <div class="tw"><table><thead><tr><th>Resource</th><th>Link</th></tr></thead><tbody>
+   <tr><td>GitHub profile</td><td><a href="https://github.com/moein-yoo" target="_blank" rel="noopener">github.com/moein-yoo</a></td></tr>
+   <tr><td>Op-amp design files</td><td><a href="https://github.com/moein-yoo/CMOS-OpAmp-Design-ADS" target="_blank" rel="noopener">CMOS-OpAmp-Design-ADS</a></td></tr>
+   <tr><td>Phased-array design files</td><td><a href="https://github.com/moein-yoo/10.5GHz-Phased-Array-Design" target="_blank" rel="noopener">10.5GHz-Phased-Array-Design</a></td></tr>
+   <tr><td>Amplifier design files</td><td><a href="https://github.com/moein-yoo/ElectronicsII_Project" target="_blank" rel="noopener">ElectronicsII_Project</a></td></tr>
+   <tr><td>Support &amp; community</td><td><a href="https://www.linkedin.com/in/moein-yousefinia-335269284" target="_blank" rel="noopener">LinkedIn</a></td></tr>
+  </tbody></table></div>
+  <section aria-labelledby="courses"><h3 id="courses" tabindex="-1"><span class="n">10.3</span><span class="tt">Coursework</span></h3>
+   <div class="tw"><table><thead><tr><th>Graduate-level course</th><th>Note</th></tr></thead><tbody><tr><td>Phased Array Systems</td><td>in progress</td></tr><tr><td>CMOS Circuit Design</td><td>in progress</td></tr><tr><td>Advanced Solid-State Physics</td><td>in progress</td></tr><tr><td>Quantum Electronics</td><td>auditing, Fall 2026</td></tr><tr><td>Graph Signal Processing</td><td></td></tr><tr><td>Neuroscience</td><td></td></tr></tbody></table></div>
+   <p class="small core"><b>Core:</b> Electronics I · Electronics II · Analog Electronics (III) · Principles of Solid-State Devices · Fields and Waves · Signals and Systems · Engineering Mathematics · Computer Architecture</p>
+  </section>
+ </section>
+ <section aria-labelledby="teaching"><h3 id="teaching" tabindex="-1"><span class="n">10.2</span><span class="tt">Training: Teaching</span><a class="pinb" href="#pin-9" title="Show pin 9 in Figure 5-1">PIN 9 · TEACH</a></h3>
+  <p class="small">13 course offerings at Sharif since Fall 2024, including head TA of Electronics I and II.</p>
+  <div class="tw"><table><thead><tr><th>Head role</th><th>Course</th><th>Term</th></tr></thead><tbody><tr><td>Head Teaching Assistant</td><td>Electronics I</td><td class="nw">Fall 2025</td></tr><tr><td>Head Teaching Assistant</td><td>Electronics II</td><td class="nw">Spring 2026</td></tr><tr><td>Project Head TA</td><td>Object-Oriented Programming</td><td class="nw">Spring 2025</td></tr><tr><td>Project Head TA</td><td>Basic Programming</td><td class="nw">Fall 2024</td></tr></tbody></table></div>
+  <div class="tw"><table class="mt"><thead><tr><th>Teaching assistant</th><th>Term</th></tr></thead><tbody><tr><td>Communication Systems</td><td class="nw">Fall 2026</td></tr><tr><td>Principles of Solid-State Devices</td><td class="nw">Fall 2026</td></tr><tr><td>Electronics II</td><td class="nw">Fall 2025</td></tr><tr><td>Electronics I</td><td class="nw">Spring 2025</td></tr><tr><td>Engineering Mathematics</td><td class="nw">Fall 2025, Spring 2026</td></tr><tr><td>Engineering Probability and Statistics</td><td class="nw">Fall 2025, Spring 2026</td></tr><tr><td>Logic Circuits (Digital Systems I)</td><td class="nw">Fall 2025</td></tr><tr><td>Electrical Circuits and Laboratory</td><td class="nw">Spring 2025</td></tr><tr><td>Fundamentals of Electrical and Electronic Circuits</td><td class="nw">Fall 2024</td></tr></tbody></table></div>
+ </section>
+</div>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">9</span></div></article><article class="page " id="page-10" data-page="10" aria-label="Page 10: Revision history and ordering"><div class="ph" aria-hidden="true"><span class="ph-l"><span class="mk">MY</span><b>MY-2027</b></span><span class="ph-r">SLMY2027A – DECEMBER 2026</span></div><div class="pb">
+<section aria-labelledby="revisions"><h2 id="revisions" tabindex="-1"><span class="n">11</span>Revision History</h2>
+ <p class="small mut">Section references on the right. Newest changes first.</p>
+ <p class="revh">Changes from 2025 to Revision A (December 2026)</p><ul class="revl"><li><a href="#f-cryo"><span class="t">Added B.Sc. thesis: cryogenic CMOS device modeling and RF circuit design</span><span class="w">Oct 2026</span><span class="d"></span><span class="p">7.3.1</span></a></li><li><a href="#teaching"><span class="t">Added TA: Communication Systems; Principles of Solid-State Devices</span><span class="w">Fall 2026</span><span class="d"></span><span class="p">10.2</span></a></li><li><a href="#f-gsp"><span class="t">Added research internship, METU Ankara: time-vertex graph forecasting</span><span class="w">Mar – Sep 2026</span><span class="d"></span><span class="p">7.3.3</span></a></li><li><a href="#teaching"><span class="t">Changed role to head TA, Electronics II</span><span class="w">Spring 2026</span><span class="d"></span><span class="p">10.2</span></a></li><li><a href="#x-opamp"><span class="t">Added two-stage CMOS op-amp and 10.5-GHz phased array</span><span class="w">Spring 2026</span><span class="d"></span><span class="p">8.3.1</span></a></li><li><a href="#f-antenna"><span class="t">Added 28-GHz printed dipole antenna research</span><span class="w">Feb 2026</span><span class="d"></span><span class="p">7.3.2</span></a></li></ul><p class="revh">Changes from 2024 to 2025</p><ul class="revl"><li><a href="#f-opt"><span class="t">Added (non)convex optimization research, SPM Lab</span><span class="w">Oct 2025</span><span class="d"></span><span class="p">7.3.4</span></a></li><li><a href="#teaching"><span class="t">Changed role to head TA, Electronics I</span><span class="w">Fall 2025</span><span class="d"></span><span class="p">10.2</span></a></li><li><a href="#teaching"><span class="t">Added project head TA, Object-Oriented Programming</span><span class="w">Spring 2025</span><span class="d"></span><span class="p">10.2</span></a></li><li><a href="#x-pa"><span class="t">Added MOS differential and power amplifier</span><span class="w">Spring 2025</span><span class="d"></span><span class="p">8.3.3</span></a></li></ul><p class="revh">Changes from 2023 to 2024</p><ul class="revl"><li><a href="#teaching"><span class="t">Added project head TA, Basic Programming; first TA role</span><span class="w">Fall 2024</span><span class="d"></span><span class="p">10.2</span></a></li></ul><p class="revh">Initial release (2023)</p><ul class="revl"><li><a href="#ec"><span class="t">Entered B.Sc. Electrical Engineering, Sharif University of Technology</span><span class="w">Sep 2023</span><span class="d"></span><span class="p">6.3</span></a></li><li><a href="#ec"><span class="t">4th nationwide, Iranian University Entrance Examination</span><span class="w">2023</span><span class="d"></span><span class="p">6.3</span></a></li><li><a href="#ec"><span class="t">High school diploma, Mathematics, Allameh Helli School</span><span class="w">Jul 2023</span><span class="d"></span><span class="p">6.3</span></a></li></ul><p class="revh">Preliminary data (2019)</p><ul class="revl"><li><a href="#ec"><span class="t">Gold Medal, SASMO; Bronze Medal, IJMO (Malaysia)</span><span class="w">2019</span><span class="d"></span><span class="p">6.3</span></a></li></ul>
+</section>
+<section aria-labelledby="ordering"><h2 id="ordering" tabindex="-1"><span class="n">12</span>Mechanical, Packaging, and Orderable Information</h2>
+<div class="ord">
+ <div>
+  <p class="tcap">Table 12-1. Orderable Information</p>
+  <div class="tw"><table><thead><tr><th>Channel</th><th>Address</th><th>Status</th></tr></thead><tbody>
+   <tr><td class="b">Email (preferred)</td><td><a href="mailto:moein.yoo@gmail.com">moein.yoo@gmail.com</a></td><td><span class="st on">ACTIVE</span></td></tr>
+   <tr><td>Email (university)</td><td><a href="mailto:moein.yoo84@sharif.edu">moein.yoo84@sharif.edu</a></td><td><span class="st on">ACTIVE</span></td></tr>
+   <tr><td>GitHub</td><td><a href="https://github.com/moein-yoo" target="_blank" rel="noopener">github.com/moein-yoo</a></td><td><span class="st on">ACTIVE</span></td></tr>
+   <tr><td>LinkedIn</td><td><a href="https://www.linkedin.com/in/moein-yousefinia-335269284" target="_blank" rel="noopener">linkedin.com/in/moein-yousefinia-335269284</a></td><td><span class="st on">ACTIVE</span></td></tr>
+   <tr><td>CV</td><td>CV available on request</td><td><span class="st">ON REQUEST</span></td></tr>
+  </tbody></table></div>
+  <p class="tcap">Package Option Addendum</p>
+  <div class="tw"><table><thead><tr><th>Orderable device</th><th>Package</th><th class="num">Pins</th><th>Op temp</th><th>Device marking</th></tr></thead><tbody>
+   <tr><td>MY-2027N</td><td>PDIP (N)</td><td class="num">16</td><td>4 K to 300 K</td><td>MY-2027</td></tr>
+   <tr><td>MY-2027RGT</td><td>QFN (RGT)</td><td class="num">16</td><td>4 K to 300 K</td><td>MY-2027</td></tr>
+  </tbody></table></div>
+  <p class="orderbtns"><a class="btn pri" href="mailto:moein.yoo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="2.75" y="5.25" width="18.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Email moein.yoo@gmail.com</a><a class="btn" href="mailto:moein.yoo@gmail.com?subject=CV%20request">Request CV</a></p>
+ </div>
+ <figure class="photo" id="photo"><img src="../../assets/images/profile.jpg" width="160" height="160" alt="Portrait of Moein Yousefinia, seated, wearing glasses" loading="lazy" onerror="this.parentNode.classList.add('nophoto')"><figcaption class="cap">Figure 12-1. Device Photograph</figcaption></figure>
+</div>
+<div class="notice"><b>Important notice</b> This document describes a person, not a product. Specifications reflect coursework and research to date and are subject to change without notice. Updated December 2026.</div>
+</section>
+</div><div class="pf"><a href="mailto:moein.yoo@gmail.com?subject=MY-2027%20datasheet%20feedback">Submit document feedback</a><span class="pf-c">Copyright © 2026 Moein Yousefinia</span><span class="pf-n">10</span></div></article>
+</main>
+<footer class="vfoot">MY-2027 · Rev. A · Updated December 2026 · <a href="mailto:moein.yoo@gmail.com">moein.yoo@gmail.com</a> · <a href="../../">Main site</a></footer>
+<script>
+(function(){
+'use strict';
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var body=document.body,pages=$$('.page'),NP=pages.length;
+var printing=false;
+function isPhone(){return !printing&&window.innerWidth<900}
+function isWide(){return window.innerWidth>=1200}
+/* ---------------- sidebar ---------------- */
+var side=$('#side'),btnSide=$('#btnSide');
+function setSide(open,save){
+  body.classList.toggle('sb-closed',!open);
+  btnSide.setAttribute('aria-expanded',open?'true':'false');
+  side.setAttribute('aria-hidden',open?'false':'true');
+  if('inert' in side)side.inert=!open;
+  if(save&&isWide())store('ds-side',open?'1':'0');
+  if(!isPhone()&&booted)applyZoom(true);
+}
+var booted=false;
+var sp=store('ds-side');
+btnSide.addEventListener('click',function(){var open=body.classList.contains('sb-closed');setSide(open,true);if(open&&!isWide()){var c=$('.bm a.cur')||$('.bm a');c&&c.focus({preventScroll:true})}});
+$('#scrim').addEventListener('click',function(){setSide(false,false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!isWide()&&!body.classList.contains('sb-closed')){setSide(false,false);btnSide.focus()}});
+/* ---------------- zoom ---------------- */
+var zmode=store('ds-zoom')||'fit',Z=1;
+var bFit=$('#zFit'),b100=$('#z100');
+function curAnchor(){var i=curPage(),p=pages[i],r=p.getBoundingClientRect();return{i:i,f:(topLine()-r.top)/r.height}}
+function applyZoom(keep){
+  var a=keep?curAnchor():null;
+  if(isPhone()){Z=1}else{
+    var avail=window.innerWidth-(isWide()&&!body.classList.contains('sb-closed')?side.offsetWidth:0)-48;
+    Z=zmode==='fit'?Math.max(.55,Math.min(1.6,avail/816)):Math.min(1,avail/816);
+  }
+  document.documentElement.style.setProperty('--z',Z.toFixed(4));
+  bFit.setAttribute('aria-pressed',zmode==='fit');b100.setAttribute('aria-pressed',zmode!=='fit');
+  $('#zLbl').textContent=Math.round(Z*100)+'%';
+  if(a){var r=pages[a.i].getBoundingClientRect();window.scrollTo(0,window.scrollY+r.top+a.f*r.height-topLine())}
+  drawPlots();
+}
+bFit.addEventListener('click',function(){zmode='fit';store('ds-zoom','fit');applyZoom(true)});
+b100.addEventListener('click',function(){zmode='100';store('ds-zoom','100');applyZoom(true)});
+$('#btnPrint').addEventListener('click',function(){window.print()});
+/* ---------------- page indicator + bookmarks ---------------- */
+function topLine(){return (isPhone()?50:46)+Math.min(window.innerHeight*.28,220)}
+function curPage(){var t=topLine(),k=0;for(var i=0;i<NP;i++){if(pages[i].getBoundingClientRect().top<=t)k=i}return k}
+var pgCur=$('#pgCur'),bPrev=$('#pgPrev'),bNext=$('#pgNext');
+var heads=$$('.page h2[id],.page h3[id],.page h4[id]').filter(function(h){return !!$('.bm a[href="#'+h.id+'"]')});
+var bmLinks={};$$('.bm a').forEach(function(a){bmLinks[a.getAttribute('href').slice(1)]=a});
+var lastSec=null,lastPg=-1,tsec=$('#tsec'),forceSec=null;
+['wheel','touchmove','keydown'].forEach(function(t){window.addEventListener(t,function(){if(forceSec){forceSec=null;if(!raf)raf=requestAnimationFrame(spy)}},{passive:true})});
+function spy(){
+  raf=0;
+  var p=curPage();
+  if(p!==lastPg){lastPg=p;pgCur.textContent=p+1;bPrev.disabled=p===0;bNext.disabled=p===NP-1}
+  var t=(isPhone()?50:46)+56,cur=heads[0],curTop=-1e9;
+  for(var i=0;i<heads.length;i++){var tp=heads[i].getBoundingClientRect().top;if(tp<=t){if(Math.abs(tp-curTop)>4){cur=heads[i];curTop=tp}}else if(tp>t+4)break}
+  if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)cur=heads[heads.length-1];
+  if(forceSec&&bmLinks[forceSec])cur=document.getElementById(forceSec);
+  if(cur&&cur.id!==lastSec){
+    if(lastSec&&bmLinks[lastSec])bmLinks[lastSec].classList.remove('cur');
+    $$('.bm a.curp').forEach(function(a){a.classList.remove('curp')});
+    lastSec=cur.id;var a=bmLinks[lastSec];
+    if(a){a.classList.add('cur');a.setAttribute('aria-current','location');
+      $$('.bm a[aria-current]').forEach(function(x){if(x!==a)x.removeAttribute('aria-current')});
+      var par=a.closest('ol ol')?a.closest('ol ol').previousElementSibling:null;if(par)par.classList.add('curp');
+      var sr=side.getBoundingClientRect(),ar=a.getBoundingClientRect();
+      if(ar.top<sr.top+40||ar.bottom>sr.bottom-20)side.scrollTop+=ar.top-sr.top-sr.height*.35;
+      if(tsec){var n=a.querySelector('.n'),tt=a.querySelector('.t');tsec.innerHTML='<b>MY-2027</b>'+esc((n?n.textContent+' ':'')+(tt?tt.textContent:''))}}
+  }
+}
+var raf=0;
+window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(spy)},{passive:true});
+function toPage(i){i=Math.max(0,Math.min(NP-1,i));navTo(pages[i],null)}
+bPrev.addEventListener('click',function(){toPage(curPage()-1)});
+bNext.addEventListener('click',function(){toPage(curPage()+1)});
+/* ---------------- navigation with history ---------------- */
+var depth=0,own=[],usedHist=true,btnBack=$('#btnBack');
+function updBack(){btnBack.disabled=!(usedHist?depth>0:own.length>0)}
+function flash(el){
+  if(RM||!el)return;var h=el.matches('h2,h3,h4,tr,figure')?el:(el.querySelector('h2,h3,h4')||el);
+  h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash');
+  setTimeout(function(){h.classList.remove('flash')},1700);
+}
+function scrollToEl(el,smooth){
+  var r=el.getBoundingClientRect(),off=(isPhone()?50:46)+14;
+  window.scrollTo({top:window.scrollY+r.top-off,behavior:(smooth&&!RM)?'smooth':'auto'});
+}
+function resolve(id){
+  var m=/^pin-(\d+)$/.exec(id);
+  if(m)return{el:$('#pinfig'),pin:m[1]};
+  return{el:document.getElementById(id)};
+}
+function navTo(el,id,pin){
+  var y=window.scrollY;
+  if(usedHist){try{history.replaceState({y:y},'');history.pushState({id:id||el.id||'',py:null},'',id?'#'+id:null);depth++}catch(e){usedHist=false}}
+  if(!usedHist)own.push(y);
+  updBack();
+  forceSec=bmLinks[id]?id:null;
+  scrollToEl(el,true);
+  if(pin){pinAct(pin,true)}else flash(el);
+  if(!isWide()&&!body.classList.contains('sb-closed'))setSide(false,false);
+  if(el.hasAttribute('tabindex')||/^H[1-4]$/.test(el.tagName)){try{el.focus({preventScroll:true})}catch(e){}}
+}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+window.addEventListener('popstate',function(e){
+  var s=e.state;
+  function apply(){
+    if(s&&typeof s.y==='number'){window.scrollTo({top:s.y,behavior:'auto'})}
+    else if(s&&s.id){var r=resolve(s.id);if(r.el){scrollToEl(r.el,false);if(r.pin)pinAct(r.pin,true)}}
+  }
+  if(s&&typeof s.y==='number')depth=Math.max(0,depth-1);else if(s&&s.id)depth++;
+  apply();requestAnimationFrame(function(){apply();setTimeout(apply,30)});
+  updBack();
+});
+btnBack.addEventListener('click',function(){
+  if(usedHist&&depth>0){history.back()}
+  else if(own.length){window.scrollTo({top:own.pop(),behavior:'auto'});updBack()}
+});
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  var id=a.getAttribute('href').slice(1);if(!id)return;
+  if(a.closest('.pinsvg')&&touchGuard(a,e))return;
+  var r=resolve(id);if(!r.el)return;
+  e.preventDefault();navTo(r.el,id,r.pin);
+});
+/* ---------------- pinout ---------------- */
+var svg=$('#pinsvg'),read=$('#pinread'),rows={},PD={},pinEls={},cur=null,sticky=false,lastPT='mouse';
+var DEF='Hover, focus or tap a pin to trace its bond wire. Click to open its section; every section links back here.';
+if(read)read.textContent=DEF;
+$$('.pintable tbody tr').forEach(function(r){var n=r.getAttribute('data-pin'),c=r.children;rows[n]=r;
+  PD[n]={name:c[1].textContent,type:c[2].textContent,desc:c[3].firstChild.textContent.trim(),sec:c[3].querySelector('a').textContent,id:r.getAttribute('data-target')}});
+if(RM&&svg)svg.classList.remove('anim');
+$$('a[data-pin]',svg).forEach(function(a){var n=a.getAttribute('data-pin');(pinEls[n]=pinEls[n]||[]).push(a);
+  a.addEventListener('pointerenter',function(e){lastPT=e.pointerType;if(e.pointerType==='touch')return;sticky=false;pinAct(n)});
+  a.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch'&&!sticky)pinAct(null)});
+  a.addEventListener('pointerdown',function(e){lastPT=e.pointerType});
+  a.addEventListener('focus',function(){if(lastPT==='touch')return;pinAct(n)});
+  a.addEventListener('blur',function(){if(!sticky)pinAct(null)});
+});
+document.addEventListener('keydown',function(e){if(e.key==='Tab')lastPT='keyboard'},true);
+function setL(){ $$('a[data-pin] .wire',svg).forEach(function(w){try{w.parentNode.style.setProperty('--L',Math.ceil(w.getTotalLength()+2))}catch(e){}})}
+function pinAct(n,st){
+  if(st)sticky=true;
+  if(n===cur&&!st)return;
+  if(cur){(pinEls[cur]||[]).forEach(function(a){a.classList.remove('act')});rows[cur]&&rows[cur].classList.remove('act')}
+  cur=n;
+  if(!n){read.textContent=DEF;return}
+  (pinEls[n]||[]).forEach(function(a){a.classList.remove('act');void a.getBoundingClientRect();a.classList.add('act')});
+  rows[n]&&rows[n].classList.add('act');
+  var d=PD[n];
+  read.innerHTML='<b>PIN '+n+' · '+esc(d.name)+'</b> <span class="mut">('+esc(d.type)+')</span><br>'+esc(d.desc)+' <span class="go">→ §'+esc(d.sec)+(lastPT==='touch'?' · tap again to open':'')+'</span>';
+}
+function touchGuard(a,e){var n=a.getAttribute('data-pin');if(lastPT==='touch'&&cur!==n){e.preventDefault();sticky=true;pinAct(n);return true}return false}
+document.addEventListener('pointerdown',function(e){if(sticky&&!e.target.closest('.pinsvg,.pintable')){sticky=false;pinAct(null)}});
+$$('.pintable tbody tr').forEach(function(r){var n=r.getAttribute('data-pin');
+  r.addEventListener('mouseenter',function(){sticky=false;pinAct(n)});
+  r.addEventListener('mouseleave',function(){if(!sticky)pinAct(null)});
+  r.addEventListener('focus',function(){pinAct(n)});
+  r.addEventListener('click',function(e){var t=r.getAttribute('data-target');e.preventDefault();navTo(document.getElementById(t),t)});
+  r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var s=e.key==='ArrowDown'?r.nextElementSibling:r.previousElementSibling;s&&s.focus()}});
+});
+var pkgBtns=$$('.pkgsw button'),PKN={pdip:'N Package, 16-Pin PDIP',qfn:'RGT Package, 16-Pin QFN'};
+function setPkg(k,focus){
+  pkgBtns.forEach(function(b){var on=b.getAttribute('data-pkg')===k;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+  $$('.pkg',svg).forEach(function(g){g.style.display=g.getAttribute('data-pkg')===k?'':'none'});
+  $('#pkgname').textContent=PKN[k];
+  var c=cur;cur=null;if(c)pinAct(c);
+  store('ds-pkg',k);setL();
+}
+pkgBtns.forEach(function(b){b.addEventListener('click',function(){setPkg(b.getAttribute('data-pkg'))});
+  b.addEventListener('keydown',function(e){if(/Arrow(Left|Right|Up|Down)/.test(e.key)){e.preventDefault();setPkg(b.getAttribute('data-pkg')==='pdip'?'qfn':'pdip',true)}})});
+setPkg(store('ds-pkg')==='qfn'?'qfn':'pdip');
+/* ---------------- plots ---------------- */
+var uid=0;
+function mi(v){return v<0?'−'+String(-v):String(v)}
+function ff(f){var u=[[1e9,'GHz'],[1e6,'MHz'],[1e3,'kHz']];for(var i=0;i<u.length;i++)if(f>=u[i][0]){var v=f/u[i][0];return (v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2))+' '+u[i][1]}return f.toFixed(0)+' Hz'}
+function designW(host){var r=host.getBoundingClientRect().width;return Math.round(isPhone()||printing?r:r/Z)}
+function plot(host,o){
+  var fs=isPhone()?1.25:1,W=Math.max(240,designW(host)),H=Math.round(o.h*W);
+  var m={l:Math.round(38*fs),r:Math.round(10*fs),t:o.mt||10,b:Math.round(30*fs)},pw=W-m.l-m.r,ph=H-m.t-m.b;
+  var lx0=Math.log10(o.x0),lx1=Math.log10(o.x1);
+  var X=function(v){return m.l+(o.xlog?(Math.log10(v)-lx0)/(lx1-lx0):(v-o.x0)/(o.x1-o.x0))*pw};
+  var Y=function(v){return m.t+(1-(v-o.y0)/(o.y1-o.y0))*ph};
+  var id='cp'+(++uid),s=[],k,v,x,tf=(8.6*fs).toFixed(1),af=(9*fs).toFixed(1);
+  s.push('<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true" focusable="false">');
+  s.push('<defs><clipPath id="'+id+'"><rect x="'+m.l+'" y="'+m.t+'" width="'+pw+'" height="'+ph+'"/></clipPath></defs><g stroke="#eeeeea" stroke-width=".8">');
+  if(o.xlog){for(k=Math.ceil(lx0);k<lx1;k++)for(v=2;v<10;v++){x=X(v*Math.pow(10,k));s.push('<line x1="'+x.toFixed(1)+'" y1="'+m.t+'" x2="'+x.toFixed(1)+'" y2="'+(m.t+ph)+'"/>')}}
+  s.push('</g><g stroke="#d3d3ce" stroke-width=".8">');
+  var yt=[];for(v=o.y0;v<=o.y1+1e-9;v+=o.ys)yt.push(Math.round(v*1e6)/1e6);
+  o.xt.forEach(function(t){x=X(t).toFixed(1);s.push('<line x1="'+x+'" y1="'+m.t+'" x2="'+x+'" y2="'+(m.t+ph)+'"/>')});
+  yt.forEach(function(t){var y=Y(t).toFixed(1);s.push('<line x1="'+m.l+'" y1="'+y+'" x2="'+(m.l+pw)+'" y2="'+y+'"/>')});
+  s.push('</g><g font-size="'+tf+'" fill="#55565a">');
+  var skip=pw<230&&o.xt.length>6?2:1;
+  o.xt.forEach(function(t,i){if(i%skip)return;s.push('<text x="'+X(t).toFixed(1)+'" y="'+(m.t+ph+12*fs).toFixed(1)+'" text-anchor="middle">'+o.xf(t)+'</text>')});
+  yt.forEach(function(t){s.push('<text x="'+(m.l-4)+'" y="'+(Y(t)+3).toFixed(1)+'" text-anchor="end">'+mi(t)+'</text>')});
+  s.push('</g><g font-size="'+af+'" fill="#111214">');
+  s.push('<text x="'+(m.l+pw/2)+'" y="'+(H-3)+'" text-anchor="middle">'+o.xl+'</text>');
+  s.push('<text transform="translate('+(9*fs).toFixed(1)+' '+(m.t+ph/2)+') rotate(-90)" text-anchor="middle">'+o.yl+'</text>');
+  s.push('</g><g clip-path="url(#'+id+')" fill="none" stroke-linejoin="round">');
+  o.series().forEach(function(se){var d='';se.p.forEach(function(p,i){d+=(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)});
+    s.push('<path d="'+d+'" stroke="'+se.c+'" stroke-width="'+se.w+'"'+(se.d?' stroke-dasharray="'+se.d+'"':'')+'/>')});
+  s.push('</g>');
+  if(o.extra)s.push(o.extra(X,Y,m,pw,ph,fs));
+  s.push('<rect x="'+m.l+'" y="'+m.t+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="#111214" stroke-width="1"/>');
+  s.push('<g class="xh" style="display:none"><line y1="'+m.t+'" y2="'+(m.t+ph)+'" stroke="#111214" stroke-width=".7" stroke-dasharray="2 2"/><circle r="3" fill="#c8102e"/><circle r="3" fill="#c8102e"/></g></svg>');
+  host.innerHTML=s.join('');
+  var sv=host.firstChild,xh=sv.querySelector('.xh'),ln=xh.querySelector('line'),cs=xh.querySelectorAll('circle');
+  var api={link:null,xv:null};
+  api.show=function(xv,from){
+    xv=Math.max(o.x0,Math.min(o.x1,xv));api.xv=xv;
+    var px=X(xv),rr=o.read(xv);xh.style.display='';ln.setAttribute('x1',px);ln.setAttribute('x2',px);
+    for(var i=0;i<cs.length;i++){if(rr.y[i]===undefined||rr.y[i]===null){cs[i].style.display='none';continue}cs[i].style.display='';cs[i].setAttribute('cx',px);cs[i].setAttribute('cy',Math.max(m.t,Math.min(m.t+ph,Y(rr.y[i]))))}
+    if(o.out)o.out.innerHTML=rr.t;
+    if(api.link&&!from)api.link.show(xv,true);
+  };
+  api.hide=function(from){xh.style.display='none';api.xv=null;if(o.out)o.out.innerHTML=o.idle();if(api.link&&!from)api.link.hide(true)};
+  function fromEvt(e){var r=sv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;if(px<m.l-4||px>m.l+pw+4)return null;
+    var f=Math.max(0,Math.min(1,(px-m.l)/pw));return o.xlog?Math.pow(10,lx0+f*(lx1-lx0)):o.x0+f*(o.x1-o.x0)}
+  sv.addEventListener('pointermove',function(e){var v=fromEvt(e);if(v===null)api.hide();else api.show(v)});
+  sv.addEventListener('pointerdown',function(e){var v=fromEvt(e);if(v!==null)api.show(v)});
+  sv.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')api.hide()});
+  host.tabIndex=0;
+  host.onkeydown=function(e){
+    if(!/Arrow(Left|Right)|Home|End|Escape/.test(e.key))return;e.preventDefault();
+    if(e.key==='Escape'){api.hide();return}
+    var f=api.xv===null?.5:(o.xlog?(Math.log10(api.xv)-lx0)/(lx1-lx0):(api.xv-o.x0)/(o.x1-o.x0));
+    f=e.key==='Home'?0:e.key==='End'?1:f+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?.1:.02);
+    f=Math.max(0,Math.min(1,f));api.show(o.xlog?Math.pow(10,lx0+f*(lx1-lx0)):o.x0+f*(o.x1-o.x0));
+  };
+  host.onblur=function(){api.hide()};
+  if(o.out&&api.xv===null)o.out.innerHTML=o.idle();
+  return api;
+}
+/* two-pole model fitted to A0 = 60.5 dB, fu = 436.5 MHz, PM = 61.9 deg */
+var A0=60.5,F1=467414.4,F2=815389200,FU=436.5e6;
+function gdb(f){return A0-10*Math.log10(1+Math.pow(f/F1,2))-10*Math.log10(1+Math.pow(f/F2,2))}
+function phs(f){return -(Math.atan(f/F1)+Math.atan(f/F2))*180/Math.PI}
+var gP=[],pP=[];for(var i=0;i<=420;i++){var f=Math.pow(10,3+7*i/420);gP.push([f,gdb(f)]);pP.push([f,phs(f)])}
+var XT=[1e3,1e4,1e5,1e6,1e7,1e8,1e9,1e10],XF=function(t){return['1k','10k','100k','1M','10M','100M','1G','10G'][Math.round(Math.log10(t))-3]};
+var bodeR=$('#bodeR'),figR=$('#figR'),BODE0=bodeR.innerHTML;
+function bodeTxt(f){var g=gdb(f),p=phs(f);return '<b>f = '+ff(f)+'</b> · gain = '+(g<0?'−':'')+Math.abs(g).toFixed(1)+' dB · phase = −'+Math.abs(p).toFixed(1)+'°'+(Math.abs(Math.log10(f/FU))<.02?' · unity gain, PM = '+(180+p).toFixed(1)+'°':'')}
+function lbl(x,y,t,anchor,col,fs){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="'+(9*fs).toFixed(1)+'" fill="'+(col||'#111214')+'" text-anchor="'+(anchor||'start')+'">'+t+'</text>'}
+var th0=18,N=8;
+function af(t,t0){var psi=Math.PI*(Math.sin(t*Math.PI/180)-Math.sin(t0*Math.PI/180)),dn=N*Math.sin(psi/2),a=Math.abs(dn)<1e-9?1:Math.abs(Math.sin(N*psi/2)/dn);return 20*Math.log10(Math.max(a,1e-6))}
+function afPts(t0){var p=[];for(var i=0;i<=720;i++){var t=-90+i*.25;p.push([t,Math.max(-60,af(t,t0))])}return p}
+var bP=afPts(0),sP=afPts(th0);
+var K=1.98422e-4,NN=1.3,T0=35;
+function ss(T){return NN*K*Math.sqrt(T*T+T0*T0)*1e3}
+function ssB(T){return K*T*1e3}
+var ssP=[],ssbP=[];for(i=0;i<=300;i++){ssP.push([i,ss(i)]);ssbP.push([i,ssB(i)])}
+function dphi(t){return 180*Math.sin(t*Math.PI/180)}
+function sg(v,d){return (v<0?'−':'+')+Math.abs(v).toFixed(d)}
+function figIdle(){return 'Figure 6-3: θ<sub>0</sub> = '+sg(th0,0)+'°, Δφ = '+sg(dphi(th0),1)+'° per element. Figure 6-4: SS = '+ss(300).toFixed(1)+' mV/dec at 300 K, '+ss(77).toFixed(1)+' at 77 K, '+ss(4.2).toFixed(1)+' at 4.2 K (illustrative).'}
+var plots={};
+function drawPlots(){
+  var hG=$('#pG');if(!hG)return;
+  plots.g=plot(hG,{xlog:true,x0:1e3,x1:1e10,y0:-40,y1:80,ys:20,h:.7,xt:XT,xf:XF,xl:'Frequency (Hz)',yl:'Gain (dB)',
+    series:function(){return[{p:gP,c:'#111214',w:1.6}]},
+    extra:function(X,Y,m,pw,ph,fs){var x=X(FU),y=Y(0);return '<line x1="'+x.toFixed(1)+'" y1="'+m.t+'" x2="'+x.toFixed(1)+'" y2="'+(m.t+ph)+'" stroke="#c8102e" stroke-width=".8" stroke-dasharray="2 2"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="#c8102e"/>'+lbl(x-6,y+13*fs,'f<tspan dy="2" font-size="'+(7*fs).toFixed(1)+'">u</tspan><tspan dy="-2"> = 436.5 MHz</tspan>','end','#c8102e',fs)+lbl(X(2e3),Y(60.5)-5,'A<tspan dy="2" font-size="'+(7*fs).toFixed(1)+'">0</tspan><tspan dy="-2"> = 60.5 dB</tspan>','start','#111214',fs)},
+    read:function(f){return{y:[gdb(f)],t:bodeTxt(f)}},out:bodeR,idle:function(){return BODE0}});
+  plots.p=plot($('#pP'),{xlog:true,x0:1e3,x1:1e10,y0:-180,y1:0,ys:45,h:.7,xt:XT,xf:XF,xl:'Frequency (Hz)',yl:'Phase (°)',
+    series:function(){return[{p:pP,c:'#111214',w:1.6}]},
+    extra:function(X,Y,m,pw,ph,fs){var x=X(FU),yp=Y(-118.1),yb=Y(-180);return '<line x1="'+x.toFixed(1)+'" y1="'+m.t+'" x2="'+x.toFixed(1)+'" y2="'+yp.toFixed(1)+'" stroke="#c8102e" stroke-width=".8" stroke-dasharray="2 2"/><line x1="'+x.toFixed(1)+'" y1="'+yp.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#c8102e" stroke-width="2"/><circle cx="'+x.toFixed(1)+'" cy="'+yp.toFixed(1)+'" r="3" fill="#c8102e"/>'+lbl(x-6,(yp+yb)/2+3,'PM = 61.9°','end','#c8102e',fs)},
+    read:function(f){return{y:[phs(f)],t:bodeTxt(f)}},out:bodeR,idle:function(){return BODE0}});
+  plots.g.link=plots.p;plots.p.link=plots.g;
+  plots.a=plot($('#pA'),cfgA());
+  plots.s=plot($('#pS'),{x0:0,x1:300,y0:0,y1:90,ys:15,h:.72,mt:18,xt:[0,50,100,150,200,250,300],xf:function(t){return String(t)},xl:'Temperature, T (K)',yl:'SS (mV/dec)',
+    series:function(){return[{p:ssbP,c:'#8f8f89',w:1,d:'4 3'},{p:ssP,c:'#111214',w:1.6}]},
+    extra:function(X,Y,m,pw,ph,fs){var s='';[[4.2,'4.2 K','start',4],[77,'77 K','start',4]].forEach(function(q){var x=X(q[0]);s+='<line x1="'+x.toFixed(1)+'" y1="'+m.t+'" x2="'+x.toFixed(1)+'" y2="'+(m.t+ph)+'" stroke="#c8102e" stroke-width=".8" stroke-dasharray="2 2"/>'+lbl(x+q[3],m.t-6,q[1],q[2],'#c8102e',fs)});
+      s+='<circle cx="'+X(4.2).toFixed(1)+'" cy="'+Y(ss(4.2)).toFixed(1)+'" r="3" fill="#c8102e"/>';
+      s+=lbl(X(220),Y(ss(220))-7,'n = 1.3, T<tspan dy="2" font-size="'+(7*fs).toFixed(1)+'">0</tspan><tspan dy="-2"> = 35 K</tspan>','end','#111214',fs)+lbl(X(250),Y(ssB(250))+13,'Boltzmann limit','middle','#777772',fs);return s},
+    read:function(T){return{y:[ss(T),ssB(T)],t:'<b>T = '+T.toFixed(T<20?1:0)+' K</b> · SS = '+ss(T).toFixed(1)+' mV/dec (Boltzmann limit '+ssB(T).toFixed(1)+')'}},out:figR,idle:figIdle});
+}
+var inp=$('#th0'),outp=$('#th0o'),araf=0;
+inp.addEventListener('input',function(){th0=+inp.value;sP=afPts(th0);outp.textContent=sg(th0,0)+'°, Δφ = '+sg(dphi(th0),1)+'°';
+  if(!araf)araf=requestAnimationFrame(function(){araf=0;var keep=plots.a&&plots.a.xv;plots.a=plot($('#pA'),cfgA());if(keep!==null&&keep!==undefined)plots.a.show(keep)})});
+function cfgA(){return {x0:-90,x1:90,y0:-40,y1:0,ys:10,h:.72,mt:18,xt:[-90,-60,-30,0,30,60,90],xf:function(t){return mi(t)+'°'},xl:'Angle from broadside, θ (°)',yl:'Normalized AF (dB)',
+    series:function(){return[{p:bP,c:'#a8a8a2',w:1},{p:sP,c:'#111214',w:1.6}]},
+    extra:function(X,Y,m,pw,ph,fs){var x=X(th0),s='<line x1="'+x.toFixed(1)+'" y1="'+(m.t-4)+'" x2="'+x.toFixed(1)+'" y2="'+m.t+'" stroke="#c8102e" stroke-width="1.2"/><circle cx="'+x.toFixed(1)+'" cy="'+Y(0).toFixed(1)+'" r="3" fill="#c8102e"/>';
+      var an=th0>50?'end':th0<-50?'start':'middle';s+=lbl(x,m.t-7,'θ<tspan dy="2" font-size="'+(7*fs).toFixed(1)+'">0</tspan><tspan dy="-2"> = '+sg(th0,0)+'°</tspan>',an,'#c8102e',fs);
+      if(Math.abs(x-X(0))>70)s+=lbl(X(0),m.t-7,'broadside','middle','#8a8a85',fs);return s},
+    read:function(t){var a=af(t,th0);return{y:[Math.max(-40,a),Math.max(-40,af(t,0))],t:'<b>θ = '+sg(t,1)+'°</b> · AF = '+(a<-39.95?'&lt; −40':(a<0?'−':'')+Math.abs(a).toFixed(1))+' dB at θ<sub>0</sub> = '+sg(th0,0)+'° (broadside: '+(af(t,0)<-39.95?'&lt; −40':mi(af(t,0).toFixed(1)))+' dB)'}},out:figR,idle:figIdle}}
+/* ---------------- time zone ---------------- */
+function tz(){
+  try{
+    var d=new Date(),f=function(o){return d.toLocaleTimeString('en-GB',Object.assign({hour:'2-digit',minute:'2-digit',hour12:false},o))};
+    $('#tzT').textContent=f({timeZone:'Asia/Tehran'});$('#tzL').textContent=f({});
+    var lo=-d.getTimezoneOffset(),diff=210-lo,h=Math.floor(Math.abs(diff)/60),mn=Math.abs(diff)%60;
+    $('#tzLo').textContent='UTC'+(lo<0?'−':'+')+String(Math.floor(Math.abs(lo)/60)).padStart(2,'0')+':'+String(Math.abs(lo)%60).padStart(2,'0');
+    $('#tzD').textContent=diff===0?'You are in the same time zone as Tehran.':'Tehran is '+h+' h'+(mn?' '+mn+' min':'')+(diff>0?' ahead of':' behind')+' you.';
+  }catch(e){}
+}
+tz();var tzT=setInterval(tz,30000);
+document.addEventListener('visibilitychange',function(){clearInterval(tzT);if(!document.hidden){tz();tzT=setInterval(tz,30000)}});
+/* ---------------- resize ---------------- */
+var lastW=window.innerWidth,rraf=0;
+window.addEventListener('resize',function(){if(rraf)return;rraf=requestAnimationFrame(function(){rraf=0;
+  var w=window.innerWidth;if(Math.abs(w-lastW)<2)return;var wasWide=lastW>=1200;lastW=w;
+  if(wasWide!==isWide())setSide(isWide()&&store('ds-side')!=='0',false);
+  applyZoom(true);spy()})},{passive:true});
+window.addEventListener('beforeprint',function(){printing=true;drawPlots()});
+window.addEventListener('afterprint',function(){printing=false;drawPlots()});
+/* ---------------- init ---------------- */
+updBack();
+setSide(isWide()&&sp!=='0',false);
+applyZoom(false);
+setL();
+booted=true;
+spy();
+if(location.hash&&location.hash.length>1){var r0=resolve(location.hash.slice(1));if(r0.el)setTimeout(function(){scrollToEl(r0.el,false);if(r0.pin)pinAct(r0.pin,true)},60)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setL()});
+window.__ds={pinAct:pinAct,setPkg:setPkg,plots:plots,applyZoom:applyZoom,Z:function(){return Z}};
+})();
+</script>
+</body></html>

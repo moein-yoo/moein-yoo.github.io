@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.w3.org/2000/schemas/sitemap-0.9">
-  <url>
-    <loc>https://moein-yoo.github.io/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://moein-yoo.github.io/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
+  <url><loc>https://moein-yoo.github.io/fun/die-shot/</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
+  <url><loc>https://moein-yoo.github.io/fun/datasheet/</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
 </urlset>

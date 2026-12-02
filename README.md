@@ -1,27 +1,27 @@
-# Moein Yousefinia — Personal Website
+# Moein Yousefinia: personal website
 
-Source for [moein-yoo.github.io](https://moein-yoo.github.io), a lightweight static portfolio for my work in electrical engineering, analog/RF design, signal processing, and computational neuroscience.
+Source for [moein-yoo.github.io](https://moein-yoo.github.io), my personal site: RF and analog circuits, semiconductor devices, and cryogenic CMOS.
 
-## Stack
+The main site is drawn as an engineering schematic. Two alternate, more playful views of the same content live under `/fun/`:
 
-- Semantic HTML5
-- Responsive CSS
-- Small, dependency-free JavaScript interactions
-- GitHub Pages deployment from `main`
+- [Die Shot](https://moein-yoo.github.io/fun/die-shot/): zoom into a chip die under a microscope.
+- [Datasheet](https://moein-yoo.github.io/fun/datasheet/): my CV as an IC datasheet.
 
 ## Structure
 
 ```text
 .
-├── index.html      # Content, metadata, and interactions
-├── styles.css      # Responsive visual system
+├── index.html                 # main site (Schematic)
+├── assets/images/profile.jpg
+├── fun/die-shot/              # Die Shot view
+├── fun/datasheet/             # Datasheet view
 ├── robots.txt
 └── sitemap.xml
 ```
 
-## Local preview
+Each page is a single self-contained HTML file (inline CSS and vanilla JavaScript, no build step, no dependencies).
 
-No build step is required. From the repository root:
+## Local preview
 
 ```bash
 python -m http.server 8000
@@ -29,8 +29,6 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Author
+## Contact
 
-**Moein Yousefinia**
-
-[GitHub](https://github.com/moein-yoo) · [LinkedIn](https://www.linkedin.com/in/moein-yousefinia-335269284)
+[moein.yoo@gmail.com](mailto:moein.yoo@gmail.com) · [GitHub](https://github.com/moein-yoo) · [LinkedIn](https://www.linkedin.com/in/moein-yousefinia-335269284)
