@@ -1,0 +1,7 @@
+Full texts hosted in this folder. Each file is the unmodified article, redistributed under the licence printed on its first page.
+
+thart2020.pdf: P. A. 't Hart, M. Babaie, E. Charbon, A. Vladimirescu, F. Sebastiano, "Characterization and modeling of mismatch in cryo-CMOS", IEEE J. Electron Devices Soc., 2020. DOI 10.1109/JEDS.2020.2976546. Licence: CC BY 4.0. Copyright: the authors.
+beckers2020.pdf: A. Beckers, F. Jazaeri, A. Grill, S. Narasimhamoorthy, B. Parvais, C. Enz, "Physical model of low-temperature to cryogenic threshold voltage in MOSFETs", IEEE J. Electron Devices Soc., 2020. DOI 10.1109/JEDS.2020.2989629. Licence: CC BY 4.0. Copyright: the authors.
+gatti2024.pdf: A. Gatti, F. Tavernier, "Cryogenic small dimension effects and design-oriented scalable compact modeling of a 65-nm CMOS technology", IEEE J. Electron Devices Soc., 2024. DOI 10.1109/JEDS.2024.3394167. Licence: CC BY-NC-ND 4.0. Copyright: the authors.
+manzoor2025.pdf: W. Manzoor, A. K. Dutta, Y. S. Chauhan, "A comprehensive study of threshold voltage extraction techniques from room to cryogenic temperatures", IEEE J. Electron Devices Soc., 2025. DOI 10.1109/JEDS.2024.3503777. Licence: CC BY 4.0. Copyright: the authors.
+tada2024.pdf: M. Tada, K. Okamoto, T. Tanaka, M. Miyamura, H. Ishikuro, K. Uchida, T. Sakamoto, "A 65nm cryogenic CMOS design and performance at 4.2K for quantum state controller application", IEEE Journal of the Electron Devices Society, 2024. DOI 10.1109/JEDS.2023.3340136. Licence: CC BY-NC-ND 4.0. Copyright: the authors.
