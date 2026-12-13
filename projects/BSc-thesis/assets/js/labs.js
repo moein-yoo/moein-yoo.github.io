@@ -1,7 +1,7 @@
 
 /* Interactive labs: views of precomputed project data (window.LABS). No physics is recomputed here. */
 (function () {
-  var TS = window.TS, FA = TS.fa, D = window.LABS || {};
+  var TS = window.TS, FA = TS.fa, D = window.LABS || {}, C = TS.C();
   function t(fa, en) { return FA ? fa : en; }
   var TAG = { c: t('محاسبه‌شده', 'computed'), p: t('منتشرشده', 'published'), e: t('تخمین', 'estimate'), a: t('فرض', 'assumption') };
   function tag(k) { var cls = { c: 'computed', p: 'published', e: 'estimate', a: 'assumption' }[k]; return '<span class="tag t-' + cls + '">' + TAG[k] + '</span>'; }
@@ -19,21 +19,22 @@
   }
   function base(extra) {
     var o = {
-      animationDuration: 250, textStyle: { fontFamily: 'Inter, Vazirmatn, sans-serif', color: TS.ink },
+      animationDuration: 250, textStyle: { fontFamily: 'Inter, Vazirmatn, sans-serif', color: C.ink }, backgroundColor: 'transparent',
       grid: { left: 62, right: 22, top: 34, bottom: 50, containLabel: false },
-      tooltip: { trigger: 'axis', confine: true, textStyle: { fontSize: 12 }, axisPointer: { lineStyle: { color: '#9aa3ad' } } },
-      legend: { top: 0, left: 'center', itemWidth: 18, itemHeight: 8, textStyle: { fontSize: 11.5, color: '#39414c' } }
+      tooltip: { trigger: 'axis', confine: true, textStyle: { fontSize: 12 }, axisPointer: { lineStyle: { color: C.mute } } },
+      legend: { top: 0, left: 'center', itemWidth: 18, itemHeight: 8, textStyle: { fontSize: 11.5, color: C.ink2 } }
     };
-    for (var k in extra) o[k] = extra[k]; return o;
+    for (var k in extra) o[k] = extra[k];
+    var tp = o.tooltip || {}; if (!tp.backgroundColor) tp.backgroundColor = C.tip; if (!tp.borderColor) tp.borderColor = C.mute; tp.textStyle = { color: C.ink, fontSize: 12 }; o.tooltip = tp; return o;
   }
   function tip(xu, vf) {
-    return { trigger: 'axis', confine: true, textStyle: { fontSize: 12 }, formatter: function (ps) {
+    return { trigger: 'axis', confine: true, backgroundColor: C.tip, borderColor: C.mute, textStyle: { fontSize: 12, color: C.ink }, formatter: function (ps) {
       if (!Array.isArray(ps)) ps = [ps]; ps = ps.filter(function (p) { return p.value && p.value[1] != null; }); if (!ps.length) return '';
       var x = ps[0].value[0], hx = (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2)) + ' ' + xu;
       return '<b>' + hx + '</b><br>' + ps.map(function (p) { return p.marker + p.seriesName + ': <b>' + vf(p.value[1]) + '</b>'; }).join('<br>'); } };
   }
   function ax(name, o) {
-    var a = { name: name, nameLocation: 'middle', nameGap: 30, nameTextStyle: { color: '#39414c', fontSize: 12.5 }, axisLabel: { color: '#39414c', fontSize: 11.5 }, axisLine: { lineStyle: { color: '#8d96a1' } }, splitLine: { lineStyle: { color: '#e9e6df' } }, minorSplitLine: { show: false } };
+    var a = { name: name, nameLocation: 'middle', nameGap: 30, nameTextStyle: { color: C.ink2, fontSize: 12.5 }, axisLabel: { color: C.ink2, fontSize: 11.5 }, axisLine: { lineStyle: { color: C.mute } }, splitLine: { lineStyle: { color: C.grid } }, minorSplitLine: { show: false } };
     for (var k in o) a[k] = o[k]; return a;
   }
   function frac(lf) { if (lf == null) return '–'; if (lf > -2.5) { var v = 100 * Math.pow(10, lf); return (v >= 99.95 ? v.toFixed(2) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + ' %'; } return '10<sup>−' + Math.abs(lf).toFixed(1) + '</sup>'; }
@@ -62,7 +63,7 @@
     chips(u.ctl, t('ناخالصی', 'Dopant'), [{ label: t('بور، نوع p', 'boron (p-type)') }, { label: t('فسفر، نوع n', 'phosphorus (n-type)') }], 0, function (i) { typ = i ? 'n' : 'p'; draw(); }, { fa: FA });
     chips(u.ctl, t('محور عمودی', 'Vertical axis'), [{ label: t('خطی', 'linear') }, { label: t('لگاریتمی', 'logarithmic') }], 0, function (i) { log = !!i; draw(); }, { fa: FA });
     chips(u.ctl, t('خواندن در', 'Read at'), [4.2, 20, 50, 77, 100, 150, 300].map(function (v) { return { label: v + ' K', T: v }; }), 3, function (i, it) { Tsel = it.T; draw(); });
-    var shades = ['#b9c0c9', '#8d97a3', '#626d7a', '#3a434e', '#14171c'];
+    var shades = C.shades;
     function draw() {
       var s = d[typ], keys = Object.keys(s.N), k = near(s.T, Tsel);
       u.ch.setOption(base({
@@ -73,7 +74,7 @@
           return {
             name: nlab(key), type: 'line', showSymbol: false, lineStyle: { width: 2.2, color: shades[i] }, itemStyle: { color: shades[i] },
             data: s.T.map(function (T, j) { var lf = s.N[key].lf[j]; return [T, log ? Math.max(lf, -30) : Math.pow(10, lf)]; }),
-            markLine: i ? undefined : { symbol: 'none', silent: true, label: { formatter: '{b}', fontSize: 10.5, color: '#39414c' }, data: [4.2, 77, 300].map(function (T) { return { xAxis: T, name: T + ' K', lineStyle: { color: TS.tcolor(T), type: 'dashed', width: 1.2 } }; }).concat([{ xAxis: s.T[k], name: '', lineStyle: { color: TS.tcolor(s.T[k]), width: 2 } }]) }
+            markLine: i ? undefined : { symbol: 'none', silent: true, label: { formatter: '{b}', fontSize: 10.5, color: C.ink2 }, data: [4.2, 77, 300].map(function (T) { return { xAxis: T, name: T + ' K', lineStyle: { color: TS.tcolor(T), type: 'dashed', width: 1.2 } }; }).concat([{ xAxis: s.T[k], name: '', lineStyle: { color: TS.tcolor(s.T[k]), width: 2 } }]) }
           };
         })
       }), true);
@@ -98,7 +99,7 @@
         series: Ts.map(function (T) {
           var c = d.c[T + '|' + NA];
           return { name: T + ' K', type: 'line', showSymbol: false, lineStyle: { width: 2.6, color: TS.tcolor(T) }, itemStyle: { color: TS.tcolor(T) }, data: d.psi.map(function (x, j) { return [x, Math.pow(10, c[j])]; }),
-            markLine: T === 300 ? { symbol: 'none', silent: true, label: { formatter: '99 %', fontSize: 10.5, position: 'insideEndTop' }, lineStyle: { color: '#8d96a1', type: 'dashed' }, data: [{ yAxis: 0.99 }] } : undefined };
+            markLine: T === 300 ? { symbol: 'none', silent: true, label: { formatter: '99 %', fontSize: 10.5, position: 'insideEndTop' }, lineStyle: { color: C.mute, type: 'dashed' }, data: [{ yAxis: 0.99 }] } : undefined };
         })
       }), true);
       var rows = d.d99.filter(function (r) { return r[1] === NA; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (r) {
@@ -118,7 +119,7 @@
     chips(u.ctl, t('دوپینگ بدنه', 'Body doping'), ['1e+17', '3e+17', '1e+18', '3e+18'].map(function (k) { return { label: nlab(k) }; }), 2, function (i) { N = ['1e+17', '3e+17', '1e+18', '3e+18'][i]; draw(); });
     chips(u.ctl, t('تراز ناخالصی', 'Dopant level'), [{ label: t('منزوی', 'isolated') }, { label: t('وابسته به دوپینگ', 'doping-dependent') }], 0, function (i) { model = i ? 'altermatt2006' : 'dilute'; draw(); }, { fa: FA });
     chips(u.ctl, t('نمایش', 'Show'), [{ label: t('مقدار', 'value') }, { label: t('جابه‌جایی نسبت به 300 K', 'shift against 300 K') }], 0, function (i) { rel = !!i; draw(); }, { fa: FA });
-    var defs = [['surf', t('معیار سطح', 'surface criterion'), '#14171c', 'solid'], ['cc', t('بار ثابت', 'constant charge 1e11 cm⁻²'), '#0a5f9e', 'solid'], ['ext', t('extrapolated از وارونگی قوی', 'extrapolated from strong inversion'), '#c93a2b', 'solid'], ['qm', t('بار ثابت، لایهٔ کوانتیده (تخمین)', 'constant charge, quantised layer (estimate)'), '#667180', 'dotted']];
+    var defs = [['surf', t('معیار سطح', 'surface criterion'), C.ink, 'solid'], ['cc', t('بار ثابت', 'constant charge 1e11 cm⁻²'), C.blue, 'solid'], ['ext', t('extrapolated از وارونگی قوی', 'extrapolated from strong inversion'), C.warm, 'solid'], ['qm', t('بار ثابت، لایهٔ کوانتیده (تخمین)', 'constant charge, quantised layer (estimate)'), C.mute, 'dotted']];
     function draw() {
       var s = d[N + '|' + model], k300 = near(s.T, 300);
       u.ch.setOption(base({
@@ -143,7 +144,7 @@
   LAB['p3-threshold'] = function (el) {
     var d = D.p3_ex, ti = d.T.indexOf(4.2), set = 'ialmob';
     var sets = [['ialmob', t('پایه', 'base set')], ['lombardi1988', 'Lombardi 1988'], ['lucent1997', 'Darwish 1997'], ['xi2026_65nm', 'Xi 2026 (65 nm)'], ['constant400', t('Mobility ثابت', 'constant mobility')]];
-    var defs = [[t('برون‌یابی در بیشینهٔ g_m (تعریف اصلی)', 'linear extrapolation at maximum g_m (project definition)'), '#c93a2b'], [t('جریان ثابت در ' + ltr('10⁻⁷·W/L A'), 'constant current 10⁻⁷·W/L A'), '#0a5f9e'], ['Y-function', '#b07a00'], [t('مشتق دوم', 'second derivative'), '#1d7a4f']];
+    var defs = [[t('برون‌یابی در بیشینهٔ g_m (تعریف اصلی)', 'linear extrapolation at maximum g_m (project definition)'), C.warm], [t('جریان ثابت در ' + ltr('10⁻⁷·W/L A'), 'constant current 10⁻⁷·W/L A'), C.blue], ['Y-function', C.gold], [t('مشتق دوم', 'second derivative'), C.ok]];
     var u = mk(el, t('یک منحنی، هفت آستانه', 'One curve, seven thresholds'),
       t('مشخصهٔ انتقالی محاسبه‌شده در V_DS برابر 50 mV. خط‌چین قرمز مماس در نقطهٔ بیشینهٔ g_m است؛ جایی که محور را قطع می‌کند آستانهٔ اصلی پروژه است. ' + tag('c') + ' با پارامترهای ' + tag('p'),
         'Computed transfer curve at V_DS = 50 mV. The red dashed line is the tangent at the point of maximum g_m; its intercept is the project threshold. ' + tag('c') + ' with ' + tag('p') + ' parameter sets'));
@@ -153,15 +154,15 @@
       var s = d.sets[set], x = s.x[ti], x0 = s.x[0], col = TS.tcolor(d.T[ti]);
       var ymax = Math.max.apply(null, s.i[ti].concat(s.i[0])) * 1.08, vt = Math.min(1, x[4] + 0.3);
       var marks = defs.map(function (q, i) { return { xAxis: x[i], lineStyle: { color: q[1], width: 1.6 }, label: { show: false } }; })
-        .concat([0, 1, 2].map(function (j) { return { xAxis: d.charge[ti][j], lineStyle: { color: '#8d96a1', width: 1.1, type: 'dashed' }, label: { show: false } }; }));
+        .concat([0, 1, 2].map(function (j) { return { xAxis: d.charge[ti][j], lineStyle: { color: C.mute, width: 1.1, type: 'dashed' }, label: { show: false } }; }));
       u.ch.setOption(base({
         xAxis: ax('V_G (V)', { type: 'value', min: 0.1, max: 1 }), yAxis: ax('I_D · L/W (µA)', { type: 'value', min: 0, max: Number(ymax.toPrecision(2)), nameGap: 40 }),
         tooltip: tip('V', function (v) { return typeof v === 'number' ? v.toFixed(2) + ' µA' : v; }),
         series: [
           { name: d.T[ti] + ' K', type: 'line', showSymbol: false, data: d.vg.map(function (v, i) { return [v, s.i[ti][i]]; }), lineStyle: { width: 3, color: col }, itemStyle: { color: col }, markLine: { symbol: 'none', silent: true, data: marks } },
           { name: '300 K', type: 'line', showSymbol: false, data: d.vg.map(function (v, i) { return [v, s.i[0][i]]; }), lineStyle: { width: 1.4, color: TS.tcolor(300), type: 'dotted' }, itemStyle: { color: TS.tcolor(300) } },
-          { name: 'tangent at max g_m', type: 'line', showSymbol: false, data: [[x[0] + 0.025, 0], [vt, x[6] + x[5] * (vt - x[4])]], lineStyle: { width: 1.5, color: '#c93a2b', type: 'dashed' }, itemStyle: { color: '#c93a2b' } },
-          { name: 'max g_m', type: 'scatter', data: [[x[4], x[6]]], symbolSize: 11, itemStyle: { color: '#c93a2b', borderColor: '#fff', borderWidth: 2 } }
+          { name: 'tangent at max g_m', type: 'line', showSymbol: false, data: [[x[0] + 0.025, 0], [vt, x[6] + x[5] * (vt - x[4])]], lineStyle: { width: 1.5, color: C.warm, type: 'dashed' }, itemStyle: { color: C.warm } },
+          { name: 'max g_m', type: 'scatter', data: [[x[4], x[6]]], symbolSize: 11, itemStyle: { color: C.warm, borderColor: C.bg, borderWidth: 2 } }
         ]
       }), true);
       var rows = defs.map(function (q, i) { return ['<span style="display:inline-block;width:14px;height:3px;background:' + q[1] + ';vertical-align:middle;margin:0 6px"></span>' + q[0], ltr(x[i].toFixed(3) + ' V'), ltr((x[i] - x0[i] >= 0 ? '+' : '') + (1e3 * (x[i] - x0[i])).toFixed(0) + ' mV')]; })
@@ -192,11 +193,11 @@
         xAxis: ax('T (K)', { type: 'log', min: 4, max: 320 }), yAxis: ax('S (mV/decade)', { type: 'log', min: 0.5, max: 120, nameGap: 40 }),
         tooltip: tip('K', function (v) { return typeof v === 'number' ? v.toFixed(1) + ' mV/dec' : v; }),
         series: [
-          { name: t('زیرنوار دوبعدی [تخمین]', '2-D subband [estimate]'), type: 'line', showSymbol: false, data: d.T.map(function (T, i) { return [T, y[i]]; }), lineStyle: { width: 3, color: '#14171c' }, itemStyle: { color: '#14171c' },
+          { name: t('زیرنوار دوبعدی [تخمین]', '2-D subband [estimate]'), type: 'line', showSymbol: false, data: d.T.map(function (T, i) { return [T, y[i]]; }), lineStyle: { width: 3, color: C.ink }, itemStyle: { color: C.ink },
             markLine: cs === 'none' ? undefined : { symbol: 'none', silent: true, label: { formatter: 'T_c = W_t/k', fontSize: 10.5 }, lineStyle: { color: TS.tcolor(tc), type: 'dashed' }, data: [{ xAxis: tc }] } },
-          { name: 'n (kT/q) ln10', type: 'line', showSymbol: false, data: d.T.map(function (T, i) { return [T, d.boltz[i] * d.n0[i]]; }), lineStyle: { width: 1.4, color: '#8d96a1', type: 'dotted' }, itemStyle: { color: '#8d96a1' } },
-          { name: 'classical reference model [computed]', type: 'line', showSymbol: false, data: refKey ? d.T.map(function (T, i) { return [T, d.ref[refKey][i]]; }) : [], lineStyle: { width: 1.6, color: '#0a5f9e', type: 'dashed' }, itemStyle: { color: '#0a5f9e' } },
-          { name: 'published, other devices', type: 'scatter', data: d.pub.map(function (q) { return { value: [q[0], q[1]], name: q[2] }; }), symbolSize: 9, itemStyle: { color: 'transparent', borderColor: '#14171c', borderWidth: 1.6 }, tooltip: { trigger: 'item', formatter: function (p) { return p.name + '<br>' + p.value[0] + ' K: ' + p.value[1] + ' mV/dec'; } } }
+          { name: 'n (kT/q) ln10', type: 'line', showSymbol: false, data: d.T.map(function (T, i) { return [T, d.boltz[i] * d.n0[i]]; }), lineStyle: { width: 1.4, color: C.mute, type: 'dotted' }, itemStyle: { color: C.mute } },
+          { name: 'classical reference model [computed]', type: 'line', showSymbol: false, data: refKey ? d.T.map(function (T, i) { return [T, d.ref[refKey][i]]; }) : [], lineStyle: { width: 1.6, color: C.blue, type: 'dashed' }, itemStyle: { color: C.blue } },
+          { name: 'published, other devices', type: 'scatter', data: d.pub.map(function (q) { return { value: [q[0], q[1]], name: q[2] }; }), symbolSize: 9, itemStyle: { color: 'transparent', borderColor: C.ink, borderWidth: 1.6 }, tooltip: { trigger: 'item', formatter: function (p) { return p.name + '<br>' + p.value[0] + ' K: ' + p.value[1] + ' mV/dec'; } } }
         ]
       }), true);
       var rows = [300, 77, 20, 4.2].map(function (T) { var k = near(d.T, T); return ['<span class="chip on" data-t="' + T + '" style="--c:' + TS.tcolor(T) + ';cursor:default">' + d.T[k] + ' K</span>', ltr(y[k].toFixed(1) + ' mV/dec'), ltr((d.boltz[k] * d.n0[k]).toFixed(1) + ' mV/dec'), ltr((2302.585 / y[k]).toFixed(0) + ' V⁻¹')]; });
@@ -223,11 +224,11 @@
       d.T.forEach(function (T, i) {
         if (!all && i !== ti && i !== 0) return;
         ser.push({ name: T + ' K', type: 'line', showSymbol: false, connectNulls: false, data: pts(d[key][i]), z: i === ti ? 5 : 2, lineStyle: { width: i === ti ? 3.2 : 1.3, color: TS.tcolor(T), opacity: i === ti || i === 0 ? 1 : 0.55 }, itemStyle: { color: TS.tcolor(T) },
-          markLine: i === ti && key === 'lin' ? { symbol: 'none', silent: true, label: { formatter: '{b}', fontSize: 10.5 }, data: [{ xAxis: f.vth, name: 'max g_m', lineStyle: { color: '#14171c', width: 1.4 } }, { xAxis: f.vcc, name: 'c.c.', lineStyle: { color: '#14171c', width: 1.2, type: 'dashed' } }] } : undefined });
+          markLine: i === ti && key === 'lin' ? { symbol: 'none', silent: true, label: { formatter: '{b}', fontSize: 10.5 }, data: [{ xAxis: f.vth, name: 'max g_m', lineStyle: { color: C.ink, width: 1.4 } }, { xAxis: f.vcc, name: 'c.c.', lineStyle: { color: C.ink, width: 1.2, type: 'dashed' } }] } : undefined });
       });
-      ser.push({ name: t('کارت با معادله‌های دمایی خودش', 'card, own T equations'), type: 'line', showSymbol: false, connectNulls: false, data: pts(d['b' + key][ti]), lineStyle: { width: 1.6, color: '#667180', type: 'dashed' }, itemStyle: { color: '#667180' } });
+      ser.push({ name: t('کارت با معادله‌های دمایی خودش', 'card, own T equations'), type: 'line', showSymbol: false, connectNulls: false, data: pts(d['b' + key][ti]), lineStyle: { width: 1.6, color: C.mute, type: 'dashed' }, itemStyle: { color: C.mute } });
       u.ch.setOption(base({
-        legend: { top: 0, left: 'center', type: 'scroll', itemWidth: 16, itemHeight: 8, textStyle: { fontSize: 11, color: '#39414c' } },
+        legend: { top: 0, left: 'center', type: 'scroll', itemWidth: 16, itemHeight: 8, textStyle: { fontSize: 11, color: C.ink2 } },
         xAxis: ax('V_G (V)', { type: 'value', min: 0, max: 1.2 }), yAxis: ax('I_D / W (µA/µm)', lg ? { type: 'log', min: 1e-4, max: 3000, nameGap: 46 } : { type: 'value', min: 0, nameGap: 46 }),
         tooltip: tip('V', function (v) { return typeof v === 'number' ? (v >= 1 ? v.toFixed(0) : v.toExponential(1)) + ' µA/µm' : v; }), series: ser
       }), true);
@@ -262,7 +263,7 @@
       var ser = [], o;
       if (mode < 2) {
         var s = d[dev], lg = mode === 0;
-        [['lin', 'blin', '#0a5f9e', '50 mV'], ['sat', 'bsat', '#c93a2b', '1.1 V']].forEach(function (q) {
+        [['lin', 'blin', C.blue, '50 mV'], ['sat', 'bsat', C.warm, '1.1 V']].forEach(function (q) {
           var f = function (a) { return s.vg.map(function (v, i) { return [v, lg && a[i] < 1e-4 ? null : a[i]]; }); };
           ser.push({ name: 'model, V_DS = ' + q[3], type: 'line', showSymbol: false, data: f(s[q[0]]), lineStyle: { width: 2.6, color: q[2] }, itemStyle: { color: q[2] } });
           ser.push({ name: 'card, V_DS = ' + q[3], type: 'scatter', symbolSize: 5, data: f(s[q[1]]).filter(function (p, i) { return i % 3 === 0; }), itemStyle: { color: 'transparent', borderColor: q[2], borderWidth: 1.3 } });
@@ -270,7 +271,7 @@
         o = base({ xAxis: ax('V_G (V)', { type: 'value', min: 0, max: 1.2 }), yAxis: ax('I_D / W (µA/µm)', lg ? { type: 'log', min: 1e-4, max: 3000, nameGap: 46 } : { type: 'value', min: 0, nameGap: 46 }), series: ser });
       } else {
         Object.keys(d.out).forEach(function (vg, k) {
-          var q = d.out[vg], c = ['#b9c0c9', '#8d97a3', '#626d7a', '#3a434e', '#14171c'][k];
+          var q = d.out[vg], c = C.shades[k];
           ser.push({ name: 'model, V_G = ' + vg + ' V', type: 'line', showSymbol: false, data: q.vd.map(function (v, i) { return [v, q.m[i]]; }), lineStyle: { width: 2.4, color: c }, itemStyle: { color: c } });
           ser.push({ name: 'card, V_G = ' + vg + ' V', type: 'scatter', symbolSize: 5, data: q.vd.map(function (v, i) { return [v, q.b[i]]; }).filter(function (p, i) { return i % 3 === 0; }), itemStyle: { color: 'transparent', borderColor: c, borderWidth: 1.3 } });
         });
@@ -293,27 +294,27 @@
         'Line: model of the short device ' + tag('c') + '. Bars: range of the one-at-a-time variations. Symbols: published measurements of other devices, most of them 65 nm ' + tag('p') + '. This compares trends; it is not a validation, the devices are not the same.'));
     chips(u.ctl, t('کمیت', 'Quantity'), [{ label: t('جریان روشن', 'on-current') }, { label: t('بیشینهٔ g_m', 'maximum g_m') }, { label: t('جابه‌جایی آستانه', 'threshold shift') }, { label: 'swing' }], 0, function (i) { m = i; draw(); }, { fa: FA });
     function bar(T, lo, hi) { return { type: 'line', name: t('بازهٔ مدل', 'model range'), data: [[T, lo], [T, hi]], symbol: 'none', lineStyle: { width: 9, color: TS.tcolor(T), opacity: 0.3 }, itemStyle: { color: TS.tcolor(T) }, tooltip: { show: false } }; }
-    function sc(name, data, sym) { return { name: name, type: 'scatter', symbol: sym || 'diamond', symbolSize: 11, data: data, itemStyle: { color: 'transparent', borderColor: '#14171c', borderWidth: 1.7 } }; }
+    function sc(name, data, sym) { return { name: name, type: 'scatter', symbol: sym || 'diamond', symbolSize: 11, data: data, itemStyle: { color: 'transparent', borderColor: C.ink, borderWidth: 1.7 } }; }
     function draw() {
       var ser = [], y, o;
       if (m === 0 || m === 1) {
         var a = m === 0 ? s.ion : s.gm, r = m === 0 ? 'ion' : 'gm';
-        ser.push({ name: t('مدل', 'model'), type: 'line', showSymbol: true, symbolSize: 5, data: s.T.map(function (T, i) { return [T, 100 * (a[i] / a[k300] - 1)]; }), lineStyle: { width: 2.8, color: '#14171c' }, itemStyle: { color: '#14171c' } });
+        ser.push({ name: t('مدل', 'model'), type: 'line', showSymbol: true, symbolSize: 5, data: s.T.map(function (T, i) { return [T, 100 * (a[i] / a[k300] - 1)]; }), lineStyle: { width: 2.8, color: C.ink }, itemStyle: { color: C.ink } });
         ['77', '4.2'].forEach(function (T) { ser.push(bar(parseFloat(T), rng[T][r][0], rng[T][r][1])); });
         ser.push(sc('Huang 2024', P.huang_T.map(function (T, i) { return [T, (m === 0 ? P.huang_ion_pct : P.huang_gm_pct)[i]]; })));
-        if (m === 0) { ser.push(sc('Tada 2024', [[P.tada_ion_pct[0], P.tada_ion_pct[1]]], 'circle')); ser.push({ name: 'Elgabra 2026 (five of six devices)', type: 'line', symbol: 'none', data: [[P.elg_ion_pct[0], P.elg_ion_pct[1]], [P.elg_ion_pct[0], P.elg_ion_pct[2]]], lineStyle: { width: 4, color: '#7a4fa3' }, itemStyle: { color: '#7a4fa3' } }); }
+        if (m === 0) { ser.push(sc('Tada 2024', [[P.tada_ion_pct[0], P.tada_ion_pct[1]]], 'circle')); ser.push({ name: 'Elgabra 2026 (five of six devices)', type: 'line', symbol: 'none', data: [[P.elg_ion_pct[0], P.elg_ion_pct[1]], [P.elg_ion_pct[0], P.elg_ion_pct[2]]], lineStyle: { width: 4, color: C.violet }, itemStyle: { color: C.violet } }); }
         y = ax(m === 0 ? 'change of the on-current against room temperature (%)' : 'change of the largest g_m against room temperature (%)', { type: 'value', min: 0, nameGap: 40 });
       } else if (m === 2) {
-        ser.push({ name: t('مدل، max g_m', 'model, max g_m'), type: 'line', showSymbol: true, symbolSize: 5, data: s.T.map(function (T, i) { return [T, 1e3 * (s.vth[i] - s.vth[k300])]; }), lineStyle: { width: 2.8, color: '#14171c' }, itemStyle: { color: '#14171c' } });
-        ser.push({ name: t('مدل، جریان ثابت', 'model, constant current'), type: 'line', showSymbol: false, data: s.T.map(function (T, i) { return [T, 1e3 * (s.vcc[i] - s.vcc[k300])]; }), lineStyle: { width: 1.8, color: '#14171c', type: 'dashed' }, itemStyle: { color: '#14171c' } });
+        ser.push({ name: t('مدل، max g_m', 'model, max g_m'), type: 'line', showSymbol: true, symbolSize: 5, data: s.T.map(function (T, i) { return [T, 1e3 * (s.vth[i] - s.vth[k300])]; }), lineStyle: { width: 2.8, color: C.ink }, itemStyle: { color: C.ink } });
+        ser.push({ name: t('مدل، جریان ثابت', 'model, constant current'), type: 'line', showSymbol: false, data: s.T.map(function (T, i) { return [T, 1e3 * (s.vcc[i] - s.vcc[k300])]; }), lineStyle: { width: 1.8, color: C.ink, type: 'dashed' }, itemStyle: { color: C.ink } });
         ['77', '4.2'].forEach(function (T) { ser.push(bar(parseFloat(T), rng[T].dv[0], rng[T].dv[1])); });
-        ser.push({ name: t('مدل در سطح جریان Huang', 'model at the current level of Huang'), type: 'scatter', symbol: 'triangle', symbolSize: 11, data: [[77, P.model_at_huang_level_mV['77']], [4.2, P.model_at_huang_level_mV['4.2']]], itemStyle: { color: '#14171c' } });
+        ser.push({ name: t('مدل در سطح جریان Huang', 'model at the current level of Huang'), type: 'scatter', symbol: 'triangle', symbolSize: 11, data: [[77, P.model_at_huang_level_mV['77']], [4.2, P.model_at_huang_level_mV['4.2']]], itemStyle: { color: C.ink } });
         ser.push(sc('Huang 2024 (0.1 µA, V_D = 50 mV)', P.huang_dvth_T.map(function (T, i) { return [T, 1e3 * P.huang_dvth_lin_V[i]]; })));
         ser.push(sc('Tada 2024 (definition not stated)', [[P.tada_dvth_mV[0], P.tada_dvth_mV[1]]], 'circle'));
-        ser.push({ name: 'Gatti 2024 (nMOS, Y function)', type: 'line', symbol: 'none', data: [[P.gatti_dvth_mV[0], P.gatti_dvth_mV[1]], [P.gatti_dvth_mV[0], P.gatti_dvth_mV[2]]], lineStyle: { width: 4, color: '#7a4fa3' }, itemStyle: { color: '#7a4fa3' } });
+        ser.push({ name: 'Gatti 2024 (nMOS, Y function)', type: 'line', symbol: 'none', data: [[P.gatti_dvth_mV[0], P.gatti_dvth_mV[1]], [P.gatti_dvth_mV[0], P.gatti_dvth_mV[2]]], lineStyle: { width: 4, color: C.violet }, itemStyle: { color: C.violet } });
         y = ax('threshold shift against room temperature (mV)', { type: 'value', min: 0, nameGap: 40 });
       } else {
-        ser.push({ name: t('مدل', 'model'), type: 'line', showSymbol: true, symbolSize: 5, data: s.T.map(function (T, i) { return [T, s.ss[i]]; }), lineStyle: { width: 2.8, color: '#14171c' }, itemStyle: { color: '#14171c' } });
+        ser.push({ name: t('مدل', 'model'), type: 'line', showSymbol: true, symbolSize: 5, data: s.T.map(function (T, i) { return [T, s.ss[i]]; }), lineStyle: { width: 2.8, color: C.ink }, itemStyle: { color: C.ink } });
         ['77', '4.2'].forEach(function (T) { ser.push(bar(parseFloat(T), rng[T].ss[0], rng[T].ss[1])); });
         ser.push(sc('Elgabra 2026 (65-nm nMOS)', P.elg_T.map(function (T, i) { return [T, P.elg_ss[i]]; }), 'rect'));
         ser.push(sc('Tada 2024 (nMOS, 4 K)', [[P.tada_ss[0], P.tada_ss[1]]], 'circle')); ser.push(sc('Gatti 2024 (pMOS, 5.7 K)', [[P.gatti_ss[0], P.gatti_ss[1]]], 'triangle'));
@@ -337,13 +338,13 @@
       'C_x is a fit parameter that gives the subthreshold slope of the card at 300 K. When cold, the surface potential at threshold rises and the same term produces part of the threshold shift. Its exact form and its temperature dependence are not known. ' + tag('c') + ' ' + tag('a'))));
     var tot = b4[2], w = function (v) { return (100 * v / 160).toFixed(1) + '%'; };
     var rows = [
-      [t('مدل کامل، C_x به شکل فعلی', 'full model, C_x in its present form'), tot, [[tot - d.total, '#14171c', ''], [d.total, '#c93a2b', d.total.toFixed(0) + ' mV']]],
-      [t('اگر جمله مثل تله‌های فصل مشترک نوشته شود', 'if the term is written like interface traps'), null, [[tot - d.total, '#14171c', ''], [d.trap_form, '#c93a2b', Math.floor(d.trap_form + 0.4) + ' mV']]],
-      [t('همان قطعه بدون C_x (ردیف حساسیت)', 'same device without C_x (sensitivity row)'), no4[2], [[no4[2], '#14171c', '']]]
+      [t('مدل کامل، C_x به شکل فعلی', 'full model, C_x in its present form'), tot, [[tot - d.total, C.steel, ''], [d.total, C.warm, d.total.toFixed(0) + ' mV']]],
+      [t('اگر جمله مثل تله‌های فصل مشترک نوشته شود', 'if the term is written like interface traps'), null, [[tot - d.total, C.steel, ''], [d.trap_form, C.warm, Math.floor(d.trap_form + 0.4) + ' mV']]],
+      [t('همان قطعه بدون C_x (ردیف حساسیت)', 'same device without C_x (sensitivity row)'), no4[2], [[no4[2], C.steel, '']]]
     ];
     var box = h('div', null, rows.map(function (r) {
-      return '<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:.9em"><span>' + r[0] + '</span><b dir="ltr" style="font-family:Inter">' + (r[1] == null ? (tot - d.total).toFixed(0) + ' + ' + Math.floor(d.trap_form + 0.4) + ' mV' : r[1].toFixed(0) + ' mV') + '</b></div><div dir="ltr" style="display:flex;height:22px;background:#f1efe9;border-radius:4px;overflow:hidden;margin-top:4px">' +
-        r[2].map(function (s) { return '<span style="width:' + w(s[0]) + ';background:' + s[1] + ';color:#fff;font:600 11px Inter;display:flex;align-items:center;justify-content:center">' + s[2] + '</span>'; }).join('') + '</div></div>';
+      return '<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:.9em"><span>' + r[0] + '</span><b dir="ltr" style="font-family:Inter">' + (r[1] == null ? (tot - d.total).toFixed(0) + ' + ' + Math.floor(d.trap_form + 0.4) + ' mV' : r[1].toFixed(0) + ' mV') + '</b></div><div dir="ltr" class="track">' +
+        r[2].map(function (s) { return '<span style="width:' + w(s[0]) + ';background:' + s[1] + ';color:var(--on-accent);font:600 11px Inter;display:flex;align-items:center;justify-content:center">' + s[2] + '</span>'; }).join('') + '</div></div>';
     }).join('') + '<p class="src">' + t('محور: جابه‌جایی آستانه با ', 'Axis: threshold shift by ') + ltr('max g_m') + t(' از 300 K تا 4.2 K، قطعهٔ کوتاه (0 تا 160 mV). بخش قرمز سهم مستقیم C_x است: ', ' from 300 K to 4.2 K, short device (0 to 160 mV). The red part is the direct share of C_x: ') + ltr(d.dphi_s.toFixed(0) + ' mV') + t(' بالا رفتن پتانسیل سطح در آستانه که به ', ' rise of the surface potential at threshold, turned into ') + ltr(d.oxide.toFixed(0) + ' mV') + t(' روی اکسید و ', ' across the oxide and ') + ltr(d.gate.toFixed(0) + ' mV') + t(' در گیت تبدیل می‌شود.', ' in the gate.') + '</p>');
     el.appendChild(box);
     var names = { 'base': t('پایه', 'base'), 'mobility set lombardi1988': t('مجموعهٔ Mobility: Lombardi 1988', 'mobility set Lombardi 1988'), 'mobility set lucent1997': t('مجموعهٔ Mobility: Darwish 1997', 'mobility set Darwish 1997'), 'Coulomb term 10 times weaker': t('جملهٔ Coulomb ده برابر ضعیف‌تر', 'Coulomb term 10 times weaker'), 'saturation velocity xi2026': t('سرعت اشباع از Xi 2026', 'saturation velocity of Xi 2026'), 'no C_x': t('بدون C_x', 'no C_x'), 'no tail': t('بدون tail', 'no tail'), 'tail states localized': t('tail جایگزیده', 'tail states localized'), 'series resistance x0.7': t('مقاومت سری × 0.7', 'series resistance × 0.7'), 'series resistance x1.3': t('مقاومت سری × 1.3', 'series resistance × 1.3'), 'tail width 2.6 meV': t('پهنای tail برابر 2.6 meV', 'tail width 2.6 meV'), 'tail width 4.3 meV': t('پهنای tail برابر 4.3 meV', 'tail width 4.3 meV') };
@@ -357,7 +358,8 @@
     more.appendChild(h('div', 'src', t('داده: آزمایش‌های عددی بازبینی Part 5 و جدول حساسیت همان بخش. قطعه: کارت عمومی PTM، کالیبراسیون فقط در 300 K.', 'Data: numerical experiments of the Part 5 re-check and its sensitivity table. Device: public PTM card, calibrated at 300 K only.')));
   };
 
-  TS.lab = function (el) { if (el._lab) { if (el._chart) el._chart.resize(); return; } var f = LAB[el.getAttribute('data-lab')]; if (!f || !window.echarts) return; el._lab = 1; try { f(el); } catch (e) { el.innerHTML = '<p class="src">lab error: ' + e.message + '</p>'; console.error(e); } };
+  TS.relab = function () { document.querySelectorAll('.lab[data-lab]').forEach(function (el) { if (!el._lab) return; if (el._chart) { try { el._chart.dispose(); } catch (e) { } el._chart = null; } el._lab = 0; TS.lab(el); }); };
+  TS.lab = function (el) { C = TS.C(); if (el._lab) { if (el._chart) el._chart.resize(); return; } var f = LAB[el.getAttribute('data-lab')]; if (!f || !window.echarts) return; el._lab = 1; try { f(el); } catch (e) { el.innerHTML = '<p class="src">lab error: ' + e.message + '</p>'; console.error(e); } };
   window.addEventListener('resize', function () { document.querySelectorAll('.lab[data-lab]').forEach(function (el) { if (el._chart) el._chart.resize(); }); });
   window.LABRUN = function () {
     var els = [].slice.call(document.querySelectorAll('.lab[data-lab]:not([data-manual])'));

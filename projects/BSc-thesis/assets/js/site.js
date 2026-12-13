@@ -5,16 +5,28 @@
   var FA = document.documentElement.lang === 'fa';
   TS.fa = FA;
   // temperature colour scale: 300 K warm to 4.2 K cold, on a logarithmic temperature axis
-  var STOPS = [[4.2, [14, 142, 208]], [20, [79, 95, 196]], [77, [168, 70, 140]], [300, [208, 64, 42]]];
+  var PAL = {
+    dark: { ink: '#e6f0ff', ink2: '#b3c5e0', mute: '#8094b6', grid: 'rgba(130,175,255,.12)', blue: '#49dcff', warm: '#ff8062', gold: '#e9b95e', ok: '#4be3a4', violet: '#9a86ff', bg: '#0b1830', tip: 'rgba(6,14,30,.96)', steel: '#3f63a3',
+      shades: ['#3f5f94', '#5f83bd', '#86a8df', '#b4cdf4', '#e6f0ff'], stops: [[4.2, [69, 227, 255]], [20, [109, 141, 255]], [77, [212, 107, 255]], [300, [255, 125, 92]]] },
+    light: { ink: '#0a1a33', ink2: '#2b4061', mute: '#586d8d', grid: '#e1e9f3', blue: '#0079b8', warm: '#cf4129', gold: '#a8741a', ok: '#0e7c56', violet: '#5a3fd4', bg: '#ffffff', tip: 'rgba(255,255,255,.97)', steel: '#3f63a3',
+      shades: ['#b3c2d8', '#8298b8', '#587096', '#314a70', '#0a1a33'], stops: [[4.2, [0, 146, 199]], [20, [59, 85, 208]], [77, [160, 63, 184]], [300, [214, 69, 43]]] }
+  };
+  TS.theme = function () { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; };
+  TS.C = function () { return PAL[TS.theme()]; };
+  // temperature colour scale: 300 K coral, 77 K violet, 20 K indigo, 4.2 K ice cyan, on a logarithmic temperature axis
   TS.tcolor = function (T) {
-    var x = Math.log(Math.max(4.2, Math.min(300, T)));
+    var STOPS = TS.C().stops, x = Math.log(Math.max(4.2, Math.min(300, T)));
     for (var i = 0; i < STOPS.length - 1; i++) {
       var a = STOPS[i], b = STOPS[i + 1], xa = Math.log(a[0]), xb = Math.log(b[0]);
       if (x <= xb + 1e-9) { var u = (x - xa) / (xb - xa); return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(a[1][k] + u * (b[1][k] - a[1][k])); }).join(',') + ')'; }
     }
-    return 'rgb(208,64,42)';
+    return 'rgb(' + STOPS[3][1].join(',') + ')';
   };
-  TS.ink = '#14171c'; TS.mute = '#667180'; TS.line = '#e2dfd7';
+  TS.paint = function () { document.querySelectorAll('[data-t]').forEach(function (el) { el.style.setProperty('--c', TS.tcolor(parseFloat(el.getAttribute('data-t')))); }); };
+  TS.setTheme = function (th, keep) {
+    document.documentElement.setAttribute('data-theme', th === 'light' ? 'light' : 'dark'); if (!keep) TS.store.set('bsc:theme', th);
+    TS.paint(); if (TS.relab) TS.relab(); document.dispatchEvent(new CustomEvent('themechange'));
+  };
   TS.font = FA ? 'Vazirmatn, Inter, sans-serif' : 'Inter, sans-serif';
   TS.tex = function (root) {
     if (!window.katex) return;
@@ -93,7 +105,9 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     TS.tex(document); lightbox(); nav(); progress(); mos();
-    document.querySelectorAll('[data-t]').forEach(function (el) { el.style.setProperty('--c', TS.tcolor(parseFloat(el.getAttribute('data-t')))); });
+    TS.paint();
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.themebtn')) TS.setTheme(TS.theme() === 'dark' ? 'light' : 'dark'); });
+    if (window.FX) window.FX();
     if (window.LABRUN) window.LABRUN();
     if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.tagName === 'DETAILS') t.open = true; }
     window.addEventListener('hashchange', function () { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); } });

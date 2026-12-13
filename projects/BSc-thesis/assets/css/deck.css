@@ -113,3 +113,37 @@ body.m-overview .slide{pointer-events:none}body.m-overview .rhead{display:none}
 .lay-equation .col:first-child:nth-last-child(2) .eqc .tex-d{font-size:.8em}
 .slide .col{overflow:visible}
 .slide th{white-space:normal;line-height:1.25}
+
+/* ---- v2: Cryostat and Frost themes ---- */
+body.deckpage{background:var(--paper)}
+.slide{background:radial-gradient(900px 520px at 100% 0,var(--aur1),transparent 62%),radial-gradient(760px 520px at 0 100%,var(--aur2),transparent 60%),linear-gradient(155deg,var(--slide2),var(--slide) 60%)}
+.slide .sec{color:var(--accent)}.slide ul.bl li::before{background:var(--accent)}
+.slide .figbox img{background:#fff;filter:var(--figf);border-color:var(--line)}
+.slide .k,.slide .rm,.slide .dc,.slide .eqc{background:color-mix(in srgb,var(--sunk) 72%,transparent);border-color:var(--line)}
+.slide .k > b{color:var(--ink)}.slide .dc i{background:var(--accent);color:var(--on-accent)}
+.slide .tlh div::before{background:var(--slide);border-color:var(--accent)}.slide .tlh div:last-child::before{background:var(--warm);border-color:var(--warm)}
+.lay-bullets .so h3{border-color:var(--accent)}
+.extra{background:var(--surface);color:var(--ink)}.extra textarea{background:var(--sunk);color:var(--ink)}.extra textarea:focus{background:var(--surface)}
+body.m-present{background:#01040b}
+body.m-review .sw{background:var(--surface);box-shadow:var(--shadow);outline:1px solid var(--line)}
+body.m-overview .sw{background:var(--slide);outline-color:var(--line2)}
+.rhead .pills a{background:var(--surface)}
+.dbar{background:rgba(3,8,18,.94);border-top:1px solid rgba(130,175,255,.18)}
+.dbar::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:calc(var(--dp,0)*100%);background:linear-gradient(90deg,#ff7d5c,#d46bff,#6d8dff,#45e3ff);background-size:100vw 100%;transition:width .45s;box-shadow:0 0 12px #45e3ff}
+.lay-title{position:relative;isolation:isolate}
+.lay-title canvas.field{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.lay-title::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--slide) 90%,transparent) 36%,transparent 82%)}
+.lay-title .r{background:transparent;border-left:0;padding:26px 40px}.lay-title .r .fridge{max-width:none;width:auto;height:640px}
+.lay-title .tread{margin-top:26px}.lay-title .tread .tv{font-size:58px}.lay-title .tread .tl{font-size:17px}
+.lay-title .who{color:var(--ink2)}.lay-title .who b{color:var(--ink)}
+.slide .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;min-height:0}
+.slide .freeze{margin:0;padding:12px 14px;font-size:14px}.slide .freeze .fz{grid-template-columns:1fr;gap:10px}.slide .freeze canvas{height:180px}
+.slide .freeze .side2{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.slide .freeze .say{grid-column:1/-1;min-height:3.4em;font-size:13.5px;line-height:1.5}.slide .freeze .big{font-size:30px}
+.slide .freeze .lg,.slide .freeze .src{font-size:11px;margin-top:6px}
+.slide .moscap{font-size:14.5px;line-height:1.5;min-height:3.2em}
+@keyframes sin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+body.m-present .sw.active .slide > .sh,body.m-present .sw.active .slide > h2,body.m-present .sw.active .slide > .lede,body.m-present .sw.active .slide > .bd,body.m-present .sw.active .lay-title .l > *,body.m-present .sw.active .lay-title .r{animation:sin .6s cubic-bezier(.2,.7,.2,1) both}
+body.m-present .sw.active .slide > h2{animation-delay:.06s}body.m-present .sw.active .slide > .lede{animation-delay:.12s}body.m-present .sw.active .slide > .bd{animation-delay:.2s}
+body.m-present .sw.active .lay-title .l > :nth-child(2){animation-delay:.1s}body.m-present .sw.active .lay-title .l > :nth-child(3){animation-delay:.2s}body.m-present .sw.active .lay-title .l > :nth-child(4){animation-delay:.3s}body.m-present .sw.active .lay-title .l > :nth-child(5){animation-delay:.4s}body.m-present .sw.active .lay-title .r{animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){body.m-present .sw.active .slide *{animation:none!important}}
+@media print{.slide{background:#fff!important}.lay-title::after{display:none}}
