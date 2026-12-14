@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><title>Part 5 · مدل فشرده برای LTspice · Cryogenic CMOS</title><script>(function(){var t=null;try{t=localStorage.getItem('bsc:theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+<link rel="stylesheet" href="../assets/css/katex.min.css"><link rel="stylesheet" href="../assets/css/site.css"></head>
+<body class="fa" data-page="part5c" data-rail><div class="tempbar"></div>
+<header class="top"><button class="iconbtn menubtn" type="button" aria-label="فهرست">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hx" d="M12 2 20.7 7v10L12 22 3.3 17V7Z"/><path class="hx" d="M12 2v5.5M20.7 17l-4.8-2.7M3.3 17l4.8-2.7" opacity=".5"/><circle class="q" cx="12" cy="12" r="2.6"/></svg>Cryogenic CMOS <small>مطالعهٔ شخصی · prepare1</small></a><span class="grow"></span><button class="iconbtn themebtn" type="button" title="Cryostat / Frost" aria-label="theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M12 6.2l-2-2M12 6.2l2-2M12 17.8l-2 2M12 17.8l2 2"/></svg></button>
+<span class="overall" title="پیشرفت مطالعه در این مرورگر"><span>پیشرفت</span><span class="bar"><i></i></span><span class="tx">0%</span></span></header>
+<div class="shell"><aside class="side"><a href="index.html" class=""><span>خانه</span><span class="pct" data-page="index"></span></a><a href="story.html" class=""><span>داستان و روند کار</span><span class="pct" data-page="story"></span></a><div class="grp">پنج بخش انجام‌شده</div><a href="part1.html" class=""><span class="num" data-t="300">1</span><span>آمار حامل‌ها</span><span class="pct" data-page="part1"></span></a><a href="part2.html" class=""><span class="num" data-t="150">2</span><span>الکترواستاتیک MOS</span><span class="pct" data-page="part2"></span></a><a href="part3.html" class=""><span class="num" data-t="77">3</span><span>Mobility</span><span class="pct" data-page="part3"></span></a><a href="part4.html" class=""><span class="num" data-t="30">4</span><span>مدل تحلیلی MOSFET</span><span class="pct" data-page="part4"></span></a><a href="part5.html" class=""><span class="num" data-t="10">5</span><span>مدل فشردهٔ 65 nm</span><span class="pct" data-page="part5"></span></a><a href="part5c.html" class="on"><span class="num" data-t="10">5</span><span>مدل فشرده برای LTspice</span><span class="pct" data-page="part5c"></span></a><div class="grp">مرجع</div><a href="papers.html" class=""><span>کتابخانهٔ مقاله‌ها</span></a><a href="glossary.html" class=""><span>واژه‌نامه</span></a><a href="numbers.html" class=""><span>عددهایی که باید بلد باشی</span></a><a href="next.html" class=""><span>قدم بعد و تصمیم‌ها</span><span class="pct" data-page="next"></span></a><div class="grp">نسخهٔ استاد</div><a href="../prepare2/index.html"><span>ارائهٔ انگلیسی (prepare2)</span></a></aside><main><div class="hero"><span class="pno" aria-hidden="true">05c</span><div class="eyebrow" data-t="10" style="color:var(--c)">Part 5c · Compact model CRYO65-C for LTspice</div><h1>مدل فشردهٔ CRYO65-C: همان ترانزیستور Part 5 در شبیه‌ساز مدار</h1></div><section class="sec" id="sec-q"><div class="sech"><h2>پرسش و پاسخ کوتاه</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="q" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><div class="note"><p><b>پرسش.</b> آیا می‌شود ترانزیستور کوتاه <bdi dir="ltr">65 nm</bdi> بخش ۵ را با معادله‌های صریح نوشت، طوری که شبیه‌ساز مداری مثل LTspice آن را در هر نقطهٔ بایاس فوری حساب کند، از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> همان عددهای مدل مرجع را بدهد و هر جمله‌اش به یکی از Partهای پروژه برگردد؟ و چنین مدلی دقیقاً کجا از مدل مرجع فاصله می‌گیرد؟</p></div><p style="margin-top:12px"><a class="x-part" href="part5.html">Part 5</a> ترانزیستور <bdi dir="ltr">65 nm</bdi> را با مدل مرجع حساب کرد: لایهٔ وارونگی کوانتیده، <a class="x-term" href="glossary.html#band-tail">band tail</a> متحرک، گیت poly، Mobility موضعی و افزوده‌های کانال کوتاه. این مدل با جدول و نقشهٔ کانال کار می‌کند و هر دما چند دقیقه طول می‌کشد. شبیه‌ساز مدار این را نمی‌تواند بار کند؛ در هر گام حل، جریان و مشتق‌هایش را در یک نقطهٔ بایاس فوری می‌خواهد. برای اینکه اثر سرد شدن در یک شماتیک دیده شود، و بعدها برای مدارهای Part 6، یک مدل سوم لازم بود: یک <a class="x-term" href="glossary.html#compact-model">مدل فشرده</a> که همان فیزیک Part 5 را با معادله‌های صریح بگوید. این افزونه فیزیک تازه‌ای اضافه نمی‌کند؛ نتیجه‌های <a class="x-part" href="part4.html">Part 4</a> و Part 5 را به شکلی درمی‌آورد که شبیه‌ساز بفهمد. نسخهٔ 0.5.1 خودِ Part 5 دست نخورده است.</p><h3 class="sub">پاسخ به سؤال این بخش: بدون PDK تا کجا می‌شود جلو رفت؟</h3><h3 class="sub">در یک نگاه</h3><ol class="take"><li><div>مدل CRYO65-C نسخهٔ 1.0 یک subcircuit با 23 منبع رفتاری است و هیچ جدولی ندارد. 24 عدد آن به مدل مرجع برازش شده‌اند و همه در بخش الکترواستاتیک‌اند؛ در بخش انتقال هیچ عددی برازش نشده است. یک ثابت، یعنی <span class="tex" dir="ltr">M_3</span> برابر 380 سانتی‌متر مربع بر ولت‌ثانیه، از مجموعهٔ منتشرشدهٔ Mobility گرفته و گرد شده است <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><div>در برابر مدل مرجع، در 11 دمای برازش و 8 دمای بیرون از برازش: آستانه‌ها حداکثر <bdi dir="ltr">0.88 mV</bdi>، swing حداکثر 0.75 درصد، جریان‌ها و بیشینهٔ <span class="tex" dir="ltr">g_m</span> حداکثر 0.82 درصد و DIBL حداکثر <bdi dir="ltr">0.14 mV/V</bdi> فاصله دارند. حدها قبل از برازش نوشته شده بودند: <bdi dir="ltr">5 mV</bdi>، 5 درصد و <bdi dir="ltr">5 mV/V</bdi> <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><div>دو معیار رد شده‌اند، هر دو کنار <span class="tex" dir="ltr">T_c</span> برابر <bdi dir="ltr">46.4 K</bdi>: بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">50 K</bdi> به اندازهٔ 7.0 درصد و در <bdi dir="ltr">40 K</bdi> به اندازهٔ 5.6 درصد کمتر از مدل مرجع است، چون شیب زیرآستانهٔ مدل مرجع آن‌جا به سطح جریان بستگی دارد و مدل فشرده یک شیب دارد.</div></li><li><div>سرد کردن از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> در شماتیک: swing در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> از حدود 90.2 به حدود <bdi dir="ltr">14.3 mV/decade</bdi> می‌رسد و زیر <span class="tex" dir="ltr">T_c</span> دیگر بهتر نمی‌شود؛ آستانه با روش <span class="tex" dir="ltr">\text{max-}g_m</span> به اندازهٔ <bdi dir="ltr">140 mV</bdi> بالا می‌رود؛ جریان روشن 19 درصد و بیشینهٔ <span class="tex" dir="ltr">g_m</span> برابر 28 درصد زیاد می‌شود؛ بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> از 30.1 به 170.9 بر ولت می‌رسد؛ بهرهٔ یک طبقهٔ common-source از 1.92 به 2.53 می‌رسد <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><div>کد MATLAB مدل و Partهای 1 تا 5 روی سرور آزمایشگاه در MATLAB اجرا شد: 92 از 92 بررسی آزمون‌ها موفق بود و اسکریپت‌های کامل بدون خطا تمام شدند. کتابخانهٔ مدل روی همان سرور در LTspice اجرا شد: 22 اجرا از 22 اجرا بدون خطا و خودآزمایی 30 از 30. همان فایل در ngspice هم اجرا می‌شود. «دقت» همه‌جا یعنی فاصله از مدل مرجع، نه از اندازه‌گیری.</div></li></ol></section><section class="sec" id="sec-int"><div class="sech"><h2>شهود، به زبان ساده</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="int" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><p><strong>چرا مدل سوم.</strong> حالا Part 5 سه مدل دارد و باید همه‌جا جدا بمانند. مدل مرجع، یعنی کد Python و MATLAB در Part 2 تا Part 5، با جدول و نقشهٔ کانال کار می‌کند و منبع همهٔ نتیجه‌های Part 5 است. رابطه‌های تحلیلی <a class="x-part" href="part4.html">Part 4</a> شکل <a class="x-term" href="glossary.html#ekv">EKV</a> با ولتاژ حرارتی مؤثر هستند و برای حساب دستی‌اند. مدل CRYO65-C معادله‌های صریحی است که شبیه‌ساز در هر نقطه حساب می‌کند. مثل این است که یک نقشهٔ دقیق کوهستان داشته باشی که ساختنش برای هر مسیر چند دقیقه طول می‌کشد، و حالا برای راهیاب ماشین یک فرمول بخواهی که در یک لحظه جواب بدهد و روی همان مسیرها با نقشه بخواند.</p>
+<p><strong>قانون بار به زبان ساده.</strong> ولتاژ گیت بالای آستانه سه کار انجام می‌دهد. اول بار را روی یک ظرفیت می‌نشاند، یعنی سهمی برابر <span class="tex" dir="ltr">Q/C</span>. دوم، چون ظرفیت گیت با زیاد شدن بار کمی کم می‌شود، یک سهم کوچک اضافه به اندازهٔ <span class="tex" dir="ltr">K_2Q^2</span> می‌خواهد. سوم، در وارونگی ضعیف هر ده برابر شدن بار مقدار ثابتی ولتاژ می‌خواهد؛ این جملهٔ لگاریتمی است. نکتهٔ تازه این است که این لگاریتم بی‌نهایت ادامه نمی‌دهد: وقتی تراز فرمی به زیرنوار می‌رسد و لایه degenerate می‌شود، بار دیگر نمایی زیاد نمی‌شود و لگاریتم اشباع می‌شود.</p>
+<p><strong>چرا swing زیر <span class="tex" dir="ltr">T_c</span> می‌ایستد.</strong> شیب زیرآستانه را ولتاژ حرارتی مؤثر <span class="tex" dir="ltr">U^*</span> تعیین می‌کند. در دمای بالا <span class="tex" dir="ltr">U^*</span> همان <span class="tex" dir="ltr">kT/q</span> است و با دما کم می‌شود. وقتی دما از <span class="tex" dir="ltr">T_c</span> برابر <bdi dir="ltr">46.4 K</bdi> پایین‌تر برود، حامل‌ها در دنبالهٔ نمایی band tail می‌نشینند و شیب را پهنای tail تعیین می‌کند، نه دما؛ پس <span class="tex" dir="ltr">U^*</span> روی <span class="tex" dir="ltr">W_t/q</span> می‌ایستد. در آزمایشگاه تعاملی همین صفحه slider دما را از <bdi dir="ltr">300 K</bdi> پایین بیاور: منحنی انتقالی مدل فشرده و مدل مرجع با هم به راست می‌روند و تندتر می‌شوند، و از حدود <span class="tex" dir="ltr">T_c</span> به پایین تقریباً دیگر تندتر نمی‌شوند. این توقف نتیجهٔ مستقیم فرض پهنای tail است، نه یک پیش‌بینی مستقل.</p>
+<p><strong>ضریب <span class="tex" dir="ltr">\zeta</span> از کجا می‌آید.</strong> در EKV معمولی ولتاژ کانال با ضریب <span class="tex" dir="ltr">n</span> روی بار اثر می‌کند. در مدل مرجع بخشی از بار، یعنی بار ظرفیت برازشی <span class="tex" dir="ltr">C_x</span>، دنبال پتانسیل کانال می‌رود؛ پس ولتاژ کانال با ضریب کوچک‌تری اثر می‌کند که <span class="tex" dir="ltr">n\zeta</span> است. بدون این ضریب جریان زیرآستانه در اشباع حدود 15 درصد کم درمی‌آید. پس <span class="tex" dir="ltr">\zeta</span> یک عدد تزئینی نیست؛ ردِ یکی از انتخاب‌های مدل مرجع است.</p>
+<p><strong>جریان چطور از بار درمی‌آید.</strong> چون قانون بار شکل بسته دارد، انتگرال بار در طول کانال و ولتاژ کانال هم شکل بسته دارند و جدولی لازم نیست. Mobility در طول کانال ثابت نیست؛ مدل آن را در سه نقطهٔ Gauss بین دو سر کانال حساب می‌کند و دو میانگین وزنی می‌سازد. سرعت اشباع در مخرج می‌نشیند. وقتی ولتاژ Drain زیاد شود، کسر جریان یک بیشینه دارد و بعد از آن باید «نگه داشته» شود؛ مدل یک بار اشباع با فرم بسته حساب می‌کند و نمی‌گذارد بار سر Drain از آن کمتر شود.</p>
+<p><strong>چه چیزی برازش شد و چه چیزی آزمون است.</strong> فقط بار و انتگرال بار به مدل مرجع برازش شدند. هیچ جریانی برازش نشد. پس وقتی جریان روشن یا <span class="tex" dir="ltr">g_m</span> مدل فشرده با مدل مرجع می‌خواند، این یک آزمون است، نه نتیجهٔ برازش. عددهای بخش انتقال، یعنی Mobility، سرعت اشباع، DIBL و مقاومت سری، همان عددهای <a class="x-part" href="part3.html">Part 3</a> و <a class="x-part" href="part5.html">Part 5</a> هستند.</p>
+<p><strong>چرا کنار <span class="tex" dir="ltr">T_c</span> خطا بزرگ‌تر است.</strong> نزدیک <span class="tex" dir="ltr">T_c</span> حامل‌های نوار و حامل‌های tail شیب‌های نزدیک ولی نه یکسان دارند. جمع دو نمایی با شیب نزدیک خودش یک نمایی نیست؛ پس در مدل مرجع شیب زیرآستانه در جریان خیلی کم تندتر است. مدل فشرده یک <span class="tex" dir="ltr">U^*</span> و یک شیب دارد که در پنجرهٔ swing برازش شده است. swing و آستانه‌ها داخل حد می‌مانند، ولی بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> که در زیرآستانهٔ عمیق خوانده می‌شود کم می‌آید.</p>
+<p><strong>در آزمایشگاه چه ببینی.</strong> در آزمایشگاه تعاملی همین صفحه، کنار منحنی انتقالی، نمودار عددهای شایستگی برحسب دما هم هست. نشانه‌های مدل مرجع فقط در دماهایی هستند که مدل مرجع واقعاً اجرا شده است؛ بین آن‌ها فقط منحنی مدل فشرده وجود دارد. دنبال سه چیز بگرد: swing که تا حدود <span class="tex" dir="ltr">T_c</span> با دما پایین می‌آید و بعد می‌ایستد، آستانه که بالا می‌رود و زیر حدود <bdi dir="ltr">9.5 K</bdi> تخت می‌شود، و فاصلهٔ بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> دو مدل که فقط کنار <span class="tex" dir="ltr">T_c</span> بزرگ می‌شود.</p>
+</section><section class="sec" id="sec-con"><div class="sech"><h2>مفاهیم کلیدی</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="con" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><div class="grid g2"><div class="concept" id="c-compact-model"><h4>مدل فشرده<span class="en" dir="ltr">Compact model</span></h4><p>مدلی که جریان و بار ترانزیستور را با معادله‌های صریح می‌دهد تا شبیه‌ساز مدار در هر نقطهٔ بایاس فوری حسابش کند. CRYO65-C مدل فشردهٔ ترانزیستور کوتاه Part 5 است و از مدل مرجع ساخته شده است: بخشی مشتق‌شده و بخشی برازش‌شده به آن، نه به اندازه‌گیری.</p>
+<a href="glossary.html#compact-model" style="font-size:.8em">در واژه‌نامه</a></div><div class="concept" id="c-reference-model"><h4>مدل مرجع<span class="en" dir="ltr">Reference model</span></h4><p>مدل کامل Part 2 تا Part 5 که با جدول و نقشهٔ کانال کار می‌کند. در این صفحه «دقت» همیشه یعنی فاصله از همین مدل؛ مدل مرجع خودش محاسبه است، نه اندازه‌گیری.</p>
+<a href="glossary.html#reference-model" style="font-size:.8em">در واژه‌نامه</a></div><div class="concept" id="c-effective-thermal-voltage"><h4>ولتاژ حرارتی مؤثر<span class="en" dir="ltr">Effective thermal voltage</span><span class="tex" dir="ltr">U^*</span></h4><p>ولتاژی که جای <span class="tex" dir="ltr">kT/q</span> را در معادلهٔ بار می‌گیرد. بالای <span class="tex" dir="ltr">T_c</span> همان <span class="tex" dir="ltr">kT/q</span> است و پایین آن روی <span class="tex" dir="ltr">W_t/q</span> می‌ایستد. در <bdi dir="ltr">300 K</bdi> برابر <bdi dir="ltr">25.852 mV</bdi> و در <bdi dir="ltr">4.2 K</bdi> برابر <bdi dir="ltr">4.000 mV</bdi> است <span class="tag t-computed">محاسبه‌شده</span>.</p>
+</div><div class="concept" id="c-crossover-temperature"><h4>دمای گذر<span class="en" dir="ltr">Crossover temperature</span><span class="tex" dir="ltr">T_c</span></h4><p>دمایی که در آن انرژی حرارتی با پهنای tail برابر می‌شود، یعنی <span class="tex" dir="ltr">T_c=W_t/k</span>. با پهنای فرض‌شدهٔ <bdi dir="ltr">4 meV</bdi> برابر <bdi dir="ltr">46.4 K</bdi> است. بالای آن swing با دما می‌رود و پایین آن می‌ایستد.</p>
+</div><div class="concept" id="c-normalised-charge"><h4>بار نرمال‌شده<span class="en" dir="ltr">Normalised charge</span><span class="tex" dir="ltr">q</span></h4><p>بار متحرک تقسیم بر <span class="tex" dir="ltr">2nCU^*</span>. با این متغیر قانون بار بی‌بعد می‌شود و یک شکل برای همهٔ دماها دارد.</p>
+</div><div class="concept" id="c-filling-charge"><h4>بار پرشدگی<span class="en" dir="ltr">Filling charge</span><span class="tex" dir="ltr">Q_0</span></h4><p>باری که از آن به بعد لایه degenerate می‌شود و لگاریتم قانون بار اشباع می‌شود. قانون دمایی آن پله‌ای است: در دمای پایین 0.090 و در دمای بالا 1.34 میکروکولن بر سانتی‌متر مربع <span class="tag t-computed">محاسبه‌شده</span>.</p>
+</div><div class="concept" id="c-zeta-factor"><h4>ضریب ولتاژ کانال<span class="en" dir="ltr">Channel-voltage factor</span><span class="tex" dir="ltr">\zeta</span></h4><p>ضریبی که می‌گوید ولتاژ کانال با چه وزنی روی بار اثر می‌کند. در EKV معمولی برابر 1 است؛ این‌جا بین 0.84 و 0.85 است، چون بار <span class="tex" dir="ltr">C_x</span> در مدل مرجع دنبال پتانسیل کانال می‌رود <strong>[برازش‌شده به مدل مرجع]</strong>.</p>
+</div><div class="concept" id="c-saturation-charge"><h4>بار اشباع و نگه داشتن<span class="en" dir="ltr">Saturation charge and hold</span><span class="tex" dir="ltr">x</span></h4><p>باری از سر Drain که در آن کسر جریان بیشینه است. بار سر Drain اجازه ندارد از آن کمتر شود؛ این کار رسانایی خروجی منفی را حذف می‌کند و ناحیهٔ خطی را دست نمی‌زند.</p>
+</div><div class="concept" id="c-gauss-mobility"><h4>Mobility موضعی در نقطه‌های Gauss<span class="en" dir="ltr">Local mobility at Gauss points</span><span class="tex" dir="ltr">\mu_A,\ \mu_B</span></h4><p>Mobility در سه نقطهٔ Gauss بین بار دو سر کانال حساب و با دو وزن مختلف میانگین گرفته می‌شود: یکی برای انتگرال <span class="tex" dir="ltr">\int\mu Q\,dV</span> و یکی برای <span class="tex" dir="ltr">\int\mu\,dV</span>. یک Mobility در بار میانگین نزدیک آستانه و در اشباع کافی نبود.</p>
+</div><div class="concept" id="c-behavioural-source"><h4>منبع رفتاری<span class="en" dir="ltr">Behavioural source</span></h4><p>منبعی در شبیه‌ساز که ولتاژ یا جریانش یک عبارت صریح از ولتاژهای دیگر است. کتابخانهٔ مدل 23 منبع رفتاری با عبارت کوتاه دارد که هر کدام تابع صریحی از قبلی‌هاست.</p>
+</div><div class="concept" id="c-out-of-sample-temperature"><h4>دمای بیرون از برازش<span class="en" dir="ltr">Out-of-sample temperature</span></h4><p>دمایی که مدل مرجع فقط برای آزمون در آن اجرا شد و مدل فشرده هنگام برازش آن را ندیده است. 8 دما: 275، 225، 175، 125، 60، 40، 15 و 6 کلوین.</p>
+</div><div class="concept" id="c-knob"><h4>knob<span class="en" dir="ltr">Knob</span></h4><p>پارامتری روی خودِ قطعه در شماتیک که با عوض کردنش اثر یک فرض دیده می‌شود. دو knob در برابر مدل مرجع بررسی شده‌اند: پهنای tail با نام <code dir="ltr">WT</code> و ضریب مقاومت سری با نام‌های <code dir="ltr">RSF</code> و <code dir="ltr">RDF</code>.</p>
+</div><div class="concept" id="c-gleak"><h4>رسانایی کمکی GLEAK<span class="en" dir="ltr">Numerical leakage conductance</span><span class="tex" dir="ltr">G_{leak}</span></h4><p>رسانایی 1 pS بین Drain و Source داخلی که فقط کمک عددی است، نه فیزیک. در نمودار لگاریتمی کفِ یک پیکوآمپر بر ولت می‌سازد؛ در دموهای تک‌ترانزیستوری صفر گذاشته شده است.</p>
+</div><div class="concept" id="c-self-test"><h4>خودآزمایی<span class="en" dir="ltr">Self-test</span></h4><p>یک netlist که در سه دما و دو ولتاژ Drain پنج عدد <code dir="ltr">.meas</code> می‌دهد، یعنی 30 عدد، تا با عددهای مورد انتظار مقایسه شوند. نشان می‌دهد LTspice همان معادله‌ها را همان‌طور حل می‌کند؛ دربارهٔ درستی فیزیک چیزی نمی‌گوید.</p>
+</div></div></section><section class="sec" id="sec-eq"><div class="sech"><h2>معادله‌های اصلی، نماد به نماد</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="eq" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><div class="eq" id="p5c-e1"><div class="eh"><b>ولتاژ حرارتی مؤثر و دمای گذر</b><span class="no">معادلهٔ 1 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">U^*(T)=\frac{k}{q}\,\big(T^{p}+T_c^{p}\big)^{1/p},\qquad T_c=\frac{W_t}{k}</div><div class="sym"><div class="s"><span class="tex" dir="ltr">U^*</span></div><div>ولتاژ حرارتی مؤثر، برحسب mV</div><div class="s"><span class="tex" dir="ltr">T</span></div><div>دمای قطعه برحسب کلوین؛ در شبیه‌ساز با پارامتر <code dir="ltr">TK</code> داده می‌شود</div><div class="s"><span class="tex" dir="ltr">T_c</span></div><div>دمای گذر؛ با پهنای tail برابر <bdi dir="ltr">4 meV</bdi> مقدارش <bdi dir="ltr">46.4 K</bdi> است</div><div class="s"><span class="tex" dir="ltr">W_t</span></div><div>پهنای band tail، یک فرض مدل مرجع</div><div class="s"><span class="tex" dir="ltr">p</span></div><div>توان گذر، برابر 5.6</div></div><div class="ex"><p>این همان نتیجهٔ <a class="x-part" href="part4.html">Part 4</a> است. دو حد آن مشتق‌شده‌اند: خیلی بالای <span class="tex" dir="ltr">T_c</span> مقدار <span class="tex" dir="ltr">U^*</span> همان <span class="tex" dir="ltr">kT/q</span> است و خیلی پایین آن روی <span class="tex" dir="ltr">W_t/q</span> می‌ایستد. فقط شکل گذر بین این دو را توان <span class="tex" dir="ltr">p</span> می‌دهد، و این توان در Part 4 به swing محاسبه‌شدهٔ مدل مرجع برازش شده است، با خطای حداکثر 1.1 درصد. پس <span class="tex" dir="ltr">p</span> جزء 24 عدد این افزونه نیست. مقدار <span class="tex" dir="ltr">U^*</span> در <bdi dir="ltr">300 K</bdi> برابر <bdi dir="ltr">25.852 mV</bdi> و در <bdi dir="ltr">4.2 K</bdi> برابر <bdi dir="ltr">4.000 mV</bdi> است <span class="tag t-computed">محاسبه‌شده</span>. ایدهٔ وصل کردن نرم دمای واقعی به یک دمای اشباع را با دمای مؤثر <a class="x-paper" href="papers.html#ghibaudo2020">Ghibaudo و همکاران</a> مقایسه کن.</p>
+</div><div class="linkrow" style="font-size:.9em">منبع: <a href="papers.html#ghibaudo2020">Ghibaudo et al. 2020</a></div></div></div><div class="eq" id="p5c-e2"><div class="eh"><b>قانون بار: معادلهٔ EKV با لگاریتم اشباع‌شونده</b><span class="no">معادلهٔ 2 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">Q=2\,n\,C\,U^*\,q,\qquad 2q+\kappa\,q^{2}+\ln\frac{q}{1+q/q_0}=y,\qquad \kappa=4nC^{2}U^*K_2,\qquad q_0=\frac{Q_0}{2nCU^*}</div><div class="sym"><div class="s"><span class="tex" dir="ltr">Q</span></div><div>بار متحرک بر واحد سطح، برحسب کولن بر سانتی‌متر مربع</div><div class="s"><span class="tex" dir="ltr">q</span></div><div>بار نرمال‌شده، بی‌بعد</div><div class="s"><span class="tex" dir="ltr">n</span></div><div>ضریب شیب، تابع دما</div><div class="s"><span class="tex" dir="ltr">C</span></div><div>ظرفیت مؤثر گیت، برابر 1.817 میکروفاراد بر سانتی‌متر مربع و مستقل از دما</div><div class="s"><span class="tex" dir="ltr">K_2</span></div><div>ضریب افت ظرفیت با بار، برابر <span class="tex" dir="ltr">8.83\times10^{9}</span> و مستقل از دما</div><div class="s"><span class="tex" dir="ltr">Q_0</span></div><div>بار پرشدگی، تابع دما</div><div class="s"><span class="tex" dir="ltr">y</span></div><div>سمت راست قانون بار که از ولتاژها می‌آید</div></div><div class="ex"><p>جمله به جمله، هر کدام با Partی که از آن آمده است. <strong>جمله‌های <span class="tex" dir="ltr">2q</span> و <span class="tex" dir="ltr">\ln q</span></strong> معادلهٔ بار EKV در <a class="x-part" href="part4.html">Part 4</a> هستند که در آن <span class="tex" dir="ltr">U^*</span> جای <span class="tex" dir="ltr">kT/q</span> نشسته است؛ جملهٔ لگاریتمی وارونگی ضعیف را می‌دهد و جملهٔ خطی وارونگی قوی را. <strong>اشباع لگاریتم</strong> با عبارت <span class="tex" dir="ltr">\ln[q/(1+q/q_0)]</span> ساخته می‌شود: برای بار خیلی کمتر از <span class="tex" dir="ltr">q_0</span> همان <span class="tex" dir="ltr">\ln q</span> است و برای بار خیلی بیشتر به <span class="tex" dir="ltr">\ln q_0</span> می‌رسد. این پرشدگی degenerate لایهٔ کوانتیدهٔ <a class="x-part" href="part5.html">Part 5</a> است. <strong>جملهٔ <span class="tex" dir="ltr">\kappa q^2</span></strong> افت ظرفیت گیت با بار است: تهی شدن گیت poly از <a class="x-part" href="part3.html">Part 3</a> و وابستگی زیرنوار به بار از Part 5. نرمال‌سازی با <span class="tex" dir="ltr">nU^*</span> همان است که <a class="x-paper" href="papers.html#enzhan2023">Enz و Han</a> از swing اندازه‌گیری‌شده می‌گیرند. مقدار <span class="tex" dir="ltr">C</span> برابر 0.6315 برابرِ <span class="tex" dir="ltr">C_{ox}</span> است. ثابت بودن <span class="tex" dir="ltr">C</span> و <span class="tex" dir="ltr">K_2</span> با دما در مدل مرجع دیده می‌شود: شیب بار برحسب ولتاژ گیت در بار زیاد در همهٔ دماها تقریباً یکی است.</p>
+</div><div class="linkrow" style="font-size:.9em">منبع: <a href="papers.html#enzhan2023">Enz et al. 2023</a></div></div></div><div class="eq" id="p5c-e3"><div class="eh"><b>ولتاژهای دو سر کانال در قانون بار</b><span class="no">معادلهٔ 3 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">y_s=\frac{V_{GS}-V_{TO}+\sigma v}{n\,U^*},\qquad y_d=y_s-\frac{\zeta\,r}{U^*},\qquad V_{TO}=V_{T0}(T)+\Delta V_{FB}-\delta V,\qquad r=\sqrt{V_{DS}^{2}+\delta^{2}},\quad v=r-\delta</div><div class="sym"><div class="s"><span class="tex" dir="ltr">y_s,\ y_d</span></div><div>سمت راست قانون بار در سر Source و سر Drain</div><div class="s"><span class="tex" dir="ltr">V_{T0}(T)</span></div><div>ولتاژ آستانهٔ قانون بار، تابع دما</div><div class="s"><span class="tex" dir="ltr">\Delta V_{FB}</span></div><div>جابه‌جایی ولتاژ نوار تخت، کالیبره‌شده در Part 5</div><div class="s"><span class="tex" dir="ltr">\delta V</span></div><div>افت آستانه در کانال کوتاه، کالیبره‌شده در Part 5</div><div class="s"><span class="tex" dir="ltr">\sigma</span></div><div>ضریب DIBL</div><div class="s"><span class="tex" dir="ltr">\zeta</span></div><div>ضریب ولتاژ کانال</div><div class="s"><span class="tex" dir="ltr">\delta</span></div><div><bdi dir="ltr">1 mV</bdi>؛ دو ولتاژ <span class="tex" dir="ltr">r</span> و <span class="tex" dir="ltr">v</span> حداکثر به این اندازه با <span class="tex" dir="ltr">|V_{DS}|</span> فرق دارند</div></div><div class="ex"><p>جملهٔ <span class="tex" dir="ltr">\sigma v</span> همان DIBL در Part 5 است و <span class="tex" dir="ltr">\delta V</span> افت آستانه در کانال کوتاه. ولتاژ کانال در سر Drain با ضریب <span class="tex" dir="ltr">n\zeta</span> روی بار اثر می‌کند، نه با <span class="tex" dir="ltr">n</span>. علتش این است که در مدل مرجع بار ظرفیت برازشی <span class="tex" dir="ltr">C_x</span> به شکل <span class="tex" dir="ltr">C_x(\varphi_s-V)</span> نوشته شده و دنبال پتانسیل کانال می‌رود. مقدار <span class="tex" dir="ltr">\zeta</span> بین 0.84 و 0.85 است و <span class="tex" dir="ltr">n\zeta</span> در <bdi dir="ltr">300 K</bdi> برابر 1.28 و در <bdi dir="ltr">4.2 K</bdi> برابر 1.23 درمی‌آید <strong>[برازش‌شده به مدل مرجع]</strong>. اگر <span class="tex" dir="ltr">\zeta</span> را 1 بگذاری جریان زیرآستانه در اشباع حدود 15 درصد کم درمی‌آید. اگر قانون بار را برحسب ولتاژ بنویسی، معنی هر جمله روشن‌تر است:</p>
+<div class="tex-d" dir="ltr">V_{GS}-V_{TO}+\sigma v=\frac{Q}{C}+K_2\,Q^{2}+n\,U^*\ln\frac{q}{1+q/q_0}</div>
+<p>قانون بار ضمنی است، ولی شبیه‌ساز نباید برایش حلقه بزند؛ مدل از یک مقدار شروع با فرم بسته دو گام Halley روی <span class="tex" dir="ltr">\ln q</span> می‌زند و خطایش کمتر از <span class="tex" dir="ltr">2\times10^{-10}</span> است <span class="tag t-computed">محاسبه‌شده</span>.</p>
+</div></div></div><div class="eq" id="p5c-e4"><div class="eh"><b>انتگرال‌های کانال با فرم بسته</b><span class="no">معادلهٔ 4 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">\int Q\,dV=\frac{2nC\,U^{*2}}{\zeta}\,\big[g(q_s)-g(q_e)\big],\quad g(q)=q^{2}+\tfrac{2\kappa}{3}q^{3}+q_0\ln\!\big(1+q/q_0\big);\qquad V_c=\frac{U^*}{\zeta}\,\big[h(q_s)-h(q_e)\big],\quad h(q)=2q+\kappa q^{2}+\ln\frac{q}{1+q/q_0}</div><div class="sym"><div class="s"><span class="tex" dir="ltr">q_s</span></div><div>بار نرمال‌شده در سر Source</div><div class="s"><span class="tex" dir="ltr">q_e</span></div><div>بار نرمال‌شده در سر Drain بعد از نگه داشتن</div><div class="s"><span class="tex" dir="ltr">g(q)</span></div><div>تابع کمکی انتگرال بار</div><div class="s"><span class="tex" dir="ltr">h(q)</span></div><div>سمت چپ قانون بار</div><div class="s"><span class="tex" dir="ltr">V_c</span></div><div>ولتاژ کانال بین دو سر</div></div><div class="ex"><p>چون در طول کانال <span class="tex" dir="ltr">dV=-(U^*/\zeta)\,dh</span> است، انتگرال بار و ولتاژ کانال بدون جدول به دست می‌آیند. در <a class="x-part" href="part4.html">Part 4</a> همین انتگرال‌ها با جدول حساب می‌شدند. دو انتگرال دیگر، یعنی <span class="tex" dir="ltr">\int\mu Q\,dV</span> و <span class="tex" dir="ltr">\int\mu\,dV</span>، از همین دو با میانگین‌های Mobility ساخته می‌شوند. بیرون از اشباع، بار سر Drain بعد از نگه داشتن همان بار سر Drain است.</p>
+</div></div></div><div class="eq" id="p5c-e5"><div class="eh"><b>Mobility موضعی با میدان مؤثر</b><span class="no">معادلهٔ 5 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">\mu=k_\mu\Big[\frac{1}{\mu_C}+\frac{1}{\mu_{ph}}+\frac{F^{2}}{\delta_{sr}}\Big]^{-1},\qquad F=\frac{Q_f+Q/2}{\varepsilon_{Si}},\qquad Q_f=Q_{dep}(T)+C_d(T)\,\psi</div><div class="sym"><div class="s"><span class="tex" dir="ltr">\mu</span></div><div>Mobility موضعی، برحسب سانتی‌متر مربع بر ولت‌ثانیه</div><div class="s"><span class="tex" dir="ltr">k_\mu</span></div><div>ضریب کالیبره‌شده در <bdi dir="ltr">300 K</bdi> در Part 5، برابر 2.269</div><div class="s"><span class="tex" dir="ltr">\mu_C,\ \mu_{ph}</span></div><div>سهم پراکندگی Coulomb و فونون، با وابستگی دمایی منتشرشدهٔ خودشان</div><div class="s"><span class="tex" dir="ltr">\delta_{sr}</span></div><div>پارامتر زبری سطح</div><div class="s"><span class="tex" dir="ltr">F</span></div><div>میدان مؤثر عمود بر فصل مشترک</div><div class="s"><span class="tex" dir="ltr">Q_f</span></div><div>بار ثابت که دنبال پتانسیل سطح می‌رود</div><div class="s"><span class="tex" dir="ltr">\psi</span></div><div>تغییر پتانسیل سطح در طول کانال و با ولتاژ گیت</div></div><div class="ex"><p>این همان مجموعهٔ منتشرشدهٔ Mobility لایهٔ وارونگی در <a class="x-part" href="part3.html">Part 3</a> است <span class="tag t-published">منتشرشده</span> که Part 5 آن را با اندازه‌گیری‌های <a class="x-paper" href="papers.html#takagi1994">Takagi</a> مقایسه کرد. شش عدد از 24 عدد برازش‌شده، یعنی ضریب‌های دو قانون <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span>، فقط همین‌جا وارد می‌شوند: بار ثابت را می‌دهند و فقط از راه میدان مؤثر اثر دارند. جملهٔ Coulomb یک شاخهٔ دوبعدی کامل و یک شاخهٔ کوچک سه‌بعدی دارد؛ شاخهٔ سه‌بعدی با ثابت <span class="tex" dir="ltr">M_3</span> برابر 380 سانتی‌متر مربع بر ولت‌ثانیه نمایش داده شده است. این عدد مقدار همان شاخه در چگالی حامل کم است، 377 در <bdi dir="ltr">300 K</bdi> و 384 در <bdi dir="ltr">250 K</bdi>، که گرد شده است <span class="tag t-computed">محاسبه‌شده</span>؛ برازش نشده است. وزن این شاخه کوچک است و اثرش فقط بالای حدود <bdi dir="ltr">200 K</bdi> و در وارونگی ضعیف دیده می‌شود. Mobility در 3 نقطهٔ Gauss بین بار دو سر کانال حساب می‌شود و دو میانگین <span class="tex" dir="ltr">\mu_A</span> و <span class="tex" dir="ltr">\mu_B</span> می‌سازد.</p>
+</div><div class="linkrow" style="font-size:.9em">منبع: <a href="papers.html#takagi1994">Takagi et al. 1994</a></div></div></div><div class="eq" id="p5c-e6"><div class="eh"><b>جریان با سرعت اشباع</b><span class="no">معادلهٔ 6 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">J=\frac{\mu_A\int Q\,dV}{L+\mu_B \tilde V_c/v_{sat}}\,\big(1+\lambda v\big),\qquad \tilde V_c=\sqrt{V_c^{2}+\delta^{2}}-\delta,\qquad v_{sat}(T)=\frac{k_v\,v_0}{1+a\,e^{T/T_0}}</div><div class="sym"><div class="s"><span class="tex" dir="ltr">J</span></div><div>جریان بر واحد عرض</div><div class="s"><span class="tex" dir="ltr">\mu_A,\ \mu_B</span></div><div>دو میانگین وزنی Mobility در طول کانال</div><div class="s"><span class="tex" dir="ltr">L</span></div><div>طول مؤثر کانال، <bdi dir="ltr">24.5 nm</bdi></div><div class="s"><span class="tex" dir="ltr">v_{sat}</span></div><div>سرعت اشباع با قانون دمایی منتشرشده</div><div class="s"><span class="tex" dir="ltr">k_v</span></div><div>ضریب کالیبره‌شده در Part 5، برابر 1.845</div><div class="s"><span class="tex" dir="ltr">\lambda</span></div><div>ضریب channel-length modulation، برابر 0.0640 بر ولت</div></div><div class="ex"><p>این همان شکل <a class="x-part" href="part4.html">Part 4</a> و <a class="x-part" href="part5.html">Part 5</a> است. در مخرج ولتاژ کانال <span class="tex" dir="ltr">V_c</span> می‌نشیند، نه <span class="tex" dir="ltr">V_{DS}</span>؛ وقتی نگه داشتن فعال است <span class="tex" dir="ltr">V_c</span> از <span class="tex" dir="ltr">V_{DS}</span> کمتر می‌ماند. مقدار <span class="tex" dir="ltr">\tilde V_c</span> حداکثر <bdi dir="ltr">1 mV</bdi> با <span class="tex" dir="ltr">V_c</span> فرق دارد و هیچ‌وقت منفی نمی‌شود. هیچ عددی در این معادله برای مدل فشرده برازش نشده است.</p>
+</div></div></div><div class="eq" id="p5c-e7"><div class="eh"><b>بار اشباع</b><span class="no">معادلهٔ 7 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">x=\frac{e\,[g(q_s)-g(x)]}{1+e\,[h(q_s)-h(x)]},\qquad e=\frac{\mu_s U^*}{\zeta v_{sat}L}</div><div class="sym"><div class="s"><span class="tex" dir="ltr">x</span></div><div>بار اشباع، یعنی بار سر Drain که در آن کسر جریان بیشینه است</div><div class="s"><span class="tex" dir="ltr">e</span></div><div>نسبت بی‌بعد Mobility و سرعت اشباع</div><div class="s"><span class="tex" dir="ltr">\mu_s</span></div><div>Mobility در سر Source</div></div><div class="ex"><p>کسر معادلهٔ جریان برحسب بار سر Drain یک بیشینه دارد. بعد از آن صورت دیگر زیاد نمی‌شود ولی مخرج زیاد می‌شود، و این رسانایی خروجی منفی می‌سازد که فیزیکی نیست. مدل مرجع بعد از بیشینه کسر را ثابت نگه می‌دارد. مدل فشرده نمی‌تواند دنبال بیشینه بگردد، پس این نقطهٔ ثابت را با فرم بسته حساب می‌کند. بار اشباع در ضریب 1.05 ضرب می‌شود تا نگه داشتن کمی زودتر شروع شود.</p>
+</div></div></div><div class="eq" id="p5c-e8"><div class="eh"><b>نگه داشتن نرم بار سر Drain</b><span class="no">معادلهٔ 8 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">\ln\frac{q_s}{q_{de}}=\frac{u}{\big[1+(u/u_x)^{m}\big]^{1/m}},\qquad u=\ln\frac{q_s}{q_d},\qquad u_x=\ln\frac{q_s}{x},\qquad m=8</div><div class="sym"><div class="s"><span class="tex" dir="ltr">q_d</span></div><div>بار سر Drain قبل از نگه داشتن</div><div class="s"><span class="tex" dir="ltr">q_{de}</span></div><div>بار سر Drain بعد از نگه داشتن</div><div class="s"><span class="tex" dir="ltr">m</span></div><div>توان نرمی، برابر 8</div></div><div class="ex"><p>وقتی ولتاژ Drain کم است بار سر Drain دقیقاً همان <span class="tex" dir="ltr">q_d</span> می‌ماند، پس ناحیهٔ خطی دست نمی‌خورد. وقتی ولتاژ Drain زیاد است بار سر Drain دقیقاً به <span class="tex" dir="ltr">x</span> می‌رسد، در وارونگی ضعیف هم. همهٔ مشتق‌ها پیوسته‌اند. این شکل سوم است: دو شکل قبلی یا ناحیهٔ خطی را خراب می‌کردند یا در وارونگی ضعیف به <span class="tex" dir="ltr">x</span> نمی‌رسیدند و قبل از انتشار کنار گذاشته شدند.</p>
+</div></div></div><div class="eq" id="p5c-e9"><div class="eh"><b>شکل متقارن</b><span class="no">معادلهٔ 9 گزارش</span></div><div class="body"><div class="tex-d" dir="ltr">J(V_G,V_D,V_S)=\frac{V_{DS}}{r}\,J_{fwd}\!\big(V_G-\tfrac12(V_D+V_S-r),\,r\big)+G_{leak}V_{DS}</div><div class="sym"><div class="s"><span class="tex" dir="ltr">J_{fwd}</span></div><div>جریان در جهت مستقیم</div><div class="s"><span class="tex" dir="ltr">r</span></div><div>ولتاژ هموارشدهٔ Drain برابر <span class="tex" dir="ltr">\sqrt{V_{DS}^2+\delta^2}</span></div><div class="s"><span class="tex" dir="ltr">G_{leak}</span></div><div>رسانایی کمکی عددی، پیش‌فرض 1 pS</div></div><div class="ex"><p>شبیه‌ساز ممکن است Source و Drain را جابه‌جا ببیند. قطعه همیشه در جهت مستقیم و با ولتاژ <span class="tex" dir="ltr">r</span> حساب می‌شود، Source در سر پایین‌تر کانال گذاشته می‌شود و نتیجه در <span class="tex" dir="ltr">V_{DS}/r</span> ضرب می‌شود. پس جریان تابع دقیقاً فرد <span class="tex" dir="ltr">V_{DS}</span> است و از صفر هموار رد می‌شود. آزمون تقارن Gummel هم این را نشان می‌دهد <span class="tag t-computed">محاسبه‌شده</span>. اثر بدنه مدل نشده است: بدنه در پتانسیل سر پایین‌تر کانال فرض می‌شود، مثل همهٔ نتیجه‌های مدل مرجع.</p>
+</div></div></div></section><section class="sec" id="sec-steps"><div class="sech"><h2>چه حساب شد و چرا</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="steps" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><ol class="steps"><li><h4>آماده کردن LTspice و بستهٔ مدل</h4><div class="row"><b>چه شد: </b>بستهٔ مدل را در یک پوشه باز کن و ساختار پوشه‌ها را نگه دار، چون شماتیک‌ها و netlistها کتابخانه را با مسیر نسبی پیدا می‌کنند. LTspice را باز کن و از منوی File شماتیک دمو را باز کن؛ netlistهای ساده هم همین کار را می‌کنند. دما خط <code dir="ltr">.param TK=300</code> برحسب کلوین است؛ یا عدد را عوض کن یا خط <code dir="ltr">.step param TK list ...</code> را نگه دار که دما را پله‌ای می‌کند. دکمهٔ Run را بزن و trace گفته‌شده را رسم کن؛ برای جریان ترانزیستور، جریان منبع سمت Source یعنی <code dir="ltr">I(Vs)</code>. برای محور لگاریتمی روی محور عمودی کلیک کن و Logarithmic را تیک بزن.</div><div class="row"><b>چرا: </b>مدل دمای خود شبیه‌ساز را نادیده می‌گیرد؛ دما فقط از <code dir="ltr">TK</code> می‌آید. اگر <code dir="ltr">.temp</code> را عوض کنی هیچ اتفاقی نمی‌افتد و این عمدی است.</div><div class="row"><b>نتیجه: </b>در اولین نقطهٔ هر تحلیل ممکن است پیام «Direct Newton iteration failed ... stepping succeeded» ببینی؛ این بی‌خطر است و LTspice نقطه را با روش پله‌ای پیدا می‌کند. در دموهای 1 تا 8 مقدار <code dir="ltr">GLEAK=0</code> روی قطعه گذاشته شده، پس نمودار لگاریتمی کف جریان ندارد.</div></li><li><h4>دموی ۱: مشخصهٔ انتقالی</h4><div class="row"><b>چه شد: </b>جریان برحسب ولتاژ گیت برای <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> و <bdi dir="ltr">1.1 V</bdi>، در دماهای 300، 200، 100، 77، 50، 20 و 4.2 کلوین. trace <code dir="ltr">I(Vs)</code> را یک بار با محور لگاریتمی و یک بار خطی رسم کن.</div><div class="row"><b>چرا: </b>این دمو خلاصهٔ کل پروژه است: دو اثر اصلی سرما، تند شدن شیب زیرآستانه و بالا رفتن آستانه، در یک نمودار.</div><div class="row"><b>نتیجه: </b>با سرد شدن منحنی‌ها به راست می‌روند و تندتر می‌شوند. swing در <bdi dir="ltr">50 mV</bdi> از <bdi dir="ltr">90.24 mV/decade</bdi> در <bdi dir="ltr">300 K</bdi> به 23.24 در <bdi dir="ltr">77 K</bdi> و 14.29 در <bdi dir="ltr">4.2 K</bdi> می‌رسد و زیر حدود <bdi dir="ltr">20 K</bdi> دیگر کم نمی‌شود. آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> به اندازهٔ <bdi dir="ltr">140 mV</bdi> بالا می‌رود <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><h4>دموی ۲: مشخصهٔ خروجی</h4><div class="row"><b>چه شد: </b>جریان برحسب ولتاژ Drain برای چند ولتاژ گیت، در <bdi dir="ltr">300 K</bdi> و <bdi dir="ltr">77 K</bdi> و <bdi dir="ltr">4.2 K</bdi>. trace <code dir="ltr">I(Vs)</code> را رسم کن.</div><div class="row"><b>چرا: </b>نشان می‌دهد سرما با جریان روشن چه می‌کند: Mobility و سرعت اشباع بالا می‌روند و بالا رفتن آستانه بخشی از این را خنثی می‌کند.</div><div class="row"><b>نتیجه: </b>جریان روشن از 1160 در <bdi dir="ltr">300 K</bdi> به 1384 میکروآمپر بر میکرومتر در <bdi dir="ltr">4.2 K</bdi> می‌رسد، یعنی 19 درصد بیشتر <span class="tag t-computed">محاسبه‌شده</span>. منحنی‌ها در اشباع شیب دارند، به خاطر DIBL و channel-length modulation.</div></li><li><h4>دموی ۳: بازده transconductance</h4><div class="row"><b>چه شد: </b>مقدار <span class="tex" dir="ltr">g_m/I_D</span> برحسب جریان در اشباع، در دماهای 300، 150، 77، 30 و 4.2 کلوین. عبارت <code dir="ltr">d(I(Vs))/I(Vs)</code> را اضافه کن، بعد روی محور افقی کلیک کن، در خانهٔ Quantity Plotted بنویس <code dir="ltr">I(Vs)</code> و محور افقی را لگاریتمی کن.</div><div class="row"><b>چرا: </b>این نمودار طراحی آنالوگ است و نشان می‌دهد سرما برای مدار کم‌توان چه می‌کند.</div><div class="row"><b>نتیجه: </b>در وارونگی ضعیف مقدار <span class="tex" dir="ltr">g_m/I_D</span> همان <span class="tex" dir="ltr">1/(nU^*)</span> است: 26 بر ولت در <bdi dir="ltr">300 K</bdi>، 102 در <bdi dir="ltr">77 K</bdi> و 171 در <bdi dir="ltr">4.2 K</bdi>. در <bdi dir="ltr">300 K</bdi> بیشینه کمی بالاتر است، 30.1 بر ولت، و در وارونگی متوسط می‌افتد، چون Mobility آن‌جا با بار زیاد می‌شود <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><h4>دموی ۴: swing، آستانه و جریان برحسب دما</h4><div class="row"><b>چه شد: </b>این دمو نمودار نمی‌خواهد: 5 دستور <code dir="ltr">.meas</code> در هر یک از 16 دما یک عدد می‌دهند. بعد از اجرا منوی View و سپس SPICE Error Log را باز کن، در پنجرهٔ log راست‌کلیک کن و گزینهٔ Plot .step'ed .meas data را بزن.</div><div class="row"><b>چرا: </b>منحنی دمایی هر عدد شایستگی را مستقیم از خود شبیه‌ساز می‌دهد؛ ایستادن swing زیر <span class="tex" dir="ltr">T_c</span> این‌جا از همه‌جا روشن‌تر است.</div><div class="row"><b>نتیجه: </b>swing از 90.2 در <bdi dir="ltr">300 K</bdi> به 23.2 در <bdi dir="ltr">77 K</bdi> و <bdi dir="ltr">14.3 mV/decade</bdi> در <bdi dir="ltr">4.2 K</bdi> می‌رسد؛ کنار <span class="tex" dir="ltr">T_c</span> آهسته می‌شود، 16.7 در <bdi dir="ltr">50 K</bdi> و 15.2 در <bdi dir="ltr">40 K</bdi>. آستانهٔ جریان‌ثابت از 0.348 به 0.503 ولت می‌رود و جریان خطی در ولتاژ گیت <bdi dir="ltr">1.1 V</bdi> از 199.4 به 222.8 میکروآمپر <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><h4>دموی ۵: knob پهنای tail</h4><div class="row"><b>چه شد: </b>مشخصهٔ انتقالی در <bdi dir="ltr">4.2 K</bdi> با سه مقدار <code dir="ltr">WT</code> برابر 2.6m و 4m و 4.3m، یعنی 2.6 و 4 و 4.3 میلی‌الکترون‌ولت. trace <code dir="ltr">I(Vs)</code> را با محور لگاریتمی رسم کن. بعد <code dir="ltr">TK</code> را 77 بگذار و دوباره اجرا کن.</div><div class="row"><b>چرا: </b>نشان می‌دهد swing دمای پایین را فرض پهنای tail تعیین می‌کند، نه یک پیش‌بینی مستقل.</div><div class="row"><b>نتیجه: </b>در <bdi dir="ltr">4.2 K</bdi> شیب زیرآستانه با کوچک شدن <code dir="ltr">WT</code> تندتر می‌شود؛ مقدار تخت swing برای این سه پهنا 8.8 و 13.5 و <bdi dir="ltr">14.5 mV/decade</bdi> است <strong>[محاسبه‌شده از قانون‌ها]</strong>. در <bdi dir="ltr">77 K</bdi> اثر تقریباً از بین می‌رود، چون <bdi dir="ltr">77 K</bdi> بالای <span class="tex" dir="ltr">T_c</span> هر سه پهناست.</div></li><li><h4>دموی ۶: knob مقاومت سری</h4><div class="row"><b>چه شد: </b>مشخصهٔ انتقالی در <bdi dir="ltr">4.2 K</bdi> و <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">1.1 V</bdi> با ضریب مقاومت 0 و 1 و 1.3. trace <code dir="ltr">I(Vs)</code> را با محور خطی رسم کن و <code dir="ltr">d(I(Vs))</code> را برای <span class="tex" dir="ltr">g_m</span> اضافه کن.</div><div class="row"><b>چرا: </b>نشان می‌دهد مقاومت سری چقدر از جریان روشن را می‌گیرد، و اینکه آستانهٔ استخراج‌شده با <span class="tex" dir="ltr">\text{max-}g_m</span> به آن بستگی دارد.</div><div class="row"><b>نتیجه: </b>جریان روشن در <bdi dir="ltr">4.2 K</bdi> بدون مقاومت 1771، با مقدار اصلی 1384 و با ضریب 1.3 برابر 1299 میکروآمپر بر میکرومتر است <span class="tag t-computed">محاسبه‌شده</span>. جای بیشینهٔ <span class="tex" dir="ltr">g_m</span> هم جابه‌جا می‌شود.</div></li><li><h4>دموی ۷: مدل در برابر کارت PTM در <bdi dir="ltr">300 K</bdi></h4><div class="row"><b>چه شد: </b>مدل و کارت عمومی PTM با BSIM4 کنار هم در <bdi dir="ltr">300 K</bdi>. جریان مدل <code dir="ltr">I(Vs)</code> و جریان کارت <code dir="ltr">I(Vsc)</code> را رسم کن. این دمو به فایل کارت عمومی PTM نیاز دارد که روی این سایت منتشر نمی‌شود؛ بدون آن اجرا نمی‌شود. ترانزیستور کارت در شماتیک یک خط متنی با یک نقاشی است، نه نماد؛ آن را با نماد ترانزیستور عوض نکن.</div><div class="row"><b>چرا: </b>کالیبراسیون <a class="x-part" href="part5.html">Part 5</a> را داخل خود LTspice نشان می‌دهد.</div><div class="row"><b>نتیجه: </b>بالای آستانه خطای rms بین دو منحنی 7.0 درصد در <bdi dir="ltr">50 mV</bdi> و 5.1 درصد در <bdi dir="ltr">1.1 V</bdi> است <span class="tag t-computed">محاسبه‌شده</span>. زیر آستانه مدل جریان کمتری می‌دهد؛ این همان محدودیت کالیبراسیون Part 5 است.</div></li><li><h4>دموی ۸: کارت سردشده با معادله‌های خودش</h4><div class="row"><b>چه شد: </b>کارت با معادله‌های دمایی خود BSIM4 سرد می‌شود و کنار مدل رسم می‌شود، در دماهای 300، 200، 77، 20 و 4.2 کلوین. <code dir="ltr">I(Vs)</code> و <code dir="ltr">I(Vsc)</code> را با محور لگاریتمی رسم کن. این دمو هم به فایل کارت نیاز دارد.</div><div class="row"><b>چرا: </b>نشان می‌دهد چرا فقط پایین آوردن دمای شبیه‌ساز کافی نیست: معادله‌های دمایی کارت برای این بازه ساخته نشده‌اند.</div><div class="row"><b>نتیجه: </b>منحنی‌های کارت در دمای پایین شکل غیرفیزیکی می‌گیرند؛ Part 5 نشان داد دو ضریب Mobility کارت زیر حدود <bdi dir="ltr">255 K</bdi> علامت عوض می‌کنند. <strong>این پیش‌بینی نیست؛ برون‌یابی کارت خیلی بیرون از بازهٔ اعتبارش است.</strong></div></li><li><h4>دموی ۹: تقویت‌کنندهٔ یک‌طبقه</h4><div class="row"><b>چه شد: </b>طبقهٔ common-source با بار مقاومتی 2 کیلواهم؛ ورودی sweep می‌شود، در دماهای 300، 200، 100، 77، 50، 20 و 4.2 کلوین. <code dir="ltr">V(out)</code> را رسم کن و <code dir="ltr">d(V(out))</code> را برای بهره اضافه کن.</div><div class="row"><b>چرا: </b>اولین دمو در سطح مدار است و نشان می‌دهد جابه‌جایی آستانه و تند شدن مشخصه در یک مدار واقعی چه می‌کنند.</div><div class="row"><b>نتیجه: </b>با سرد شدن منحنی انتقال به ولتاژ ورودی بالاتر می‌رود و تندتر می‌شود. اندازهٔ بهره در خروجی <bdi dir="ltr">0.55 V</bdi> از 1.92 در <bdi dir="ltr">300 K</bdi> به 2.53 در <bdi dir="ltr">4.2 K</bdi> می‌رسد <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><h4>دموی ۱۰: یک inverter با پالس</h4><div class="row"><b>چه شد: </b>یک inverter با بار مقاومتی 5 کیلواهم و خازن بار 5 فمتوفاراد که گیتش را یک منبع پالس می‌راند؛ تحلیل transient تا 1 نانوثانیه، در <bdi dir="ltr">300 K</bdi> و <bdi dir="ltr">77 K</bdi> و <bdi dir="ltr">4.2 K</bdi>. <code dir="ltr">V(in)</code> و <code dir="ltr">V(out)</code> را رسم کن. دو مقدار <code dir="ltr">.meas</code> در هر دما نوشته می‌شود.</div><div class="row"><b>چرا: </b>تنها دموی transient بسته است و فقط نشان می‌دهد مدل در transient یک طبقه اجرا می‌شود. <strong>[نمایشی]</strong>: خازن‌های مدل چهار عدد ثابت‌اند و با هیچ چیز مقایسه نشده‌اند، پس زمانی که این دمو می‌دهد پیش‌بینی تأخیر نیست و نباید نقل شود.</div><div class="row"><b>نتیجه: </b>خروجی با پالس ورودی پایین و بالا می‌رود. پایین‌ترین ولتاژ خروجی به جریان روشن و بار مقاومتی بستگی دارد، نه به خازن‌ها: <bdi dir="ltr">50 mV</bdi> در <bdi dir="ltr">300 K</bdi> و <bdi dir="ltr">44 mV</bdi> در <bdi dir="ltr">4.2 K</bdi> <span class="tag t-computed">محاسبه‌شده</span>.</div></li><li><h4>خودآزمایی</h4><div class="row"><b>چه شد: </b>netlist خودآزمایی را باز و اجرا کن. بعد منوی View و سپس SPICE Error Log را باز کن: برای هر یک از 6 step، یعنی سه دما و هر کدام در دو <span class="tex" dir="ltr">V_{DS}</span>، پنج عدد <code dir="ltr">.meas</code> نوشته شده است. عددها را با ستون LTspice در فایل عددهای مورد انتظار مقایسه کن؛ رواداری در ستون آخر آن فایل آمده است.</div><div class="row"><b>چرا: </b>نشان می‌دهد LTspice همان معادله‌ها را همان‌طور حل می‌کند. دربارهٔ درستی فیزیک چیزی نمی‌گوید.</div><div class="row"><b>نتیجه: </b>روی سرور آزمایشگاه، در LTspice روی Windows، هر 30 عدد از 30 عدد داخل رواداری بود. برای نمونه، swing در <bdi dir="ltr">4.2 K</bdi> و <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> برابر <bdi dir="ltr">14.29 mV/decade</bdi> و جریان در ولتاژ گیت <bdi dir="ltr">1.1 V</bdi> و <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">1.1 V</bdi> در <bdi dir="ltr">4.2 K</bdi> برابر 1383.8 میکروآمپر است <span class="tag t-computed">محاسبه‌شده</span>.</div></li></ol></section><section class="sec" id="sec-lab"><div class="sech"><h2>آزمایشگاه تعاملی</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="lab" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><p>این نمودارها دادهٔ از پیش محاسبه‌شدهٔ پروژه را نشان می‌دهند؛ چیزی در مرورگر دوباره حساب نمی‌شود. با دکمه‌ها بازی کن و قبل از هر تغییر حدس بزن چه می‌شود.</p><div class="lab" data-lab="p5c-model" id="lab-p5c-model"></div></section><section class="sec" id="sec-res"><div class="sech"><h2>نتیجه‌ها</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="res" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><div class="grid g2"><div class="card"><h4 style="margin-bottom:6px">مدل فشردهٔ CRYO65-C برای LTspice</h4><div style="font-size:.94em;color:var(--ink2)"><p>همان ترانزیستور کوتاه Part 5 با معادله‌های صریح و قانون‌های دمایی فرم بسته، از <bdi dir="ltr">4.2 K</bdi> تا <bdi dir="ltr">300 K</bdi>، به شکل یک subcircuit. به مدل مرجع برازش شده، نه به اندازه‌گیری (24 عدد، همه در الکترواستاتیک). در 11 دمای برازش و 8 دمای دیگر، فاصله از مدل مرجع <span class="tag t-computed">محاسبه‌شده</span>: آستانه تا <bdi dir="ltr">0.88 mV</bdi>، swing تا 0.75 درصد، جریان روشن تا 0.54 درصد؛ فقط بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">40 K</bdi> و <bdi dir="ltr">50 K</bdi> از حد 5 درصد بیرون است. در LTspice روی Windows و در ngspice اجرا شده است.</p>
+</div></div></div></section><section class="sec" id="sec-num"><div class="sech"><h2>عددهایی که باید بلد باشی</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="num" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><div class="grid g3"><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">24</span></div><div class="m">تعداد عددهای برازش‌شده به مدل مرجع، همه در الکترواستاتیک؛ شش تا از آن‌ها، یعنی قانون‌های <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span>، فقط از راه میدان مؤثر Mobility اثر دارند.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">380\ \mathrm{cm^2/Vs}</span></div><div class="m">ثابت <span class="tex" dir="ltr">M_3</span> برای شاخهٔ سه‌بعدی جملهٔ Coulomb؛ از مجموعهٔ منتشرشده گرفته و گرد شده، برازش نشده. مقدار همان شاخه در چگالی حامل کم 377 در <bdi dir="ltr">300 K</bdi> و 384 در <bdi dir="ltr">250 K</bdi> است.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">46.4\ \mathrm{K}</span></div><div class="m">دمای گذر <span class="tex" dir="ltr">T_c</span> برای پهنای tail برابر <bdi dir="ltr">4 meV</bdi>؛ زیر آن swing با دما بهتر نمی‌شود.</div><span class="tag t-assumption">فرض</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">5.6</span></div><div class="m">توان گذر <span class="tex" dir="ltr">p</span> در <span class="tex" dir="ltr">U^*(T)</span>؛ در Part 4 به swing محاسبه‌شدهٔ مدل مرجع برازش شده است.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">0.88\ \mathrm{mV}</span></div><div class="m">بدترین خطای آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> در برابر مدل مرجع، روی همهٔ 19 دما؛ حد <bdi dir="ltr">5 mV</bdi> بود.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">0.75\ \%</span></div><div class="m">بدترین خطای swing در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">1.1 V</bdi> در برابر مدل مرجع؛ حد 5 درصد بود.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">0.82\ \%</span></div><div class="m">بدترین خطای بیشینهٔ <span class="tex" dir="ltr">g_m</span> در برابر مدل مرجع، بزرگ‌ترین خطا بین جریان‌ها و <span class="tex" dir="ltr">g_m</span>.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">0.14\ \mathrm{mV/V}</span></div><div class="m">بدترین خطای DIBL در برابر مدل مرجع؛ حد <bdi dir="ltr">5 mV/V</bdi> بود.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">7.0\ \%</span></div><div class="m">خطای بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">50 K</bdi>، یکی از دو معیار ردشده.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">5.6\ \%</span></div><div class="m">خطای بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">40 K</bdi>، دمای بیرون از برازش؛ معیار دوم ردشده.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">90.24\ \mathrm{mV/decade}</span></div><div class="m">swing مدل فشرده در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> در <bdi dir="ltr">300 K</bdi>.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">14.29\ \mathrm{mV/decade}</span></div><div class="m">swing مدل فشرده در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> در <bdi dir="ltr">4.2 K</bdi>؛ مدل مرجع 14.30 می‌دهد.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">140\ \mathrm{mV}</span></div><div class="m">بالا رفتن آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> در مدل فشرده؛ مدل مرجع <bdi dir="ltr">141 mV</bdi> می‌دهد.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">19\ \%</span></div><div class="m">افزایش جریان روشن از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> در مدل فشرده؛ مدل مرجع هم 19 درصد.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">28\ \%</span></div><div class="m">افزایش بیشینهٔ <span class="tex" dir="ltr">g_m</span> از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> در مدل فشرده؛ مدل مرجع 27 درصد.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">170.9\ \mathrm{V^{-1}}</span></div><div class="m">بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> مدل فشرده در <bdi dir="ltr">4.2 K</bdi>؛ در <bdi dir="ltr">300 K</bdi> برابر 30.1 بر ولت است.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">2.53</span></div><div class="m">اندازهٔ بهرهٔ طبقهٔ common-source دموی ۹ در خروجی <bdi dir="ltr">0.55 V</bdi> در <bdi dir="ltr">4.2 K</bdi>؛ در <bdi dir="ltr">300 K</bdi> برابر 1.92.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">0.045\ \mathrm{decade}</span></div><div class="m">بزرگ‌ترین خطای rms لگاریتم جریان در زیرآستانه در برابر مدل مرجع؛ حد 0.05 دهه بود.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">16.7\ \%</span></div><div class="m">بزرگ‌ترین خطای تک‌نقطه‌ای منحنی‌های خروجی، در <bdi dir="ltr">40 K</bdi> روی منحنی ولتاژ گیت <bdi dir="ltr">0.4 V</bdi> نزدیک آستانه؛ برای ولتاژ گیت <bdi dir="ltr">0.6 V</bdi> به بالا حداکثر 1.3 درصد.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">0.26\ \%</span></div><div class="m">بزرگ‌ترین خطای جریان در ولتاژ گیت <bdi dir="ltr">1.1 V</bdi> برای <span class="tex" dir="ltr">V_{DS}</span> از 1 تا <bdi dir="ltr">20 mV</bdi>؛ معیاری که بعد از برازش اضافه شد، با حد 5 درصد.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">2e-06</span></div><div class="m">بزرگ‌ترین اختلاف نسبی جریان‌های LTspice با پیاده‌سازی Python، روی 9858 نقطه با جریان بالای <span class="tex" dir="ltr">10^{-12}</span> آمپر.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">9e-08</span></div><div class="m">بزرگ‌ترین اختلاف نسبی جریان‌های ngspice با Python با رواداری سخت، روی 2053 نقطه با جریان بالای <span class="tex" dir="ltr">10^{-15}</span> آمپر.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">92</span></div><div class="m">بررسی‌های موفق آزمون‌های MATLAB روی سرور آزمایشگاه، از 92 بررسی، برای Partهای 1 تا 5 و مدل فشرده.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">30</span></div><div class="m">عددهای خودآزمایی LTspice که روی سرور آزمایشگاه داخل رواداری بودند، از 30 عدد؛ 22 اجرا از 22 اجرا بدون خطا.</div><span class="tag t-computed">محاسبه‌شده</span></div><div class="kpi" data-ok="1"><div class="v"><span class="tex" dir="ltr">1.27\ \mathrm{mV}</span></div><div class="m">بدترین خطای آستانه برای knob پهنای tail در برابر اجراهای مدل مرجع با 2.6 و <bdi dir="ltr">4.3 meV</bdi>.</div><span class="tag t-computed">محاسبه‌شده</span></div></div></section><section class="sec" id="sec-fig"><div class="sech"><h2>شکل‌ها</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="fig" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><figure class="fig"><img loading="lazy" src="../assets/fig/fig5c1_accuracy.webp" width="1680" height="1040" alt=""><figcaption><b>دقت مدل فشرده در برابر مدل مرجع برحسب دما</b> <span class="tag t-computed">محاسبه‌شده</span> (a) خطای آستانه‌ها برحسب mV، (b) خطای swing، (c) خطای جریان روشن، جریان خطی و بیشینهٔ <span class="tex" dir="ltr">g_m</span>، (d) خطای بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span>. نشانه‌های پر: 11 دمای برازش؛ نشانه‌های توخالی: 8 دمای بیرون از برازش. خط‌چین: حدهایی که قبل از برازش نوشته شدند. تنها موردِ بیرون از حد، بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">40 K</bdi> و <bdi dir="ltr">50 K</bdi> است. <span class="tag t-computed">محاسبه‌شده</span>؛ خودِ مدل مرجع محاسبه است، نه اندازه‌گیری.</figcaption></figure><figure class="fig"><img loading="lazy" src="../assets/fig/fig5c2_curves.webp" width="1800" height="1027" alt=""><figcaption><b>مشخصه‌ها: مدل فشرده روی مدل مرجع</b> <span class="tag t-computed">محاسبه‌شده</span> (a) و (b) مشخصهٔ انتقالی با محور لگاریتمی و خطی در <bdi dir="ltr">300 K</bdi>، <bdi dir="ltr">77 K</bdi> و <bdi dir="ltr">4.2 K</bdi>؛ (c) نسبت مدل فشرده به مدل مرجع منهای یک؛ (d) تا (f) مشخصهٔ خروجی در همان سه دما. خط: مدل فشرده؛ نشانه: مدل مرجع روی همان ولتاژها. <span class="tag t-computed">محاسبه‌شده</span></figcaption></figure><figure class="fig"><img loading="lazy" src="../assets/fig/fig5c3_laws.webp" width="1800" height="812" alt=""><figcaption><b>قانون‌های دمایی مدل فشرده</b> <span class="tag t-computed">محاسبه‌شده</span> خط: قانون فرم بسته‌ای که شبیه‌ساز حساب می‌کند. نشانهٔ پر: مقدار برازش‌شده به مدل مرجع در یک دمای برازش؛ نشانهٔ توخالی: همان در دمای بیرون از برازش. کمیت‌ها: <span class="tex" dir="ltr">V_{T0}</span>، <span class="tex" dir="ltr">n</span>، <span class="tex" dir="ltr">\zeta</span>، <span class="tex" dir="ltr">Q_0</span>، <span class="tex" dir="ltr">Q_{dep}</span>، <span class="tex" dir="ltr">C_d</span> و <span class="tex" dir="ltr">U^*</span>. قانون <span class="tex" dir="ltr">Q_0</span> زمخت است و <bdi dir="ltr">50 K</bdi> را کنار گذاشته؛ <span class="tex" dir="ltr">U^*</span> برازش نشده و از پهنای tail می‌آید <span class="tag t-assumption">فرض</span>.</figcaption></figure><figure class="fig"><img loading="lazy" src="../assets/fig/fig5c4_knobs.webp" width="1710" height="1111" alt=""><figcaption><b>دو knob در برابر مدل مرجع</b> <span class="tag t-computed">محاسبه‌شده</span> (a) و (b) پهنای tail برابر 2.6، 4، 4.3 میلی‌الکترون‌ولت در <bdi dir="ltr">4.2 K</bdi> و در <bdi dir="ltr">77 K</bdi>: در <bdi dir="ltr">4.2 K</bdi> شیب زیرآستانه را همین پهنا تعیین می‌کند و در <bdi dir="ltr">77 K</bdi> اثرش تقریباً از بین رفته است. (c) و (d) ضریب مقاومت‌های سری در <bdi dir="ltr">4.2 K</bdi> و <bdi dir="ltr">300 K</bdi>. خط: مدل فشرده؛ نشانه: مدل مرجع با همان تنظیم. <span class="tag t-computed">محاسبه‌شده</span></figcaption></figure><figure class="fig"><img loading="lazy" src="../assets/fig/demo01_transfer_log.webp" width="1560" height="605" alt=""><figcaption><b>خروجی مورد انتظار دمو ۱ در LTspice</b> <span class="tag t-computed">محاسبه‌شده</span> جریان <code dir="ltr">I(Vs)</code> با محور لگاریتمی برحسب ولتاژ گیت، در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> و <bdi dir="ltr">1.1 V</bdi>، برای دماهای 300، 200، 100، 77، 50، 20، 4.2 کلوین. با سرد شدن شیب زیرآستانه تندتر می‌شود و آستانه بالا می‌رود؛ زیر حدود <bdi dir="ltr">20 K</bdi> شیب دیگر تندتر نمی‌شود (نتیجهٔ پهنای فرض‌شدهٔ tail). <span class="tag t-computed">محاسبه‌شده</span>، اجرای LTspice.</figcaption></figure><figure class="fig"><img loading="lazy" src="../assets/fig/demo04_meas.webp" width="1800" height="531" alt=""><figcaption><b>دمو ۴ در LTspice: swing، آستانه و جریان برحسب دما</b> <span class="tag t-computed">محاسبه‌شده</span> مقدارهای <code dir="ltr">.meas</code> از اجرای LTspice در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi>: swing بین دو سطح جریان، آستانهٔ جریان‌ثابت و جریان در ولتاژ گیت <bdi dir="ltr">1.1 V</bdi>، برحسب دما. نقطه‌ها همان تعریف را با پیاده‌سازی Python نشان می‌دهند.</figcaption></figure></section><section class="sec" id="sec-pap"><div class="sech"><h2>مقاله‌های این بخش</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="pap" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><div class="grid" style="gap:8px"><div class="card" style="padding:12px 16px"><b><a href="papers.html#enzhan2023"><bdi dir="ltr">Enz et al. 2023</bdi></a></b><span class="cite" dir="ltr" style="font-family:var(--en);font-size:.88em;display:block;direction:ltr;text-align:left;color:var(--mute)">Design of cryo-CMOS analog circuits using the Gm/ID approach</span><div style="font-size:.93em;margin-top:4px">روش طراحی <span class="tex" dir="ltr">g_m/I_D</span> برای مدار کرایوجنیک با مدل EKV. شکل نرمال‌شدهٔ قانون بار، یعنی نوشتن آن برحسب <span class="tex" dir="ltr">nU^*</span> به‌جای <span class="tex" dir="ltr">nkT/q</span>، همان است که این مقاله از swing اندازه‌گیری‌شده می‌گیرد. دموهای ۳ و ۹ همان نوع نمودار و مداری را نشان می‌دهند که طراح با این روش می‌خواهد.</div></div><div class="card" style="padding:12px 16px"><b><a href="papers.html#ghibaudo2020"><bdi dir="ltr">Ghibaudo et al. 2020</bdi></a></b><span class="cite" dir="ltr" style="font-family:var(--en);font-size:.88em;display:block;direction:ltr;text-align:left;color:var(--mute)">On the modelling of temperature dependence of subthreshold swing in MOSFETs down to cryogenic temperature</span><div style="font-size:.93em;margin-top:4px">مدل‌سازی وابستگی دمایی ترانزیستور تا دمای خیلی پایین با یک دمای مؤثر. شکل <span class="tex" dir="ltr">U^*(T)</span> مدل فشرده، که بین <span class="tex" dir="ltr">kT/q</span> در دمای بالا و <span class="tex" dir="ltr">W_t/q</span> در دمای پایین به‌نرمی وصل می‌شود، با همین ایده مقایسه شده است.</div></div><div class="card" style="padding:12px 16px"><b><a href="papers.html#takagi1994"><bdi dir="ltr">Takagi et al. 1994</bdi></a></b><span class="cite" dir="ltr" style="font-family:var(--en);font-size:.88em;display:block;direction:ltr;text-align:left;color:var(--mute)">On the universality of inversion layer mobility in Si MOSFET&#x27;s: Part I - effects of substrate impurity concentration</span><div style="font-size:.93em;margin-top:4px">اندازه‌گیری جهانی بودن Mobility لایهٔ وارونگی. مجموعهٔ Mobility که مدل فشرده بدون تغییر به کار می‌برد همان مجموعهٔ Part 3 است که Part 5 آن را با اندازه‌گیری‌های این مقاله مقایسه کرد.</div></div><div class="card" style="padding:12px 16px"><b><a href="papers.html#zhao2006"><bdi dir="ltr">Zhao et al. 2006</bdi></a></b><span class="cite" dir="ltr" style="font-family:var(--en);font-size:.88em;display:block;direction:ltr;text-align:left;color:var(--mute)">New generation of predictive technology model for sub-45 nm early design exploration</span><div style="font-size:.93em;margin-top:4px">کارت عمومی PTM که مدل مرجع در <bdi dir="ltr">300 K</bdi> در برابر آن کالیبره شد. دموهای ۷ و ۸ مدل فشرده را کنار همین کارت در LTspice می‌گذارند. فایل کارت روی این سایت منتشر نمی‌شود.</div></div></div><p style="margin-top:10px"><a href="papers.html">همهٔ مقاله‌ها در کتابخانه، با نقل‌قول و معادله ←</a></p></section><section class="sec" id="sec-chk"><div class="sech"><h2>بررسی‌ها و اجراها</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="chk" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><h3 class="sub">چه چیزی واقعاً اجرا شد</h3><ul><li>مدل CRYO65-C: کد Python نسخهٔ 3.11 اجرا شد (38 آزمون). کد MATLAB اجرا و آزموده شد (6 بررسی، اختلاف با Python تا <code dir="ltr">2e-10</code>). همان فایل کتابخانه در ngspice نسخهٔ 42 اجرا شد (اختلاف تا <code dir="ltr">9e-08</code> با رواداری سخت، برای جریان‌های بالای <code dir="ltr">1e-15</code> آمپر) و در LTspice به شکل batch (11 deck از 11 و 11 شماتیک از 11؛ اختلاف تا <code dir="ltr">2e-06</code> برای جریان‌های بالای <code dir="ltr">1e-12</code> آمپر). روی Windows در LTspice 24.1.10 هم اجرا شد: 22 اجرا از 22 بدون خطا و self-test در 30 مقدار از 30. Cadence، Spectre و ADS اجرا نشده‌اند و اندازه‌گیری‌ای در کار نیست.</li><li><strong>سرور آزمایشگاه (14 دسامبر 2026):</strong> روی سرور Windows آزمایشگاه، MATLAB R2025b همهٔ فایل‌های آزمون را گذراند (8 فایل، 92 بررسی از 92) و اسکریپت‌های کامل Part 1 تا Part 5 و دموی CRYO65-C بدون خطا اجرا شدند. Python 3.13 روی همان سرور همهٔ آزمون‌ها را گذراند. LTspice 24.1.10 روی Windows هر 22 اجرا را بدون خطا تمام کرد و self-test در 30 مقدار از 30 در تلورانس بود.</li></ul><h3 class="sub">بررسی‌های عددی</h3><div class="tbl"><table><thead><tr><th>بررسی</th><th>نتیجه</th></tr></thead><tbody></tbody></table></div></section><section class="sec" id="sec-rev"><div class="sech"><h2>بازبینی چه چیزی را عوض کرد</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="rev" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><h3 class='sub'>درس‌های بازبینی</h3><ul><li><strong>شکل اول نگه داشتن ناحیهٔ خطی را خراب می‌کرد.</strong> بازبینی دوبارهٔ معادله‌ها از صفر نشان داد که شکل اول، یک بیشینهٔ نرم بین <span class="tex" dir="ltr">q_d</span> و <span class="tex" dir="ltr">x</span>، جریان را در ولتاژ Drain زیر حدود <bdi dir="ltr">20 mV</bdi> کم می‌کرد، تا حدود 5 درصد در <bdi dir="ltr">1 mV</bdi> و ولتاژ گیت <bdi dir="ltr">1.1 V</bdi>. شکل دوم ناحیهٔ خطی را درست می‌کرد ولی در وارونگی ضعیف به <span class="tex" dir="ltr">x</span> نمی‌رسید. شکل نهایی روی لگاریتم نسبت بارها نوشته شد، همهٔ نتیجه‌ها دوباره حساب شدند و دو معیار ولتاژ Drain کوچک اضافه شدند.</li><li><strong>LTspice بدنهٔ تابع را به شکل متن جایگذاری می‌کند.</strong> تابع‌های تودرتو طول عبارت را نمایی بزرگ می‌کردند. برای همین کتابخانه هیچ تابع تعریف‌شده‌ای ندارد و کمیت‌های مشترک روی گره‌های کمکی‌اند: 23 منبع رفتاری با عبارت کوتاه.</li><li><strong>تابع <span class="tex" dir="ltr">\ln(1+x)</span> برای <span class="tex" dir="ltr">x</span> خیلی کوچک دقتش را از دست می‌دهد.</strong> در حالت خاموش و دمای پایین بار نرمال‌شده همین‌قدر کوچک است؛ قانون بار تخت می‌شد ولی مشتقش نه، و حل‌کننده می‌ایستاد. کتابخانه به‌جای آن اتحادی با <span class="tex" dir="ltr">\operatorname{asinh}</span> را به کار می‌برد که برای <span class="tex" dir="ltr">x</span> کوچک دقیق می‌ماند.</li><li><strong>گره‌های کمکی باید لگاریتم یا کمیت از مرتبهٔ یک نگه دارند، و حدهای تخت در مسیر سیگنال ممنوع‌اند.</strong> گره‌هایی که ده‌ها دهه تغییر می‌کردند ماتریس را singular می‌کردند، و <code dir="ltr">min</code> و <code dir="ltr">max</code> در حالت‌های میانی حل‌کننده رسانایی صفر می‌دادند؛ به‌جایشان شکل‌های یکنوا آمد.</li><li><strong><bdi dir="ltr">50 K</bdi> از دو قانون کنار گذاشته شد.</strong> نزدیک <span class="tex" dir="ltr">T_c</span> مقدار تک‌دمایی <span class="tex" dir="ltr">Q_0</span> حدود 5.8 برابر قانون درمی‌آمد و <span class="tex" dir="ltr">\zeta</span> از خط بیرون می‌زد. حذف این دما از قانون‌های <span class="tex" dir="ltr">\zeta</span> و <span class="tex" dir="ltr">Q_0</span> یک انتخاب است، نه یک کشف، و هزینه‌اش همان دو معیار ردشده است.</li><li><strong>جدول دمایی برای جهت عوض کردن بررسی شد.</strong> همهٔ عددهای شایستگی روی 61 دما بین دو حد بازه حساب شدند تا ردیف غیریکنوا پیدا شود، درسی که از Part 3 مانده بود. هیچ ردیفی جهت عوض نمی‌کند <span class="tag t-computed">محاسبه‌شده</span>.</li><li><strong>کد MATLAB روی سرور آزمایشگاه اجرا شد.</strong> آزمون‌ها 92 از 92 بررسی موفق بودند و اسکریپت‌های کامل Partهای 1 تا 5 و دموی مدل فشرده بدون خطا تمام شدند.</li></ul><p>این بخش فهرست تغییر جداگانه ندارد؛ بررسی‌هایش در قسمت قبل آمده است.</p></section><section class="sec" id="sec-lim"><div class="sech"><h2>حدود اعتبار</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="lim" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><ul><li><strong>هیچ اعتبارسنجی و هیچ اندازه‌گیری‌ای در کار نیست.</strong> مدل فشرده یک مدل محاسبه‌شده را بازتولید می‌کند. «دقت» همیشه یعنی فاصله از مدل مرجع Part 5، یعنی محاسبه در برابر محاسبه. این مدل، مدل PDK یا مدل کارخانه نیست و همهٔ فرض‌های مدل مرجع را به ارث می‌برد: پهنای tail برابر <bdi dir="ltr">4 meV</bdi>، ثابت ماندن عددهای کالیبره‌شده در <bdi dir="ltr">300 K</bdi> با دما، و کارت عمومی PTM به‌جای PDK.</li><li><strong>دو معیار رد شده‌اند و حل نشده‌اند.</strong> بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">50 K</bdi> به اندازهٔ 7.0 درصد و در <bdi dir="ltr">40 K</bdi> به اندازهٔ 5.6 درصد کم است. قانون <span class="tex" dir="ltr">Q_0</span> هم زمخت است: جدا از <bdi dir="ltr">50 K</bdi>، در دماهای برازش تا 17 درصد و در <bdi dir="ltr">40 K</bdi> و <bdi dir="ltr">60 K</bdi> بین 45 و 61 درصد از مقدار تک‌دمایی فاصله دارد.</li><li><strong>مدار چندطبقه در LTspice.</strong> مدارهایی که در آن‌ها یک طبقه گیت طبقهٔ بعد را می‌راند، مثل زنجیرهٔ inverter، ring oscillator یا بایاس آینهٔ جریان، با این پیاده‌سازی در LTspice مطمئن اجرا نمی‌شوند، نه نقطهٔ کار و نه transient. هیچ مدار چندطبقه‌ای در بسته نیست. تک‌ترانزیستور و تک‌طبقه‌ای که گیتش را یک منبع می‌راند در همهٔ دماها کار می‌کند. ngspice نقطهٔ کار زنجیرهٔ سه inverter را با همین فایل پیدا می‌کند.</li><li><strong>خازن‌ها نمایشی‌اند.</strong> چهار عدد ثابت‌اند و از بارهای مدل مشتق نشده‌اند. از دموی transient هیچ عددی برای تأخیر، پهنای باند، <span class="tex" dir="ltr">f_T</span> یا توان نباید نقل شود.</li><li><strong>بازهٔ قطعه.</strong> فقط n-channel، فقط یک طول، از <bdi dir="ltr">4.2 K</bdi> تا <bdi dir="ltr">300 K</bdi>. اثر بدنه، نویز، جریان گیت، پیوندها و نشتی‌شان، self-heating و انتقال شبه‌بالستیک مدل نشده‌اند. مدل برای ولتاژهای بازهٔ مدل مرجع، از منفی <bdi dir="ltr">0.2 V</bdi> تا <bdi dir="ltr">1.2 V</bdi>، ساخته شده است؛ بیرون از آن برون‌یابی است.</li><li><strong>knob پهنای tail فقط در بازهٔ بررسی‌شده.</strong> این knob در برابر مدل مرجع فقط با 2.6 و <bdi dir="ltr">4.3 meV</bdi> بررسی شده است و شیب <span class="tex" dir="ltr">V_{T0}</span> نسبت به <span class="tex" dir="ltr">W_t</span> یک عدد است، منفی 1.88 میلی‌ولت بر میلی‌الکترون‌ولت. بیرون از بازهٔ 2.6 تا <bdi dir="ltr">4.3 meV</bdi> بررسی نشده است. برای دو شکل نوشتن جملهٔ <span class="tex" dir="ltr">C_x</span> هیچ knobی وجود ندارد؛ این کار آینده است.</li><li><strong><span class="tex" dir="ltr">1/(nU^*)</span> همیشه سقف نیست.</strong> این مقدار <span class="tex" dir="ltr">g_m/I_D</span> در وارونگی ضعیف است. در هر دو مدل فقط از <bdi dir="ltr">20 K</bdi> به پایین بیشینه است؛ در <bdi dir="ltr">300 K</bdi> بیشینه حدود 30.1 بر ولت است، 17 درصد بالاتر از 25.7.</li><li><strong>توافق شبیه‌سازها کف دارد.</strong> عدد توافق LTspice با Python فقط برای جریان‌های بالای <span class="tex" dir="ltr">10^{-12}</span> آمپر و عدد ngspice با رواداری سخت فقط برای جریان‌های بالای <span class="tex" dir="ltr">10^{-15}</span> آمپر معنی دارد. در مداری که بار دارد، رواداری پیش‌فرض شبیه‌ساز توافق را به حدود یک‌هزارم محدود می‌کند.</li></ul></section><section class="sec" id="sec-test"><div class="sech"><h2>خودآزمایی</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="test" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><p>اول خودت جواب بده، بعد جواب را باز کن. امتیاز: <b data-score="#sec-test details.qa" dir="ltr"></b></p><details class="qa" id="q-5c-0"><summary><span>سه مدل Part 5 کدام‌اند و هر کدام به چه کار می‌آید؟</span><span class="lv">یادآوری</span></summary><div class="a"><p>مدل مرجع، با جدول و نقشهٔ کانال، منبع همهٔ نتیجه‌های Part 5 است. رابطه‌های تحلیلی Part 4 شکل EKV با <span class="tex" dir="ltr">U^*</span> هستند و برای حساب دستی‌اند. مدل CRYO65-C معادله‌های صریحی است که شبیه‌ساز در هر نقطه حساب می‌کند و برای نشان دادن اثر سرما در شماتیک است.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-1"><summary><span>چند عدد مدل فشرده برازش شده‌اند و به چه چیزی؟</span><span class="lv">یادآوری</span></summary><div class="a"><p>24 عدد، همه در الکترواستاتیک، به بار و انتگرال بار مدل مرجع. هیچ جریانی و هیچ اندازه‌گیری‌ای برازش نشده است. ثابت <span class="tex" dir="ltr">M_3</span> و توان <span class="tex" dir="ltr">p</span> جزء این 24 عدد نیستند.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-2"><summary><span>چرا مدل دمای خود شبیه‌ساز را نادیده می‌گیرد؟</span><span class="lv">یادآوری</span></summary><div class="a"><p>چون همهٔ قانون‌های دمایی مدل از دمای پارامتر <code dir="ltr">TK</code> می‌آیند و معادله‌های دمایی داخلی شبیه‌ساز برای این مدل معنی ندارند. اگر دمای شبیه‌ساز هم اثر داشت، دو منبع دما با هم قاطی می‌شدند. پس دما فقط با <code dir="ltr">.param TK</code> داده می‌شود و عوض کردن <code dir="ltr">.temp</code> عمداً اثری ندارد.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-3"><summary><span>در قانون بار کدام جمله از کدام Part آمده است؟</span><span class="lv">یادآوری</span></summary><div class="a"><p>جمله‌های <span class="tex" dir="ltr">2q</span> و <span class="tex" dir="ltr">\ln q</span> معادلهٔ بار EKV در Part 4 با <span class="tex" dir="ltr">U^*</span> هستند. اشباع لگاریتم پرشدگی degenerate لایهٔ کوانتیدهٔ Part 5 است. جملهٔ <span class="tex" dir="ltr">\kappa q^2</span> افت ظرفیت گیت با بار است، از تهی شدن گیت poly در Part 3 و وابستگی زیرنوار به بار در Part 5. ضریب <span class="tex" dir="ltr">\zeta</span> از این می‌آید که بار <span class="tex" dir="ltr">C_x</span> در Part 5 دنبال پتانسیل کانال می‌رود.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-4"><summary><span>چرا swing زیر <span class="tex" dir="ltr">T_c</span> دیگر بهتر نمی‌شود؟</span><span class="lv">توضیح</span></summary><div class="a"><p>چون شیب زیرآستانه را <span class="tex" dir="ltr">U^*</span> تعیین می‌کند و <span class="tex" dir="ltr">U^*</span> زیر <span class="tex" dir="ltr">T_c</span> روی <span class="tex" dir="ltr">W_t/q</span> می‌ایستد: حامل‌ها در دنبالهٔ نمایی band tail می‌نشینند و شیب را پهنای tail می‌دهد، نه دما. با پهنای <bdi dir="ltr">4 meV</bdi> دمای <span class="tex" dir="ltr">T_c</span> برابر <bdi dir="ltr">46.4 K</bdi> است. این نتیجهٔ فرض پهنای tail است، نه پیش‌بینی مستقل؛ دموی ۵ همین را نشان می‌دهد.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-5"><summary><span>ضریب <span class="tex" dir="ltr">\zeta</span> در جریان زیرآستانه چه چیزی را عوض می‌کند؟</span><span class="lv">توضیح</span></summary><div class="a"><p>جریان زیرآستانه در اشباع با <span class="tex" dir="ltr">1/\zeta</span> متناسب است. چون <span class="tex" dir="ltr">\zeta</span> حدود 0.84 تا 0.85 است، اگر آن را 1 بگذاری جریان زیرآستانه در اشباع حدود 15 درصد کم درمی‌آید. شیب زیرآستانه را عوض نمی‌کند؛ سطح جریان را عوض می‌کند.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-6"><summary><span>چرا از دموی transient نباید هیچ تأخیری نقل کرد؟</span><span class="lv">توضیح</span></summary><div class="a"><p>چون خازن‌های مدل چهار عدد ثابت نمایشی‌اند، از بارهای مدل مشتق نشده‌اند و با هیچ چیز مقایسه نشده‌اند. زمانی که دموی ۱۰ می‌دهد فقط نشان می‌دهد مدل در transient یک طبقه اجرا می‌شود. فقط پایین‌ترین ولتاژ خروجی، که به جریان روشن و بار مقاومتی بستگی دارد، عدد معنی‌دار است.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-7"><summary><span>چرا نگه داشتن بار سر Drain لازم است و چرا ناحیهٔ خطی را خراب نمی‌کند؟</span><span class="lv">توضیح</span></summary><div class="a"><p>کسر جریان برحسب بار سر Drain یک بیشینه دارد و بعد از آن رسانایی خروجی منفی می‌شد. مدل نمی‌گذارد بار سر Drain از بار اشباع کمتر شود. شکل نهایی روی لگاریتم نسبت بارها نوشته شده است: وقتی ولتاژ Drain کم است بار دقیقاً همان <span class="tex" dir="ltr">q_d</span> می‌ماند و وقتی زیاد است دقیقاً به <span class="tex" dir="ltr">x</span> می‌رسد.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-8"><summary><span>دو معیار ردشده کدام‌اند و دلیلشان چیست؟</span><span class="lv">توضیح</span></summary><div class="a"><p>بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">50 K</bdi> به اندازهٔ 7.0 درصد و در <bdi dir="ltr">40 K</bdi> به اندازهٔ 5.6 درصد کمتر از مدل مرجع است. نزدیک <span class="tex" dir="ltr">T_c</span> شیب زیرآستانهٔ مدل مرجع به سطح جریان بستگی دارد، چون جمع دو نمایی با شیب نزدیک یک نمایی نیست. مدل فشرده یک شیب دارد که در پنجرهٔ swing برازش شده؛ پس در زیرآستانهٔ عمیق کم می‌آید.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-9"><summary><span>اگر بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">300 K</bdi> از <span class="tex" dir="ltr">1/(nU^*)</span> بیشتر است، آیا مدل اشتباه می‌کند؟</span><span class="lv">محاسبه و استدلال</span></summary><div class="a"><p>نه. <span class="tex" dir="ltr">1/(nU^*)</span> مقدار وارونگی ضعیف است، نه سقف. در <bdi dir="ltr">300 K</bdi> بیشینهٔ هر دو مدل حدود 30.1 بر ولت در وارونگی متوسط است، جایی که Mobility با بار زیاد می‌شود. با Mobility ثابت بیشینهٔ مدل فشرده در <bdi dir="ltr">300 K</bdi> دقیقاً 25.7 بر ولت می‌شود. فقط از <bdi dir="ltr">20 K</bdi> به پایین <span class="tex" dir="ltr">1/(nU^*)</span> واقعاً سقف است.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-10"><summary><span>بزرگ‌ترین خطای تک‌نقطه‌ای 16.7 درصد است. آیا این یعنی مدل بالای آستانه بد است؟</span><span class="lv">محاسبه و استدلال</span></summary><div class="a"><p>نه. این عدد مال منحنی خروجی ولتاژ گیت <bdi dir="ltr">0.4 V</bdi> در <bdi dir="ltr">40 K</bdi> است که در دمای پایین نزدیک آستانه است، جایی که جریان با ولتاژ گیت نمایی تغییر می‌کند. برای ولتاژ گیت <bdi dir="ltr">0.6 V</bdi> به بالا منحنی‌های خروجی حداکثر 1.3 درصد خطا دارند و خطای rms مشخصه‌های انتقالی بالای <bdi dir="ltr">0.5 V</bdi> حداکثر 0.57 درصد است.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-11"><summary><span>اگر خودآزمایی در LTspice تو 30 از 30 بود، چه چیزی ثابت شده و چه چیزی نه؟</span><span class="lv">محاسبه و استدلال</span></summary><div class="a"><p>ثابت شده که LTspice تو همان معادله‌ها را همان‌طور حل می‌کند. دربارهٔ درستی فیزیک یا فاصله از قطعهٔ واقعی چیزی ثابت نشده، چون عددهای مورد انتظار خودشان عددهای مدل فشرده‌اند و مدل فشرده به یک مدل محاسبه‌شده برازش شده است.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details><details class="qa" id="q-5c-12"><summary><span>چرا در مدل فشرده هیچ عددی در بخش انتقال برازش نشد، و این چه مزیتی دارد؟</span><span class="lv">محاسبه و استدلال</span></summary><div class="a"><p>چون Mobility، سرعت اشباع، DIBL، channel-length modulation و مقاومت سری همان عددهای Part 3 و Part 5 هستند. مزیتش این است که مقایسهٔ جریان‌ها با مدل مرجع یک آزمون واقعی می‌شود، نه نتیجهٔ برازش؛ و هر عدد بخش انتقال به یک منبع مشخص برمی‌گردد. فقط دو قانون بار ثابت از راه میدان مؤثر وارد Mobility می‌شوند.</p>
+<button type="button" class="know" data-on="بلد بودم ✓" data-off="بلد بودم؟">بلد بودم؟</button></div></details></section><section class="sec" id="sec-sup"><div class="sech"><h2>پرسش‌های احتمالی استاد</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="sup" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><details class="qa" id="s-5c-0"><summary><span>چرا یک مدل دیگر؟ مگر مدل Part 5 کافی نبود؟</span></summary><div class="a"><p>مدل مرجع با جدول و نقشهٔ کانال کار می‌کند و هر دما چند دقیقه طول می‌کشد. شبیه‌ساز مدار معادله‌ای می‌خواهد که در هر نقطهٔ بایاس فوری حساب شود. مدل فشرده همان فیزیک را به این شکل درمی‌آورد و فیزیک تازه‌ای اضافه نمی‌کند.</p>
+</div></details><details class="qa" id="s-5c-1"><summary><span>آیا این فقط یک جدول یا درون‌یابی است؟</span></summary><div class="a"><p>نه. هیچ جدولی در کتابخانه نیست. قانون بار، انتگرال‌های کانال، Mobility و قانون‌های دمایی همه فرم بسته دارند، پس مدل در هر دمایی بین <bdi dir="ltr">4.2 K</bdi> و <bdi dir="ltr">300 K</bdi> حساب می‌شود، نه فقط در دماهای برازش. 8 دمای بیرون از برازش همین را آزموده‌اند.</p>
+</div></details><details class="qa" id="s-5c-2"><summary><span>چند عدد برازش شده و به چه چیزی؟</span></summary><div class="a"><p>24 عدد، همه در الکترواستاتیک: دو عدد مشترک، ضریب‌های شش قانون دمایی و یک شیب برای knob پهنای tail. هدف برازش بار و انتگرال بار مدل مرجع است؛ هیچ جریانی و هیچ اندازه‌گیری‌ای برازش نشده است. کنار این‌ها یک ثابت برازش‌نشده هست، <span class="tex" dir="ltr">M_3</span>، و توان <span class="tex" dir="ltr">p</span> که در Part 4 برازش شده بود. در برابر این، مقایسه روی 10 عدد شایستگی در 19 دما و روی خود منحنی‌ها انجام شده است.</p>
+</div></details><details class="qa" id="s-5c-3"><summary><span>چرا BSIM را به کار نبردید؟</span></summary><div class="a"><p>سه دلیل. اول، معادله‌های دمایی BSIM4 در کارت عمومی برای سرما ساخته نشده‌اند؛ Part 5 نشان داد دو ضریب Mobility کارت زیر حدود <bdi dir="ltr">255 K</bdi> علامت عوض می‌کنند و دموی ۸ همین را در LTspice نشان می‌دهد. دوم، نسخه‌های کرایوجنیک BSIM با دادهٔ چنددمایی همان قطعه تنظیم می‌شوند و این داده موجود نیست. سوم، هدف این بود که هر جمله به یکی از Partهای پروژه برگردد. این مدل جای BSIM را در طراحی واقعی نمی‌گیرد.</p>
+</div></details><details class="qa" id="s-5c-4"><summary><span>دقت در <bdi dir="ltr">4.2 K</bdi> بدون اندازه‌گیری یعنی چه؟</span></summary><div class="a"><p>یعنی مدل فشرده در <bdi dir="ltr">4.2 K</bdi> همان چیزی را می‌دهد که مدل مرجع می‌دهد: آستانه <bdi dir="ltr">0.12 mV</bdi> پایین‌تر و جریان روشن 0.21 درصد بالاتر. دربارهٔ فاصلهٔ هر دو از قطعهٔ واقعی چیزی نمی‌گوید؛ اعتبار مدل مرجع در سرما به فرض‌هایش بسته است و این کار Part 6 است.</p>
+</div></details><details class="qa" id="s-5c-5"><summary><span>چرا در <bdi dir="ltr">40 K</bdi> و <bdi dir="ltr">50 K</bdi> خطا بیشتر است؟</span></summary><div class="a"><p>چون آن‌جا دما نزدیک <span class="tex" dir="ltr">T_c</span> است و مدل مرجع یک شیب زیرآستانهٔ واحد ندارد، در حالی که مدل فشرده یک <span class="tex" dir="ltr">U^*</span> دارد. از 10 عدد شایستگی فقط یکی، بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span>، و فقط در همین دو دما از حد بیرون زده است: 7.0 درصد در <bdi dir="ltr">50 K</bdi> و 5.6 درصد در <bdi dir="ltr">40 K</bdi>. این گزارش شده و پنهان نشده است.</p>
+</div></details><details class="qa" id="s-5c-6"><summary><span>اگر پهنای tail چیز دیگری باشد چه می‌شود؟</span></summary><div class="a"><p>knob پهنای tail همین را نشان می‌دهد. مقدار تخت swing در <bdi dir="ltr">4.2 K</bdi> از <bdi dir="ltr">8.8 mV/decade</bdi> با <bdi dir="ltr">2.6 meV</bdi> تا <bdi dir="ltr">14.5 mV/decade</bdi> با <bdi dir="ltr">4.3 meV</bdi> عوض می‌شود. این knob در برابر مدل مرجع در همین دو پهنا بررسی شده است. یعنی swing دمای پایین را فرض تعیین می‌کند و تا اندازه‌گیری نباشد نمی‌شود بین این مقدارها انتخاب کرد.</p>
+</div></details><details class="qa" id="s-5c-7"><summary><span>چرا ring oscillator و زنجیرهٔ inverter در بسته نیست؟</span></summary><div class="a"><p>مشکل عددی است، نه فیزیکی. مدل با 23 منبع رفتاری ساخته شده است و وقتی چند قطعه پشت هم باشند LTspice نقطهٔ کار را اغلب پیدا نمی‌کند و پیام singular matrix می‌دهد؛ transient چنین مداری هم مطمئن نیست. ngspice نقطهٔ کار زنجیرهٔ سه inverter را با همان فایل پیدا می‌کند و ولتاژ گره وسط در <bdi dir="ltr">300 K</bdi> برابر <bdi dir="ltr">52.63 mV</bdi> است، همان که Python می‌دهد. تک‌طبقه در DC و transient در همهٔ دماها کار می‌کند.</p>
+</div></details><details class="qa" id="s-5c-8"><summary><span>کد و کتابخانه کجا اجرا شده‌اند؟</span></summary><div class="a"><p>کد MATLAB مدل فشرده و Partهای 1 تا 5 روی سرور آزمایشگاه در MATLAB اجرا شد: آزمون‌ها 92 از 92 بررسی موفق بودند، اسکریپت‌های کامل بدون خطا تمام شدند. کتابخانهٔ مدل روی همان سرور در LTspice روی Windows اجرا شد: 22 اجرا از 22 اجرا بدون خطا و خودآزمایی 30 از 30. همان فایل در ngspice هم اجرا می‌شود و با رواداری سخت تا <span class="tex" dir="ltr">9\times10^{-8}</span> با Python یکی است.</p>
+</div></details><details class="qa" id="s-5c-9"><summary><span>چرا اثر بدنه ندارد؟</span></summary><div class="a"><p>چون مدل مرجع ندارد: همهٔ نتیجه‌های Part 2 تا Part 5 با <span class="tex" dir="ltr">V_{SB}</span> برابر صفر حساب شده‌اند. مدل فشرده چیزی را که مرجعش ندارد نمی‌تواند وفادارانه بدهد. برای مدارهایی که Source بالاتر از بدنه است، مثل cascode یا source follower، این یک کمبود واقعی است.</p>
+</div></details><details class="qa" id="s-5c-10"><summary><span><span class="tex" dir="ltr">\zeta</span> یک ضریب اصلاحی دلخواه نیست؟</span></summary><div class="a"><p>نه. از این می‌آید که در مدل مرجع بار ظرفیت <span class="tex" dir="ltr">C_x</span> دنبال پتانسیل کانال می‌رود. مقدارش از نقشه‌های مدل مرجع خوانده می‌شود، نه از جریان. بدون آن جریان زیرآستانه در اشباع حدود 15 درصد کم می‌شود. خود شکل نوشتن جملهٔ <span class="tex" dir="ltr">C_x</span> یکی از نکته‌های باز Part 5 است.</p>
+</div></details><details class="qa" id="s-5c-11"><summary><span>برای Part 6 چه لازم است؟</span></summary><div class="a"><p>دادهٔ چنددمایی یک قطعهٔ مشخص: PDK یا اندازه‌گیری منتشرشدهٔ nMOS با گره <bdi dir="ltr">65 nm</bdi>. با آن می‌شود قانون‌های الکترواستاتیک را به‌جای مدل مرجع به داده برازش کرد، پهنای tail را از swing اندازه‌گیری‌شده گرفت، دربارهٔ شکل جملهٔ <span class="tex" dir="ltr">C_x</span> تصمیم گرفت، و اثر بدنه، خازن‌های وابسته به بار و قطعهٔ p-channel را اضافه کرد.</p>
+</div></details></section><section class="sec" id="sec-full"><div class="sech"><h2>متن کامل توضیح</h2><span class="rule"></span><button type="button" class="donebtn" data-sec="full" data-on="خواندم ✓" data-off="خواندم؟">خواندم؟</button></div><p>متن کامل و بازبینی‌شدهٔ توضیح این بخش، همان که در بستهٔ پروژه هست. نام فایل‌ها به پوشه‌های همان بسته اشاره می‌کند.</p><details class="fold"><summary>باز کردن متن کامل</summary><div class="in prose"><h1>افزونهٔ بخش ۵ — مدل فشردهٔ CRYO65-C برای شبیه‌ساز مدار: همان ترانزیستور کوتاهِ Part 5 با معادله‌های صریح، از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi></h1>
+<p><strong>وضعیت:</strong> انجام شد (نسخهٔ 1.0 مدل، 14 دسامبر 2026). این کار یک <strong>افزونه</strong> به Part 5 است. نسخهٔ 0.5.1 خودِ Part 5 دست نخورده است: مدل مرجع، آزمون‌هایش و نتیجه‌های ذخیره‌شده‌اش همان‌اند. این سند توضیح فارسی کامل این افزونه است. متن انگلیسی برای استاد جداگانه است. راهنمای کار با LTspice هم جداست (فایل <code dir="ltr">GUIDE_fa.md</code> در بسته).</p>
+<p><strong>سه برچسب اصلی این سند:</strong></p>
+<ul>
+<li><span class="tag t-computed">محاسبه‌شده</span> خروجی مدل مرجع، مدل فشرده یا یک شبیه‌ساز. هیچ عددی در این سند اندازه‌گیری نیست.</li>
+<li><span class="tag t-assumption">فرض</span> فرضی که داخل خودِ عددهاست. مدل فشرده همهٔ فرض‌های مدل مرجع را به ارث می‌برد: band tail متحرک با پهنای <bdi dir="ltr">4 meV</bdi>، ثابت ماندن عددهای کالیبره‌شده در <bdi dir="ltr">300 K</bdi> با دما، و اینکه کارت عمومی PTM جای PDK نشسته است.</li>
+<li><strong>[نمایشی]</strong> چیزی که فقط برای نشان دادن است و نباید از آن عدد برداشت: خازن‌های مدل و هر نتیجهٔ transient که به آن‌ها وابسته است.</li>
+</ul>
+<p>برچسب‌های <span class="tag t-published">منتشرشده</span> و <span class="tag t-estimate">تخمین</span> هم هر جا لازم شده با همان معنی Part 5 آمده‌اند.</p>
+<p><strong>چه چیزی واقعاً اجرا شده:</strong> کد Python اجرا شده است (نسخهٔ 3.11؛ 38 آزمون، همه موفق). کد MATLAB اجرا و آزموده شد (6 بررسی، همه موفق). روی سرور آزمایشگاه، در MATLAB همهٔ فایل‌های آزمون اجرا شدند (92 بررسی از 92، همه موفق) و اسکریپت‌های کامل MATLAB بدون خطا تمام شدند و با خروجی‌های مرجع تا <span class="tex" dir="ltr">10^{-9}</span> یکی‌اند. کتابخانهٔ مدل در LTspice روی Windows، روی همان سرور آزمایشگاه، اجرا شد: 22 اجرا از 22 بدون خطا، و خودآزمایی 30 مقدار از 30. همان فایل کتابخانه در ngspice نسخهٔ 42 هم اجرا شده است. Cadence، Spectre و ADS اجرا نشده‌اند و هیچ اندازه‌گیری‌ای در کار نیست. جزئیات در بخش ۸.</p>
+<p><strong>مهم‌ترین هشدار:</strong> «دقت» در این سند یعنی فاصلهٔ مدل فشرده از مدل مرجع، یعنی محاسبه در برابر محاسبه. این عدد دربارهٔ فاصله از قطعهٔ واقعی چیزی نمی‌گوید. هیچ چیز با دادهٔ کرایوجنیکِ همین قطعه اعتبارسنجی نشده است. این مدل، مدل PDK نیست.</p>
+<h2>۱. چه خواسته بودی و چه ساخته شد</h2>
+<p>هدف، مدلی از ترانزیستور کوتاه Part 5 بود که در LTspice باز شود و بشود با آن به استاد نشان داد سرد کردن از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> چه می‌کند. سه شرط داشت: قابل استفاده باشد، به مدل مرجع وفادار باشد، و بشود هر جمله‌اش را توضیح داد.</p>
+<p>Part 5 حالا سه مدل دارد. این سه را همه‌جا جدا نگه دار:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>مدل</th>
+<th>چیست</th>
+<th>به چه کار می‌آید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>مدل مرجع (کد Python و MATLAB در Part 2 تا Part 5)</td>
+<td>لایهٔ وارونگی کوانتیده، band tail متحرک، گیت poly، Mobility موضعی، و افزوده‌های کانال‌کوتاه. با جدول و نقشهٔ کانال کار می‌کند و هر دما چند دقیقه طول می‌کشد.</td>
+<td>منبع همهٔ نتیجه‌های Part 5</td>
+</tr>
+<tr>
+<td>رابطه‌های تحلیلی (در Part 4 و بخش ۷ گزارش Part 5)</td>
+<td>شکل EKV با ولتاژ حرارتی مؤثر <span class="tex" dir="ltr">U^*</span> و عددهای طراحی</td>
+<td>حساب دستی</td>
+</tr>
+<tr>
+<td><strong>مدل CRYO65-C (همین افزونه)</strong></td>
+<td>معادله‌های صریحی که شبیه‌ساز مدار در هر نقطه حساب می‌کند. همهٔ قانون‌های دمایی فرم بسته دارند.</td>
+<td>نشان دادن اثر سرد شدن در شبیه‌ساز</td>
+</tr>
+</tbody>
+</table></div>
+<p>مدل فشرده <strong>از مدل مرجع ساخته شده است</strong>: بخشی از آن از مدل مرجع مشتق شده و بخشی به آن برازش شده است. به هیچ اندازه‌گیری‌ای برازش نشده است. پس هر فرضِ مدل مرجع داخل آن هم هست.</p>
+<p>قطعه: ترانزیستور n-channel با طول رسم‌شدهٔ <bdi dir="ltr">65 nm</bdi> و طول مؤثر <bdi dir="ltr">24.5 nm</bdi>. بازهٔ دما از <bdi dir="ltr">4.2 K</bdi> تا <bdi dir="ltr">300 K</bdi> است؛ بیرون از این بازه مدل نزدیک‌ترین حد را به کار می‌برد.</p>
+<h2>۲. نتیجه در هشت جمله</h2>
+<ol>
+<li><strong>مدل یک جدول نیست.</strong> کتابخانهٔ <code dir="ltr">cryo65c.lib</code> یک subcircuit با 23 منبع رفتاری است که هر کدام تابع صریحی از قبلی‌هاست. شبیه‌ساز فقط دو مقاومت سری را خودش حل می‌کند.</li>
+<li><strong>عددهای برازش‌شده 24 تا هستند</strong> و همه در بخش الکترواستاتیک‌اند. در بخش انتقال (یعنی Mobility، سرعت اشباع، DIBL، افت آستانه، channel-length modulation و مقاومت سری) هیچ عددی برای مدل فشرده برازش نشده است؛ همان عددهای Part 3 و Part 5 به کار رفته‌اند. دو قانون <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span> (شش عدد از همین 24 عدد) بار ثابت را توصیف می‌کنند و فقط از راه میدان مؤثرِ Mobility اثر دارند. کنار این عددها یک ثابت هم هست، یعنی <span class="tex" dir="ltr">M_3</span> در Mobility، که برازش نشده و در بخش ۳.۶ صریح آمده است.</li>
+<li><strong>معیارهای دقت قبل از برازش نوشته شده بودند.</strong> در 11 دمای برازش و 8 دمای بیرون از برازش، آستانه‌ها حداکثر <bdi dir="ltr">0.88 mV</bdi> از مدل مرجع فاصله دارند، swing حداکثر 0.75 درصد، جریان روشن 0.54 درصد و بیشینهٔ <span class="tex" dir="ltr">g_m</span> برابر 0.82 درصد <span class="tag t-computed">محاسبه‌شده</span>.</li>
+<li><strong>دو معیار رد شده‌اند، هر دو نزدیک <span class="tex" dir="ltr">T_c</span>:</strong> بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">50 K</bdi> به اندازهٔ 7.0 درصد و در <bdi dir="ltr">40 K</bdi> به اندازهٔ 5.6 درصد خطا دارد (حد 5 درصد بود). دلیلش فیزیکی است و در بخش ۶.۳ آمده است.</li>
+<li><strong>اثر سرد شدن همان است که مدل مرجع می‌دهد:</strong> آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> به اندازهٔ <bdi dir="ltr">140 mV</bdi> بالا می‌رود (مدل مرجع: <bdi dir="ltr">141 mV</bdi>)، جریان روشن 19 درصد زیاد می‌شود (مرجع: 19 درصد)، و swing در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> از 90.24 به <bdi dir="ltr">14.29 mV/decade</bdi> می‌رسد.</li>
+<li><strong>سه پیاده‌سازی یک جواب می‌دهند.</strong> Python، کد MATLAB و subcircuit در ngspice و LTspice همان معادله‌ها هستند. بزرگ‌ترین اختلاف نسبی با Python: کد MATLAB <span class="tex" dir="ltr">2\times 10^{-10}</span>، ngspice با رواداری سخت <span class="tex" dir="ltr">9\times10^{-8}</span>، و LTspice با تنظیم پیش‌فرض <span class="tex" dir="ltr">2\times10^{-6}</span>.</li>
+<li><strong>دو knob بررسی‌شده دارد:</strong> پهنای tail با نام <code dir="ltr">WT</code> و ضریب مقاومت‌های سری با نام‌های <code dir="ltr">RSF</code> و <code dir="ltr">RDF</code>. هر دو در برابر اجراهای مدل مرجع با همان تنظیم بررسی شده‌اند (بخش ۷).</li>
+<li><strong>محدودیت اصلی در LTspice:</strong> مدارهایی که در آن‌ها یک طبقه گیتِ طبقهٔ بعد را می‌راند با این پیاده‌سازی در LTspice مطمئن اجرا نمی‌شوند، نه نقطهٔ کار DC آن‌ها و نه transient آن‌ها. برای همین هیچ مدار چندطبقه‌ای در بسته نیست. تک‌ترانزیستور و تک‌طبقه‌ای که گیتش را یک منبع می‌راند در همهٔ دماها کار می‌کند (بخش‌های ۹ و ۱۰).</li>
+</ol>
+<h2>۳. معادله‌ها، یکی‌یکی</h2>
+<p>تعریف مدل فایل <code dir="ltr">src/python/cryo65c/model.py</code> است. تابع MATLAB با نام <code dir="ltr">cryo65c_id.m</code> و subcircuit با نام <code dir="ltr">cryo65n</code> همان معادله‌ها را دارند و همهٔ عددها از یک فایل می‌آیند (فایل <code dir="ltr">cryo65c_params.json</code>). واحدها در داخل مدل: ولت، کلوین، سانتی‌متر؛ جریان بر واحد عرض.</p>
+<h3>۳.۱ ولتاژ حرارتی مؤثر</h3>
+<div class="tex-d" dir="ltr">U^*(T)=\frac{k}{q}\,\big(T^{p}+T_c^{p}\big)^{1/p},\qquad T_c=\frac{W_t}{k}</div>
+<p>این همان نتیجهٔ Part 4 است. دو حدِ آن <strong>[مشتق‌شده]</strong> هستند: بالای <span class="tex" dir="ltr">T_c</span> مقدار <span class="tex" dir="ltr">U^*</span> همان <span class="tex" dir="ltr">kT/q</span> است و پایین <span class="tex" dir="ltr">T_c</span> روی <span class="tex" dir="ltr">W_t/q</span> می‌ایستد، چون حامل‌ها در tail نمایی می‌نشینند و شیب tail را دیگر دما تعیین نمی‌کند. شکل گذر بین این دو حد را توان <span class="tex" dir="ltr">p</span> می‌دهد، و این توان در Part 4 به swing محاسبه‌شدهٔ مدل مرجع <strong>[برازش‌شده]</strong> است (با خطای حداکثر 1.1 درصد)؛ جزء 24 عددِ این افزونه نیست. با پهنای <bdi dir="ltr">4 meV</bdi> دمای <span class="tex" dir="ltr">T_c</span> برابر <bdi dir="ltr">46.4 K</bdi> می‌شود و توان <span class="tex" dir="ltr">p</span> برابر 5.6 است. مقدار <span class="tex" dir="ltr">U^*</span> در <bdi dir="ltr">300 K</bdi> برابر <bdi dir="ltr">25.852 mV</bdi> و در <bdi dir="ltr">4.2 K</bdi> برابر <bdi dir="ltr">4.000 mV</bdi> است. پهنای tail <span class="tag t-assumption">فرض</span> مدل مرجع است؛ پس اشباع swing در دمای پایین نتیجهٔ مستقیم همین فرض است، نه پیش‌بینی مستقل.</p>
+<h3>۳.۲ قانون بار</h3>
+<p>بار متحرک <span class="tex" dir="ltr">Q</span> با بار نرمال‌شدهٔ <span class="tex" dir="ltr">q</span> نوشته می‌شود:</p>
+<div class="tex-d" dir="ltr">Q=2\,n\,C\,U^*\,q,\qquad 2q+\kappa\,q^{2}+\ln\frac{q}{1+q/q_0}=y</div>
+<p>در سر Source و سر Drain کانال:</p>
+<div class="tex-d" dir="ltr">y_s=\frac{V_{GS}-V_{TO}+\sigma v}{n\,U^*},\qquad y_d=y_s-\frac{\zeta\,r}{U^*},\qquad V_{TO}=V_{T0}(T)+\Delta V_{FB}-\delta V</div>
+<p>این‌جا دو ولتاژ <span class="tex" dir="ltr">r</span> و <span class="tex" dir="ltr">v</span> جای <span class="tex" dir="ltr">|V_{DS}|</span> نشسته‌اند، درست همان‌طور که در کد هست:</p>
+<div class="tex-d" dir="ltr">r=\sqrt{V_{DS}^{2}+\delta^{2}},\qquad v=r-\delta</div>
+<p>مقدار <span class="tex" dir="ltr">\delta</span> برابر <bdi dir="ltr">1 mV</bdi> است. قطعه در جهت مستقیم و با ولتاژ <span class="tex" dir="ltr">r</span> حساب می‌شود (بخش ۳.۸) و جملهٔ DIBL و جملهٔ channel-length modulation با <span class="tex" dir="ltr">v</span> نوشته می‌شوند. هر دو حداکثر به اندازهٔ <bdi dir="ltr">1 mV</bdi> با <span class="tex" dir="ltr">|V_{DS}|</span> فرق دارند.</p>
+<p>اگر همین را برحسب ولتاژ بنویسیم معنی هر جمله روشن می‌شود (در سر Source):</p>
+<div class="tex-d" dir="ltr">V_{GS}-V_{TO}+\sigma v=\frac{Q}{C}+K_2\,Q^{2}+n\,U^*\ln\frac{q}{1+q/q_0}</div>
+<p>چون <span class="tex" dir="ltr">\kappa=4nC^{2}U^*K_2</span> و <span class="tex" dir="ltr">q_0=Q_0/(2nCU^*)</span> است. حالا جمله به جمله:</p>
+<ul>
+<li><strong>جمله‌های <span class="tex" dir="ltr">2q</span> و <span class="tex" dir="ltr">\ln q</span>:</strong> این همان معادلهٔ بار EKV در Part 4 است که در آن <span class="tex" dir="ltr">U^*</span> جای <span class="tex" dir="ltr">kT/q</span> نشسته است. جملهٔ لگاریتمی وارونگی ضعیف را می‌دهد: هر دهه بار به اندازهٔ <span class="tex" dir="ltr">nU^*\ln 10</span> ولتاژ گیت می‌خواهد. جملهٔ خطی وارونگی قوی را می‌دهد: بار با ظرفیت <span class="tex" dir="ltr">C</span> بالا می‌رود.</li>
+<li><strong>چرا لگاریتم اشباع می‌شود:</strong> رابطهٔ نمایی بار و ولتاژ فقط تا وقتی درست است که لایه degenerate نشده باشد. وقتی تراز فرمی به پایین‌ترین زیرنوار می‌رسد (و در دمای پایین، وقتی tail پر می‌شود)، بار دیگر نمایی زیاد نمی‌شود. عبارت <span class="tex" dir="ltr">\ln[q/(1+q/q_0)]</span> همین را می‌سازد: برای بار خیلی کمتر از <span class="tex" dir="ltr">q_0</span> همان <span class="tex" dir="ltr">\ln q</span> است و برای بار خیلی بیشتر به مقدار ثابت <span class="tex" dir="ltr">\ln q_0</span> می‌رسد. این اثر از لایهٔ کوانتیدهٔ Part 5 می‌آید. بارِ پرشدگی <span class="tex" dir="ltr">Q_0</span> در دمای پایین 0.090 و در دمای بالا 1.34 میکروکولن بر سانتی‌متر مربع است: در سرما همین که tail پر شود لایه degenerate است.</li>
+<li><strong>جملهٔ <span class="tex" dir="ltr">\kappa q^{2}</span>:</strong> ظرفیت گیت با زیاد شدن بار کم می‌شود. دو دلیل دارد: تهی شدن گیت poly (از Part 3) و وابستگی زیرنوار به بار (از Part 5). در شکل ولتاژی این جمله <span class="tex" dir="ltr">K_2Q^{2}</span> است.</li>
+<li><strong>دو عدد <span class="tex" dir="ltr">C</span> و <span class="tex" dir="ltr">K_2</span> به دما بستگی ندارند.</strong> مقدار <span class="tex" dir="ltr">C</span> برابر 1.817 میکروفاراد بر سانتی‌متر مربع است، یعنی 0.6315 برابرِ <span class="tex" dir="ltr">C_{ox}</span>. مقدار <span class="tex" dir="ltr">K_2</span> برابر <span class="tex" dir="ltr">8.83\times10^{9}</span> است (واحد: ولت تقسیم بر مجذور کولن بر سانتی‌متر مربع). دلیل ثابت بودنشان در مدل مرجع دیده می‌شود: شیب بار برحسب ولتاژ گیت در بار زیاد در همهٔ دماها تقریباً یکی است.</li>
+<li><strong>جملهٔ <span class="tex" dir="ltr">\sigma v</span></strong> همان DIBL در Part 5 است و <span class="tex" dir="ltr">\delta V</span> افت آستانه در کانال کوتاه.</li>
+</ul>
+<h3>۳.۳ چرا ضریب <span class="tex" dir="ltr">\zeta</span> لازم است</h3>
+<p>در EKV معمولی ولتاژ کانال با ضریب <span class="tex" dir="ltr">n</span> روی بار اثر می‌کند، یعنی <span class="tex" dir="ltr">\zeta</span> برابر 1 است. در مدل مرجع این‌طور نیست. ظرفیت برازشی <span class="tex" dir="ltr">C_x</span> در Part 5 به شکل <span class="tex" dir="ltr">C_x(\varphi_s-V)</span> نوشته شده است، یعنی بار آن دنبال پتانسیل کانال می‌رود. نتیجه این است که ولتاژ کانال با ضریبی کوچک‌تر از <span class="tex" dir="ltr">n</span> روی بار اثر می‌کند. این ضریب <span class="tex" dir="ltr">n\zeta</span> است. مقدار <span class="tex" dir="ltr">\zeta</span> بین 0.84 و 0.85 است و <span class="tex" dir="ltr">n\zeta</span> در <bdi dir="ltr">300 K</bdi> برابر 1.28 و در <bdi dir="ltr">4.2 K</bdi> برابر 1.23 درمی‌آید <strong>[برازش‌شده به مدل مرجع]</strong>.</p>
+<p>اگر <span class="tex" dir="ltr">\zeta</span> را 1 بگذاریم جریان زیرآستانه در اشباع حدود 15 درصد کم درمی‌آید، چون این جریان با <span class="tex" dir="ltr">1/\zeta</span> متناسب است. پس <span class="tex" dir="ltr">\zeta</span> یک عدد تزئینی نیست؛ جای یکی از انتخاب‌های مدل مرجع را نشان می‌دهد. خودِ آن انتخاب (شکل نوشتن جملهٔ <span class="tex" dir="ltr">C_x</span>) یکی از نکته‌های باز Part 5 است.</p>
+<h3>۳.۴ حل صریح قانون بار</h3>
+<p>قانون بار معادلهٔ ضمنی است، ولی شبیه‌ساز نباید برایش حلقه بزند. مدل یک مقدار شروع با فرم بسته می‌سازد و دو گام Halley روی <span class="tex" dir="ltr">\ln q</span> می‌زند. خطای این کار در <span class="tex" dir="ltr">\ln q</span> کمتر از <span class="tex" dir="ltr">2\times10^{-10}</span> است <span class="tag t-computed">محاسبه‌شده</span> (در برابر حل دقیق، در کل بازه‌ای که مدل به کار می‌برد).</p>
+<h3>۳.۵ انتگرال‌های کانال، با فرم بسته</h3>
+<p>چون در طول کانال <span class="tex" dir="ltr">dV=-(U^*/\zeta)\,dh</span> است، انتگرال بار و ولتاژ کانال بین سر Source و نقطه‌ای با بار <span class="tex" dir="ltr">q_e</span> فرم بسته دارند:</p>
+<div class="tex-d" dir="ltr">\int Q\,dV=\frac{2nC\,U^{*2}}{\zeta}\,\big[g(q_s)-g(q_e)\big],\qquad g(q)=q^{2}+\tfrac{2\kappa}{3}q^{3}+q_0\ln\!\big(1+q/q_0\big)</div>
+<div class="tex-d" dir="ltr">V_c=\frac{U^*}{\zeta}\,\big[h(q_s)-h(q_e)\big],\qquad h(q)=2q+\kappa q^{2}+\ln\frac{q}{1+q/q_0}</div>
+<p>تابع <span class="tex" dir="ltr">h</span> همان سمت چپ قانون بار است. جریان این دو را با <span class="tex" dir="ltr">q_e</span> برابرِ <span class="tex" dir="ltr">q_{de}</span> به کار می‌برد، یعنی بارِ سر Drain بعد از «نگه داشتن» (بخش ۳.۷)؛ بیرون از اشباع <span class="tex" dir="ltr">q_{de}</span> همان <span class="tex" dir="ltr">q_d</span> است. این دو فرم بسته، انتگرالِ بار (در کد Part 4 با نام <span class="tex" dir="ltr">C</span>) و ولتاژ کانال هستند. دو انتگرالِ <span class="tex" dir="ltr">A</span> و <span class="tex" dir="ltr">B</span> در Part 4، یعنی <span class="tex" dir="ltr">\int\mu Q\,dV</span> و <span class="tex" dir="ltr">\int\mu\,dV</span>، از همین دو با میانگین‌های <span class="tex" dir="ltr">\mu_A</span> و <span class="tex" dir="ltr">\mu_B</span> بخش ۳.۶ ساخته می‌شوند؛ در Part 4 همهٔ این‌ها با جدول حساب می‌شدند.</p>
+<h3>۳.۶ Mobility موضعی</h3>
+<p>Mobility همان مجموعهٔ منتشرشدهٔ لایهٔ وارونگی در Part 3 است (نام آن در کد <code dir="ltr">ialmob</code> است) <span class="tag t-published">منتشرشده</span>، ضرب در ضریب <span class="tex" dir="ltr">k_\mu</span> برابر 2.269 که در Part 5 در <bdi dir="ltr">300 K</bdi> کالیبره شد:</p>
+<div class="tex-d" dir="ltr">\mu=k_\mu\Big[\frac{1}{\mu_C}+\frac{1}{\mu_{ph}}+\frac{F^{2}}{\delta_{sr}}\Big]^{-1},\qquad F=\frac{Q_f+Q/2}{\varepsilon_{Si}},\qquad Q_f=Q_{dep}(T)+C_d(T)\,\psi</div>
+<p>سه جمله به‌ترتیب پراکندگی Coulomb، فونون و زبری سطح هستند، با وابستگی دمایی منتشرشدهٔ خودشان. بار ثابت <span class="tex" dir="ltr">Q_f</span> دنبال پتانسیل سطح می‌رود (از Part 2) و <span class="tex" dir="ltr">\psi</span> تغییر آن در طول کانال و با ولتاژ گیت است. دو قانون <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span> به بار ثابتِ نقشه‌های مدل مرجع برازش شده‌اند.</p>
+<p>Mobility در طول کانال ثابت نیست. مدل آن را در 3 نقطهٔ Gauss بین بار دو سر کانال حساب می‌کند (در متغیر <span class="tex" dir="ltr">s</span> که همان <span class="tex" dir="ltr">\sqrt{q}</span> است) و دو میانگین وزنی می‌سازد: <span class="tex" dir="ltr">\mu_A</span> برای انتگرال <span class="tex" dir="ltr">\int\mu Q\,dV</span> و <span class="tex" dir="ltr">\mu_B</span> برای انتگرال <span class="tex" dir="ltr">\int\mu\,dV</span>. وزن نقطهٔ <span class="tex" dir="ltr">i</span> در اولی <span class="tex" dir="ltr">w_i\,s_i\,g'(q_i)</span> و در دومی <span class="tex" dir="ltr">w_i\,g'(q_i)/s_i</span> است که در آن <span class="tex" dir="ltr">w_i</span> وزن Gauss است؛ ضریب <span class="tex" dir="ltr">s_i</span> از تبدیل <span class="tex" dir="ltr">dq=2s\,ds</span> می‌آید. یک Mobility در بار میانگین کافی نبود: نزدیک آستانه و در اشباع، انتگرال دوم را چند برابر غلط می‌داد.</p>
+<p><strong>یک ساده‌سازی که باید بدانی:</strong> جملهٔ Coulomb در این مجموعه یک شاخهٔ دوبعدی و یک شاخهٔ کوچک سه‌بعدی دارد. شاخهٔ دوبعدی کامل آمده است. شاخهٔ سه‌بعدی با یک مقدار ثابت و با همان وزن منتشرشده نمایش داده شده است: مقدار <span class="tex" dir="ltr">M_3</span> برابر 380 سانتی‌متر مربع بر ولت‌ثانیه. این عدد همان مقدارِ شاخهٔ سه‌بعدیِ مجموعهٔ منتشرشده در چگالی حاملِ کم است که گرد شده: در <bdi dir="ltr">300 K</bdi> برابر 377 و در <bdi dir="ltr">250 K</bdi> برابر 384 <span class="tag t-computed">محاسبه‌شده</span>. پس منشأ آن «مشتق‌شده از مجموعهٔ منتشرشده و گردشده» است، نه برازش کمترین‌مربعات. در کد <code dir="ltr">fit.py</code> نوشته شده و یک ثابت است که کنارِ 24 عدد برازش‌شده جدا شمرده می‌شود. وزن این شاخه کوچک است و اثرش فقط بالای حدود <bdi dir="ltr">200 K</bdi> و در وارونگی ضعیف دیده می‌شود.</p>
+<h3>۳.۷ جریان، سرعت اشباع و «نگه داشتن»</h3>
+<div class="tex-d" dir="ltr">J=\frac{\mu_A\int Q\,dV}{L+\mu_B \tilde V_c/v_{sat}}\,\big(1+\lambda v\big),\qquad \tilde V_c=\sqrt{V_c^{2}+\delta^{2}}-\delta,\qquad v_{sat}(T)=\frac{k_v\cdot 2.4\times10^{7}}{1+0.8\,e^{T/600}}\ \mathrm{cm/s}</div>
+<p>این همان شکل Part 4 و Part 5 است. در مخرج ولتاژ کانال <span class="tex" dir="ltr">V_c</span> از بخش ۳.۵ می‌آید، نه <span class="tex" dir="ltr">V_{DS}</span>؛ وقتی نگه داشتن فعال است <span class="tex" dir="ltr">V_c</span> از <span class="tex" dir="ltr">V_{DS}</span> کمتر می‌ماند. مقدار <span class="tex" dir="ltr">\tilde V_c</span> حداکثر به اندازهٔ <bdi dir="ltr">1 mV</bdi> با <span class="tex" dir="ltr">V_c</span> فرق دارد و هیچ‌وقت منفی نمی‌شود. قانون <span class="tex" dir="ltr">v_{sat}</span> منتشرشده است (دمای داخل نما برحسب کلوین) و <span class="tex" dir="ltr">k_v</span> برابر 1.845 در Part 5 کالیبره شد. ضریب <span class="tex" dir="ltr">\lambda</span> برابر 0.0640 بر ولت است.</p>
+<p><strong>چرا نگه داشتن لازم است:</strong> کسر اول با بالا رفتن ولتاژ Drain یک بیشینه دارد. بعد از آن صورت دیگر زیاد نمی‌شود ولی مخرج زیاد می‌شود، پس رابطه جریانِ کمتری می‌دهد. این رفتار فیزیکی نیست (رسانایی خروجی منفی). در مدل مرجع کسر بعد از بیشینه ثابت نگه داشته می‌شود. در مدل فشرده نمی‌شود دنبال بیشینه گشت، پس یک «بار اشباع» با فرم بسته حساب می‌شود: بارِ سر Drain که در آن کسر بیشینه است. بار سر Drain اجازه ندارد از این مقدار کمتر شود. بار اشباع <span class="tex" dir="ltr">x</span> در ضریب 1.05 ضرب شده است تا نگه داشتن کمی زودتر شروع شود. این حد روی لگاریتمِ نسبت بارها نوشته شده است:</p>
+<div class="tex-d" dir="ltr">\ln\frac{q_s}{q_{de}}=\frac{u}{\big[1+(u/u_x)^{m}\big]^{1/m}},\qquad u=\ln\frac{q_s}{q_d},\qquad u_x=\ln\frac{q_s}{x}</div>
+<p>توان <span class="tex" dir="ltr">m</span> برابر 8 است. وقتی <span class="tex" dir="ltr">u</span> خیلی کوچک‌تر از <span class="tex" dir="ltr">u_x</span> است (ولتاژ Drain کم) بارِ سر Drain دقیقاً همان <span class="tex" dir="ltr">q_d</span> می‌ماند، یعنی ناحیهٔ خطی دست نمی‌خورد. وقتی <span class="tex" dir="ltr">u</span> خیلی بزرگ‌تر از <span class="tex" dir="ltr">u_x</span> است <span class="tex" dir="ltr">q_{de}</span> دقیقاً به <span class="tex" dir="ltr">x</span> می‌رسد، در وارونگی ضعیف هم همین‌طور. همهٔ مشتق‌ها پیوسته‌اند.</p>
+<h3>۳.۸ شکل متقارن</h3>
+<p>شبیه‌ساز ممکن است Source و Drain را جابه‌جا ببیند. مدل با <span class="tex" dir="ltr">r=\sqrt{V_{DS}^{2}+\delta^{2}}</span> کار می‌کند، با <span class="tex" dir="ltr">\delta</span> برابر <bdi dir="ltr">1 mV</bdi>. قطعه همیشه در جهت مستقیم و با ولتاژ <span class="tex" dir="ltr">r</span> حساب می‌شود، Source در سرِ پایین‌تر کانال گذاشته می‌شود، و نتیجه در <span class="tex" dir="ltr">V_{DS}/r</span> ضرب می‌شود. جریان تابع دقیقاً فردِ <span class="tex" dir="ltr">V_{DS}</span> است و از صفر هموار رد می‌شود. برای همین است که در معادله‌های بخش ۳.۲ و بخش ۳.۷ به‌جای <span class="tex" dir="ltr">|V_{DS}|</span> دو ولتاژ <span class="tex" dir="ltr">r</span> و <span class="tex" dir="ltr">v</span> آمده‌اند. آزمون تقارن Gummel هم این را تأیید می‌کند <span class="tag t-computed">محاسبه‌شده</span>.</p>
+<h3>۳.۹ مقاومت سری، بدنه، خازن‌ها و <code dir="ltr">GLEAK</code></h3>
+<ul>
+<li><strong>مقاومت سری:</strong> دو مقاومت واقعی در subcircuit هستند و شبیه‌ساز آن‌ها را حل می‌کند. هر کدام 82.5 اهم‌میکرومتر است. مجموع 165 اهم‌میکرومتر عدد کارت است <span class="tag t-published">منتشرشده</span> و تقسیم مساوی آن بین دو طرف <span class="tag t-assumption">فرض</span> Part 5 است.</li>
+<li><strong>بدنه:</strong> اثر بدنه مدل نشده است. بدنه در پتانسیلِ سرِ پایین‌تر کانال فرض می‌شود، یعنی <span class="tex" dir="ltr">V_{SB}</span> صفر است، مثل همهٔ نتیجه‌های مدل مرجع. پایهٔ <code dir="ltr">b</code> جریان کانال نمی‌برد.</li>
+<li><strong>خازن‌ها:</strong> چهار عدد ثابت‌اند <strong>[نمایشی]</strong>: گیت به Source و گیت به Drain هر کدام 0.37 و Drain به بدنه و Source به بدنه هر کدام 1 فمتوفاراد بر میکرومتر. از بارهای مدل مشتق نشده‌اند و با هیچ چیز مقایسه نشده‌اند.</li>
+<li><strong><code dir="ltr">GLEAK</code>:</strong> رسانایی 1 pS بین Drain و Source داخلی است. فیزیک نیست؛ کمک عددی است، هم‌اندازهٔ gmin معمول شبیه‌سازها. در نمودار لگاریتمی کفِ یک پیکوآمپر بر ولت می‌سازد. دموهای 1 تا 8 که sweep تک‌ترانزیستورند آن را روی خودِ قطعه صفر گذاشته‌اند (با نوشتن <code dir="ltr">GLEAK=0</code>)، تا نمودار لگاریتمی و <span class="tex" dir="ltr">g_m/I_D</span> کف نداشته باشند. دموهای مداری و self-test مقدار پیش‌فرض را نگه داشته‌اند.</li>
+</ul>
+<h2>۴. پارامترها و قانون‌های دمایی، با منشأ هر کدام</h2>
+<p>منشأ هر عدد یکی از این شش حالت است: <strong>مشتق‌شده</strong> (از رابطه‌های Part 4)، <strong>برازش‌شده</strong> (به مدل مرجع)، <strong>منتشرشده</strong> (از مقاله یا فایل کارت)، <strong>کالیبره‌شده</strong> (در <bdi dir="ltr">300 K</bdi> در برابر کارت، در Part 5)، <strong>فرض</strong>، و <strong>عددی</strong> (فقط برای کار شبیه‌ساز).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>کمیت</th>
+<th>قانون دمایی</th>
+<th>منشأ</th>
+<th>تعداد عدد برازش‌شده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex" dir="ltr">U^*(T)</span></td>
+<td>فرم بستهٔ بخش ۳.۱ با <span class="tex" dir="ltr">p</span> برابر 5.6</td>
+<td>دو حد مشتق‌شده از Part 4؛ توان <span class="tex" dir="ltr">p</span> برازش‌شده در Part 4 به swing محاسبه‌شدهٔ مدل مرجع؛ پهنای tail فرض است</td>
+<td>صفر</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">C</span> و <span class="tex" dir="ltr">K_2</span></td>
+<td>بدون وابستگی به دما</td>
+<td>برازش‌شده، یک برازش مشترک روی همهٔ دماها</td>
+<td>2</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">V_{T0}(T)</span></td>
+<td>چندجمله‌ای درجهٔ سه برحسب <span class="tex" dir="ltr">T_e/300</span> که زیر حدود <bdi dir="ltr">9.5 K</bdi> اشباع می‌شود</td>
+<td>برازش‌شده</td>
+<td>4 ضریب و دو عددِ اشباع</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">n(T)</span></td>
+<td>چندجمله‌ای برحسب <span class="tex" dir="ltr">T/300</span></td>
+<td>برازش‌شده</td>
+<td>3</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">\zeta(T)</span></td>
+<td>خطی برحسب <span class="tex" dir="ltr">T/300</span></td>
+<td>برازش‌شده</td>
+<td>2</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">Q_0(T)</span></td>
+<td>قانون پله‌ای بین دو مقدار، با دمای میانی <bdi dir="ltr">42.1 K</bdi></td>
+<td>برازش‌شده؛ <bdi dir="ltr">50 K</bdi> کنار گذاشته شده؛ قانون زمخت است (بخش ۵)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">Q_{dep}(T)</span></td>
+<td>چندجمله‌ای برحسب <span class="tex" dir="ltr">T/300</span></td>
+<td>برازش‌شده</td>
+<td>3</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">C_d(T)</span></td>
+<td>چندجمله‌ای برحسب <span class="tex" dir="ltr">T/300</span></td>
+<td>برازش‌شده</td>
+<td>3</td>
+</tr>
+<tr>
+<td>شیب <span class="tex" dir="ltr">V_{T0}</span> نسبت به <span class="tex" dir="ltr">W_t</span></td>
+<td>یک عدد: -1.88 میلی‌ولت بر میلی‌الکترون‌ولت</td>
+<td>برازش‌شده به اجراهای مدل مرجع با پهنای دیگر</td>
+<td>یک</td>
+</tr>
+<tr>
+<td>مجموعهٔ Mobility</td>
+<td>وابستگی دمایی منتشرشدهٔ خودش</td>
+<td>منتشرشده (از Part 3)</td>
+<td>صفر</td>
+</tr>
+<tr>
+<td>ثابت <span class="tex" dir="ltr">M_3</span> برای شاخهٔ سه‌بعدی Coulomb</td>
+<td>ثابت، برابر 380 سانتی‌متر مربع بر ولت‌ثانیه</td>
+<td>مشتق‌شده از مجموعهٔ منتشرشده و گردشده</td>
+<td>صفر (یک ثابت، جدا شمرده می‌شود)</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">k_\mu</span> و <span class="tex" dir="ltr">k_v</span></td>
+<td>ثابت</td>
+<td>کالیبره‌شده در Part 5؛ ثابت ماندنشان فرض است</td>
+<td>صفر</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">v_{sat}(T)</span></td>
+<td>فرم بستهٔ بخش ۳.۷</td>
+<td>منتشرشده</td>
+<td>صفر</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">\Delta V_{FB}</span> و <span class="tex" dir="ltr">\delta V</span> و <span class="tex" dir="ltr">\sigma</span> و <span class="tex" dir="ltr">\lambda</span></td>
+<td>ثابت</td>
+<td>کالیبره‌شده در Part 5؛ ثابت ماندنشان فرض است</td>
+<td>صفر</td>
+</tr>
+<tr>
+<td>مقاومت Source و Drain</td>
+<td>ثابت</td>
+<td>منتشرشده (عدد کارت)؛ تقسیم مساوی و ثابت ماندن فرض است</td>
+<td>صفر</td>
+</tr>
+<tr>
+<td>خازن‌ها</td>
+<td>ثابت</td>
+<td>نمایشی</td>
+<td>صفر</td>
+</tr>
+<tr>
+<td><code dir="ltr">GLEAK</code> و <span class="tex" dir="ltr">\delta</span> و ضریب و توانِ نگه داشتن</td>
+<td>ثابت</td>
+<td>عددی</td>
+<td>صفر</td>
+</tr>
+</tbody>
+</table></div>
+<p>جمع ستون آخر 24 است؛ ثابت <span class="tex" dir="ltr">M_3</span> کنار این عددها جدا شمرده می‌شود. شش عدد از این 24 عدد، یعنی ضریب‌های <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span>، بار ثابت را توصیف می‌کنند و فقط از راه میدان مؤثرِ Mobility اثر دارند. دما در <span class="tex" dir="ltr">V_{T0}</span> با دمای مؤثر <span class="tex" dir="ltr">T_e=(T^{p'}+T_x^{p'})^{1/p'}</span> وارد می‌شود، با <span class="tex" dir="ltr">T_x</span> برابر <bdi dir="ltr">9.5 K</bdi> و <span class="tex" dir="ltr">p'</span> برابر 5.69، تا آستانه در دمای خیلی پایین تخت شود. همهٔ ضریب‌ها در فایل <code dir="ltr">cryo65c_params.json</code> هستند و مقدار تک‌دمایی‌شان در فایل <code dir="ltr">results/csv/part05c_fit_per_temperature.csv</code>.</p>
+<p>از هفت عدد کالیبره‌شدهٔ Part 5، 6 تا مستقیم در مدل فشرده هستند. هفتمی، یعنی <span class="tex" dir="ltr">C_x</span>، جداگانه دیده نمی‌شود: اثرش داخل قانون‌های <span class="tex" dir="ltr">n(T)</span> و <span class="tex" dir="ltr">\zeta(T)</span> و <span class="tex" dir="ltr">V_{T0}(T)</span> است.</p>
+<p>مقدارها در چهار دما <strong>[محاسبه‌شده از قانون‌ها]</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>کمیت</th>
+<th><bdi dir="ltr">300 K</bdi></th>
+<th><bdi dir="ltr">77 K</bdi></th>
+<th><bdi dir="ltr">20 K</bdi></th>
+<th><bdi dir="ltr">4.2 K</bdi></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex" dir="ltr">U^*</span> برحسب mV</td>
+<td>25.852</td>
+<td>6.703</td>
+<td>4.006</td>
+<td>4.000</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">n</span></td>
+<td>1.5042</td>
+<td>1.4669</td>
+<td>1.4634</td>
+<td>1.4629</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">\zeta</span></td>
+<td>0.8483</td>
+<td>0.8449</td>
+<td>0.8440</td>
+<td>0.8438</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">V_{TO}</span> برحسب V</td>
+<td>0.3794</td>
+<td>0.4577</td>
+<td>0.4732</td>
+<td>0.4759</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">q_0</span></td>
+<td>9.46</td>
+<td>35.92</td>
+<td>5.45</td>
+<td>4.21</td>
+</tr>
+<tr>
+<td><span class="tex" dir="ltr">\kappa</span></td>
+<td>0.0045</td>
+<td>0.0011</td>
+<td>0.00068</td>
+<td>0.00068</td>
+</tr>
+<tr>
+<td>مقدار <span class="tex" dir="ltr">nU^*\ln 10</span> برحسب mV/decade</td>
+<td>89.54</td>
+<td>22.64</td>
+<td>13.50</td>
+<td>13.47</td>
+</tr>
+<tr>
+<td>مقدار <span class="tex" dir="ltr">1/(nU^*)</span> بر ولت</td>
+<td>26</td>
+<td>102</td>
+<td>171</td>
+<td>171</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img loading="lazy" src="../assets/fig/fig5c3_laws.webp" width="1800" height="812" alt=""><figcaption> قانون‌های دمایی مدل فشرده (خط) و مقدار برازش‌شده در هر دما (نقطه)؛ نقطه‌های توخالی دماهای بیرون از برازش‌اند</figcaption></figure>
+<p>دو نکته دربارهٔ این جدول. اول، <span class="tex" dir="ltr">nU^*\ln 10</span> مقدار تختِ swing است؛ swing جدول دقت (بخش ۶) در یک پنجرهٔ جریان اندازه گرفته می‌شود و کمی بزرگ‌تر است، مثل Part 5. دوم، <span class="tex" dir="ltr">1/(nU^*)</span> مقدار <span class="tex" dir="ltr">g_m/I_D</span> در وارونگی ضعیف است، نه همیشه سقف آن. در مدل فشرده بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> تا حدود <bdi dir="ltr">161 K</bdi> روی همین مقدار است. از حدود <bdi dir="ltr">176 K</bdi> به بالا بیشینه از آن بالاتر می‌رود: در <bdi dir="ltr">300 K</bdi> بیشینهٔ هر دو مدل حدود 30.1 بر ولت است، یعنی 17 درصد بالاتر از 25.7 بر ولت. این بیشینه در وارونگی متوسط است، جایی که Mobility با بار زیاد می‌شود (جملهٔ Coulomb). این آزموده شد: با Mobility ثابت، بیشینهٔ مدل فشرده در <bdi dir="ltr">300 K</bdi> دقیقاً 25.7 بر ولت می‌شود <strong>[محاسبه‌شده با مدل فشرده]</strong>. در دمای پایین (در هر دو مدل، از <bdi dir="ltr">20 K</bdi> به پایین) بیشینه همان <span class="tex" dir="ltr">1/(nU^*)</span> است و آن‌جا واقعاً سقف است.</p>
+<h2>۵. برازش چطور انجام شد، و چه چیزی برازش نشد</h2>
+<p>برازش سه قدم دارد (کد: <code dir="ltr">src/python/cryo65c/fit.py</code>):</p>
+<ol>
+<li><strong>الکترواستاتیک.</strong> کمترین‌مربعات روی <span class="tex" dir="ltr">\ln Q</span> بار متحرکِ سر Source در مدل مرجع، برای همهٔ 11 دمای برازش با هم. دو عدد <span class="tex" dir="ltr">C</span> و <span class="tex" dir="ltr">K_2</span> مشترک‌اند؛ در هر دما سه عدد <span class="tex" dir="ltr">V_{T0}</span> و <span class="tex" dir="ltr">n</span> و <span class="tex" dir="ltr">Q_0</span> جدا هستند. پنجره: بار از <span class="tex" dir="ltr">10^{-11}</span> کولن بر سانتی‌متر مربع به بالا و ولتاژ گیتِ نقشه تا <bdi dir="ltr">1.62 V</bdi>.</li>
+<li><strong>کانال.</strong> <span class="tex" dir="ltr">\zeta</span> از انتگرال اشباع‌شدهٔ <span class="tex" dir="ltr">\int Q\,dV</span> در وارونگی ضعیف؛ <span class="tex" dir="ltr">Q_{dep}</span> و <span class="tex" dir="ltr">C_d</span> از بار ثابتِ نقشه.</li>
+<li><strong>قانون‌ها.</strong> فرم‌های بستهٔ بخش ۴ به مقدارهای تک‌دمایی برازش می‌شوند.</li>
+</ol>
+<p>دماهای برازش (برحسب کلوین): 300، 250، 200، 150، 100، 77، 50، 30، 20، 10، 4.2.</p>
+<p>خطای rms برازش بار در هر دما بین 0.13 و 1.44 درصد است؛ بدترین دما <bdi dir="ltr">50 K</bdi> است، با بیشینهٔ 5.5 درصد. بزرگ‌ترین فاصلهٔ قانون‌ها از مقدار تک‌دمایی: برای <span class="tex" dir="ltr">V_{T0}</span> برابر <bdi dir="ltr">0.72 mV</bdi>، برای <span class="tex" dir="ltr">n</span> برابر 0.74 درصد و برای <span class="tex" dir="ltr">\zeta</span> برابر 2.46 درصد <span class="tag t-computed">محاسبه‌شده</span>.</p>
+<p><strong>چه چیزی برازش نشد:</strong></p>
+<ul>
+<li><strong>هیچ جریانی.</strong> برازش فقط روی بار و انتگرال بار است. مقایسهٔ جریان‌ها با مدل مرجع (بخش ۶) آزمون است، نه برازش.</li>
+<li><strong>هیچ عددی در بخش انتقال.</strong> مجموعهٔ Mobility، <span class="tex" dir="ltr">k_\mu</span>، <span class="tex" dir="ltr">k_v</span>، <span class="tex" dir="ltr">\Delta V_{FB}</span>، <span class="tex" dir="ltr">\delta V</span>، <span class="tex" dir="ltr">\sigma</span>، <span class="tex" dir="ltr">\lambda</span> و مقاومت‌ها همان عددهای Part 3 و Part 5 هستند. دو قانونِ برازش‌شدهٔ <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span> بار ثابت را می‌دهند، که کمیتی الکترواستاتیک است، ولی جایی که به کار می‌روند فقط میدان مؤثرِ Mobility است. ثابت <span class="tex" dir="ltr">M_3</span> هم برازش نشده است (بخش ۳.۶).</li>
+<li><strong>هیچ اندازه‌گیری‌ای.</strong> هدف برازش مدل مرجع است، نه داده.</li>
+<li><strong><bdi dir="ltr">50 K</bdi> در دو قانون.</strong> نزدیک <span class="tex" dir="ltr">T_c</span> مدل مرجع یک شیب زیرآستانهٔ واحد ندارد (بخش ۶.۳). مقدار تک‌دمایی <span class="tex" dir="ltr">Q_0</span> در <bdi dir="ltr">50 K</bdi> حدود 5.8 برابرِ قانون درمی‌آید و <span class="tex" dir="ltr">\zeta</span> هم از خط بیرون می‌زند. قانون‌های <span class="tex" dir="ltr">\zeta</span> و <span class="tex" dir="ltr">Q_0</span> این دما را کنار گذاشته‌اند. این یک انتخاب است، نه یک کشف؛ هزینه‌اش در بخش ۶.۳ آمده است.</li>
+<li><strong>قانون <span class="tex" dir="ltr">Q_0</span> در کل زمخت است، و این را باید بدانی.</strong> جدا از <bdi dir="ltr">50 K</bdi>، مقدار تک‌دمایی در بقیهٔ دماهای برازش تا 17 درصد از قانون فاصله دارد، و در دو دمای بیرون از برازشِ نزدیک <span class="tex" dir="ltr">T_c</span> (یعنی 40 و 60 کلوین) بیشتر: 45 تا 61 درصد. چرا با این حال مدل کار می‌کند: <span class="tex" dir="ltr">Q_0</span> فقط شکل زانوی بین وارونگی ضعیف و قوی را تعیین می‌کند، و آن هم از راه لگاریتم. عددهای شایستگی با همین قانون داخل حد مانده‌اند (جدول بدترین خطاها در بخش ۶.۲؛ مثلاً آستانه حداکثر <bdi dir="ltr">0.88 mV</bdi> و جریان روشن حداکثر 0.54 درصد).</li>
+</ul>
+<h2>۶. دقت در برابر مدل مرجع</h2>
+<h3>۶.۱ معیارها</h3>
+<p>معیارها قبل از برازش نوشته شده بودند (در ابتدای فایل <code dir="ltr">src/python/part05c_accuracy.py</code>). عددهای شایستگی هر دو مدل با یک کد استخراج می‌شوند. تعریف‌ها همان Part 5 است: آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span>؛ آستانهٔ جریان‌ثابت در <span class="tex" dir="ltr">10^{-7}</span> آمپر بر مربع؛ swing بین <span class="tex" dir="ltr">10^{-10}</span> و <span class="tex" dir="ltr">10^{-9}</span> آمپر بر مربع؛ هر کدام در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">50 mV</bdi> و برابر <bdi dir="ltr">1.1 V</bdi>.</p>
+<p>دو معیار بعد از برازش اضافه شد، برای ولتاژ Drain کوچک (دلیلش در بخش ۹ آمده است). اول: جریان در ولتاژ گیت <bdi dir="ltr">1.1 V</bdi> و برای <span class="tex" dir="ltr">V_{DS}</span> از <bdi dir="ltr">1 mV</bdi> تا <bdi dir="ltr">20 mV</bdi> باید داخل 5 درصدِ مدل مرجع باشد. دوم: جریان در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">0.5 mV</bdi> باید با بالا رفتن ولتاژ گیت از <bdi dir="ltr">0.2 V</bdi> تا <bdi dir="ltr">1.3 V</bdi> یکنوا زیاد شود. این دو را جدا می‌گویم چون قبل از برازش نوشته نشده بودند.</p>
+<p>آزمون دو دسته دما دارد: 11 دمای برازش، و 8 دمای دیگر که مدل مرجع فقط برای همین آزمون در آن‌ها اجرا شد (برحسب کلوین: 275، 225، 175، 125، 60، 40، 15، 6). مدل فشرده این دماهای دوم را هنگام برازش ندیده است.</p>
+<h3>۶.۲ عددها در چهار دما</h3>
+<p>هر خانه <span class="tag t-computed">محاسبه‌شده</span> است. ستون خطا برای آستانه‌ها برحسب mV، برای DIBL برحسب میلی‌ولت بر ولت و برای بقیه برحسب درصد است.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>کمیت</th>
+<th>مرجع در <bdi dir="ltr">300 K</bdi></th>
+<th>فشرده در <bdi dir="ltr">300 K</bdi></th>
+<th>خطا</th>
+<th>مرجع در <bdi dir="ltr">77 K</bdi></th>
+<th>فشرده در <bdi dir="ltr">77 K</bdi></th>
+<th>خطا</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> برحسب V</td>
+<td>0.3509</td>
+<td>0.3517</td>
+<td><span class="tex" dir="ltr">+0.85</span></td>
+<td>0.4736</td>
+<td>0.4735</td>
+<td><span class="tex" dir="ltr">-0.16</span></td>
+</tr>
+<tr>
+<td>آستانهٔ جریان‌ثابت در <bdi dir="ltr">50 mV</bdi> برحسب V</td>
+<td>0.3478</td>
+<td>0.3483</td>
+<td><span class="tex" dir="ltr">+0.49</span></td>
+<td>0.4835</td>
+<td>0.4835</td>
+<td><span class="tex" dir="ltr">+0.04</span></td>
+</tr>
+<tr>
+<td>آستانهٔ جریان‌ثابت در <bdi dir="ltr">1.1 V</bdi> برحسب V</td>
+<td>0.2098</td>
+<td>0.2105</td>
+<td><span class="tex" dir="ltr">+0.64</span></td>
+<td>0.3500</td>
+<td>0.3500</td>
+<td><span class="tex" dir="ltr">+0.04</span></td>
+</tr>
+<tr>
+<td>مقدار DIBL برحسب میلی‌ولت بر ولت</td>
+<td>131.4</td>
+<td>131.2</td>
+<td><span class="tex" dir="ltr">-0.14</span></td>
+<td>127.1</td>
+<td>127.1</td>
+<td><span class="tex" dir="ltr">0.00</span></td>
+</tr>
+<tr>
+<td>swing در <bdi dir="ltr">50 mV</bdi> برحسب mV/decade</td>
+<td>90.61</td>
+<td>90.24</td>
+<td><span class="tex" dir="ltr">-0.41</span></td>
+<td>23.13</td>
+<td>23.24</td>
+<td><span class="tex" dir="ltr">+0.45</span></td>
+</tr>
+<tr>
+<td>swing در <bdi dir="ltr">1.1 V</bdi> برحسب mV/decade</td>
+<td>90.55</td>
+<td>90.15</td>
+<td><span class="tex" dir="ltr">-0.44</span></td>
+<td>23.09</td>
+<td>23.20</td>
+<td><span class="tex" dir="ltr">+0.47</span></td>
+</tr>
+<tr>
+<td>جریان روشن برحسب میکروآمپر بر میکرومتر</td>
+<td>1164</td>
+<td>1160</td>
+<td><span class="tex" dir="ltr">-0.39</span></td>
+<td>1312</td>
+<td>1306</td>
+<td><span class="tex" dir="ltr">-0.45</span></td>
+</tr>
+<tr>
+<td>جریان خطی در <bdi dir="ltr">50 mV</bdi> برحسب میکروآمپر بر میکرومتر</td>
+<td>198.9</td>
+<td>199.4</td>
+<td><span class="tex" dir="ltr">+0.27</span></td>
+<td>216.1</td>
+<td>216.4</td>
+<td><span class="tex" dir="ltr">+0.16</span></td>
+</tr>
+<tr>
+<td>بیشینهٔ <span class="tex" dir="ltr">g_m</span> برحسب mS/mm</td>
+<td>1602</td>
+<td>1589</td>
+<td><span class="tex" dir="ltr">-0.82</span></td>
+<td>1921</td>
+<td>1914</td>
+<td><span class="tex" dir="ltr">-0.39</span></td>
+</tr>
+<tr>
+<td>بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> بر ولت</td>
+<td>30.2</td>
+<td>30.1</td>
+<td><span class="tex" dir="ltr">-0.22</span></td>
+<td>102.6</td>
+<td>101.7</td>
+<td><span class="tex" dir="ltr">-0.88</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>کمیت</th>
+<th>مرجع در <bdi dir="ltr">20 K</bdi></th>
+<th>فشرده در <bdi dir="ltr">20 K</bdi></th>
+<th>خطا</th>
+<th>مرجع در <bdi dir="ltr">4.2 K</bdi></th>
+<th>فشرده در <bdi dir="ltr">4.2 K</bdi></th>
+<th>خطا</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> برحسب V</td>
+<td>0.4895</td>
+<td>0.4891</td>
+<td><span class="tex" dir="ltr">-0.45</span></td>
+<td>0.4916</td>
+<td>0.4915</td>
+<td><span class="tex" dir="ltr">-0.12</span></td>
+</tr>
+<tr>
+<td>آستانهٔ جریان‌ثابت در <bdi dir="ltr">50 mV</bdi> برحسب V</td>
+<td>0.5011</td>
+<td>0.5007</td>
+<td><span class="tex" dir="ltr">-0.38</span></td>
+<td>0.5030</td>
+<td>0.5030</td>
+<td><span class="tex" dir="ltr">0.00</span></td>
+</tr>
+<tr>
+<td>آستانهٔ جریان‌ثابت در <bdi dir="ltr">1.1 V</bdi> برحسب V</td>
+<td>0.3677</td>
+<td>0.3674</td>
+<td><span class="tex" dir="ltr">-0.38</span></td>
+<td>0.3697</td>
+<td>0.3697</td>
+<td><span class="tex" dir="ltr">0.00</span></td>
+</tr>
+<tr>
+<td>مقدار DIBL برحسب میلی‌ولت بر ولت</td>
+<td>127.0</td>
+<td>127.0</td>
+<td><span class="tex" dir="ltr">0.00</span></td>
+<td>127.0</td>
+<td>127.0</td>
+<td><span class="tex" dir="ltr">0.00</span></td>
+</tr>
+<tr>
+<td>swing در <bdi dir="ltr">50 mV</bdi> برحسب mV/decade</td>
+<td>14.31</td>
+<td>14.34</td>
+<td><span class="tex" dir="ltr">+0.22</span></td>
+<td>14.30</td>
+<td>14.29</td>
+<td><span class="tex" dir="ltr">-0.06</span></td>
+</tr>
+<tr>
+<td>swing در <bdi dir="ltr">1.1 V</bdi> برحسب mV/decade</td>
+<td>14.26</td>
+<td>14.29</td>
+<td><span class="tex" dir="ltr">+0.23</span></td>
+<td>14.25</td>
+<td>14.24</td>
+<td><span class="tex" dir="ltr">-0.05</span></td>
+</tr>
+<tr>
+<td>جریان روشن برحسب میکروآمپر بر میکرومتر</td>
+<td>1365</td>
+<td>1369</td>
+<td><span class="tex" dir="ltr">+0.32</span></td>
+<td>1381</td>
+<td>1384</td>
+<td><span class="tex" dir="ltr">+0.21</span></td>
+</tr>
+<tr>
+<td>جریان خطی در <bdi dir="ltr">50 mV</bdi> برحسب میکروآمپر بر میکرومتر</td>
+<td>220.8</td>
+<td>221.4</td>
+<td><span class="tex" dir="ltr">+0.30</span></td>
+<td>222.1</td>
+<td>222.8</td>
+<td><span class="tex" dir="ltr">+0.30</span></td>
+</tr>
+<tr>
+<td>بیشینهٔ <span class="tex" dir="ltr">g_m</span> برحسب mS/mm</td>
+<td>2009</td>
+<td>2017</td>
+<td><span class="tex" dir="ltr">+0.37</span></td>
+<td>2032</td>
+<td>2041</td>
+<td><span class="tex" dir="ltr">+0.44</span></td>
+</tr>
+<tr>
+<td>بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> بر ولت</td>
+<td>170.8</td>
+<td>170.5</td>
+<td><span class="tex" dir="ltr">-0.16</span></td>
+<td>170.8</td>
+<td>170.9</td>
+<td><span class="tex" dir="ltr">+0.01</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>بدترین خطا روی همهٔ دماها، کنار حدی که از قبل نوشته شده بود:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>کمیت</th>
+<th>حد</th>
+<th>بدترین در دماهای برازش</th>
+<th>بدترین در دماهای بیرون از برازش</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> برحسب mV</td>
+<td>5</td>
+<td>0.85</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>آستانهٔ جریان‌ثابت در <bdi dir="ltr">50 mV</bdi> برحسب mV</td>
+<td>5</td>
+<td>0.55</td>
+<td>0.55</td>
+</tr>
+<tr>
+<td>آستانهٔ جریان‌ثابت در <bdi dir="ltr">1.1 V</bdi> برحسب mV</td>
+<td>5</td>
+<td>0.65</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>مقدار DIBL برحسب میلی‌ولت بر ولت</td>
+<td>5</td>
+<td>0.14</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>swing در <bdi dir="ltr">50 mV</bdi> برحسب درصد</td>
+<td>5</td>
+<td>0.73</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>swing در <bdi dir="ltr">1.1 V</bdi> برحسب درصد</td>
+<td>5</td>
+<td>0.75</td>
+<td>0.61</td>
+</tr>
+<tr>
+<td>جریان روشن برحسب درصد</td>
+<td>5</td>
+<td>0.54</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>جریان خطی برحسب درصد</td>
+<td>5</td>
+<td>0.30</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>بیشینهٔ <span class="tex" dir="ltr">g_m</span> برحسب درصد</td>
+<td>5</td>
+<td>0.82</td>
+<td>0.73</td>
+</tr>
+<tr>
+<td>بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> برحسب درصد</td>
+<td>5</td>
+<td><strong>7.05</strong></td>
+<td><strong>5.63</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img loading="lazy" src="../assets/fig/fig5c1_accuracy.webp" width="1680" height="1040" alt=""><figcaption> خطای مدل فشرده نسبت به مدل مرجع برحسب دما؛ خط‌چین حدهایی است که قبل از برازش نوشته شدند</figcaption></figure>
+<p>خودِ منحنی‌ها هم مقایسه شده‌اند. خطای rms لگاریتم جریان در زیرآستانه حداکثر 0.045 دهه است (حد 0.05 دهه بود). خطای rms نسبیِ مشخصه‌های انتقالی برای ولتاژ گیتِ <bdi dir="ltr">0.5 V</bdi> به بالا حداکثر 0.57 درصد است، و خطای rms نسبیِ مشخصه‌های خروجی (برای ولتاژ گیت از <bdi dir="ltr">0.4 V</bdi> تا <bdi dir="ltr">1.1 V</bdi>) حداکثر 3.0 درصد (حد هر دو 5 درصد بود). این حدها رعایت شده‌اند.</p>
+<p>برای خطای <strong>تک‌نقطه‌ای</strong> حدی نوشته نشده بود، ولی باید بدانی کجاست. در مشخصه‌های انتقالی بالای <bdi dir="ltr">0.5 V</bdi> حداکثر 3.0 درصد است. در مشخصه‌های خروجی حداکثر 16.7 درصد است، در <bdi dir="ltr">40 K</bdi>، و این بیشینه روی منحنیِ ولتاژ گیتِ <bdi dir="ltr">0.4 V</bdi> است. این منحنی در دمای پایین نزدیک آستانه است، جایی که جریان با ولتاژ گیت نمایی تغییر می‌کند. برای ولتاژ گیتِ <bdi dir="ltr">0.6 V</bdi> به بالا منحنی‌های خروجی حداکثر 1.3 درصد خطا دارند. پس عدد بزرگِ تک‌نقطه‌ای مالِ «بالای <bdi dir="ltr">0.5 V</bdi>» نیست؛ مالِ منحنیِ نزدیک آستانه است.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>دما</th>
+<th>خطای rms زیرآستانه برحسب دهه</th>
+<th>انتقالی، خطای rms برحسب درصد</th>
+<th>انتقالی، بزرگ‌ترین خطای تک‌نقطه‌ای برحسب درصد</th>
+<th>خروجی، خطای rms برحسب درصد</th>
+<th>خروجی، بزرگ‌ترین خطای تک‌نقطه‌ای برحسب درصد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">300 K</bdi></td>
+<td>0.014</td>
+<td>0.51</td>
+<td>0.8</td>
+<td>0.4</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">77 K</bdi></td>
+<td>0.012</td>
+<td>0.53</td>
+<td>0.6</td>
+<td>1.1</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">50 K</bdi></td>
+<td>0.045</td>
+<td>0.54</td>
+<td>1.2</td>
+<td>3.0</td>
+<td>13.3</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">40 K</bdi></td>
+<td>0.035</td>
+<td>0.56</td>
+<td>1.3</td>
+<td>2.6</td>
+<td>16.7</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">20 K</bdi></td>
+<td>0.025</td>
+<td>0.57</td>
+<td>3.0</td>
+<td>2.2</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">4.2 K</bdi></td>
+<td>0.014</td>
+<td>0.47</td>
+<td>1.3</td>
+<td>1.2</td>
+<td>3.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>ستون‌های «انتقالی» مالِ مشخصه‌های انتقالی برای ولتاژ گیتِ <bdi dir="ltr">0.5 V</bdi> به بالا هستند و ستون‌های «خروجی» مالِ مشخصه‌های خروجی برای ولتاژ گیت از <bdi dir="ltr">0.4 V</bdi> تا <bdi dir="ltr">1.1 V</bdi>.</p>
+<p>دو معیارِ ولتاژ Drain کوچک: در ولتاژ گیت <bdi dir="ltr">1.1 V</bdi> و برای <span class="tex" dir="ltr">V_{DS}</span> از <bdi dir="ltr">1 mV</bdi> تا <bdi dir="ltr">20 mV</bdi> بزرگ‌ترین خطای جریان در همهٔ دماها 0.26 درصد است (حد 5 درصد بود و این مقدار داخل حد است)، و جریان در <span class="tex" dir="ltr">V_{DS}</span> برابر <bdi dir="ltr">0.5 mV</bdi> با ولتاژ گیت یکنوا بالا می‌رود <span class="tag t-computed">محاسبه‌شده</span>.</p>
+<figure class="fig"><img loading="lazy" src="../assets/fig/fig5c2_curves.webp" width="1800" height="1027" alt=""><figcaption> مشخصه‌های انتقالی و خروجی: مدل فشرده (خط) روی مدل مرجع (نقطه) در <bdi dir="ltr">300 K</bdi> و <bdi dir="ltr">77 K</bdi> و <bdi dir="ltr">4.2 K</bdi></figcaption></figure>
+<p>یک بررسی دیگر: همهٔ عددهای شایستگی روی 61 دما بین دو حد بازه حساب شدند تا ردیف غیریکنوا پیدا شود (درس Part 3). نتیجه: هیچ ردیفی جهت عوض نمی‌کند <span class="tag t-computed">محاسبه‌شده</span>.</p>
+<h3>۶.۳ دو معیارِ ردشده نزدیک <span class="tex" dir="ltr">T_c</span>، و دلیلشان</h3>
+<p>بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">50 K</bdi> (دمای برازش) 7.0 درصد و در <bdi dir="ltr">40 K</bdi> (دمای بیرون از برازش) 5.6 درصد کمتر از مدل مرجع است. حد 5 درصد بود، پس این دو رد شده‌اند. این را پنهان نکن؛ دلیلش قابل دفاع است.</p>
+<p>نزدیک <span class="tex" dir="ltr">T_c</span>، یعنی حدود <bdi dir="ltr">46.4 K</bdi>، حامل‌های نوار و حامل‌های tail تقریباً یک شیب دارند ولی نه دقیقاً. جمعِ دو نمایی با شیب نزدیک، خودش یک نمایی نیست. پس در مدل مرجع شیب زیرآستانه در این دماها به سطح جریان بستگی دارد: در جریان خیلی کم تندتر است. مدل فشرده یک <span class="tex" dir="ltr">U^*</span> دارد، یعنی یک شیب، و آن شیب در پنجرهٔ swing پروژه برازش شده است. نتیجه: swing در پنجره و آستانه‌ها داخل حد می‌مانند (جدول بالا)، ولی بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> که در زیرآستانهٔ عمیق خوانده می‌شود کم می‌آید. بزرگ‌تر بودن خطای لگاریتمیِ منحنی در جریان کم نزدیک <span class="tex" dir="ltr">T_c</span> هم همین دلیل را دارد (بزرگ‌ترین مقدار تک‌نقطه‌ای آن 0.074 دهه است، در <bdi dir="ltr">40 K</bdi>).</p>
+<p>همین را می‌شود با عدد دید: در <bdi dir="ltr">50 K</bdi> بیشینهٔ مدل مرجع 7.6 درصد و در <bdi dir="ltr">40 K</bdi> به اندازهٔ 5.9 درصد بالاتر از <span class="tex" dir="ltr">1/(nU^*)</span> است، ولی بیشینهٔ مدل فشرده درست روی <span class="tex" dir="ltr">1/(nU^*)</span> می‌نشیند. فاصلهٔ این دو همان خطاست.</p>
+<p>دور از <span class="tex" dir="ltr">T_c</span> این مشکل نیست: در <bdi dir="ltr">20 K</bdi> و <bdi dir="ltr">4.2 K</bdi> خطای بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> زیر یک درصد است (جدول ۶.۲).</p>
+<h2>۷. knobها و وضعیت هر کدام</h2>
+<p>knob یعنی پارامتری که روی خودِ قطعه در شماتیک عوض می‌کنی تا اثر یک فرض را ببینی.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>knob</th>
+<th>چه چیزی را عوض می‌کند</th>
+<th>وضعیت</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">WT</code>، پهنای tail برحسب eV</td>
+<td><span class="tex" dir="ltr">U^*</span> و <span class="tex" dir="ltr">T_c</span>، بارِ پرشدگی <span class="tex" dir="ltr">Q_0</span> در دمای پایین (متناسب با <span class="tex" dir="ltr">W_t</span>)، و <span class="tex" dir="ltr">V_{T0}</span> با شیب ثابت</td>
+<td>بررسی‌شده در برابر مدل مرجع</td>
+</tr>
+<tr>
+<td><code dir="ltr">RSF</code> و <code dir="ltr">RDF</code>، ضریب مقاومت Source و Drain</td>
+<td>دو مقاومت سری</td>
+<td>بررسی‌شده در برابر مدل مرجع</td>
+</tr>
+<tr>
+<td><code dir="ltr">GLEAK</code></td>
+<td>کف جریان در نمودار لگاریتمی</td>
+<td>عددی، نه فیزیکی</td>
+</tr>
+<tr>
+<td><code dir="ltr">TK</code> (پارامتر سراسری)</td>
+<td>دما برحسب کلوین</td>
+<td>دمای خودِ شبیه‌ساز نادیده گرفته می‌شود</td>
+</tr>
+<tr>
+<td>دو شکل جملهٔ <span class="tex" dir="ltr">C_x</span></td>
+<td>—</td>
+<td><strong>ارائه نشده</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>پهنای tail.</strong> مدل مرجع با پهنای 2.6، 4.3 میلی‌الکترون‌ولت در دماهای 300، 150، 77، 30، 20، 4.2 کلوین اجرا شد و مدل فشرده با همان مقدار <code dir="ltr">WT</code> کنارش گذاشته شد (12 ردیف). بدترین خطاها <span class="tag t-computed">محاسبه‌شده</span>: آستانه با <span class="tex" dir="ltr">\text{max-}g_m</span> برابر <bdi dir="ltr">1.27 mV</bdi>، آستانهٔ جریان‌ثابت <bdi dir="ltr">0.89 mV</bdi>، swing به اندازهٔ 0.68 درصد و جریان روشن 0.60 درصد. بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> یک جا 7.7 درصد خطا دارد: در <bdi dir="ltr">30 K</bdi> با پهنای <bdi dir="ltr">2.6 meV</bdi>. این همان اثر بخش ۶.۳ است، چون با این پهنا <span class="tex" dir="ltr">T_c</span> برابر <bdi dir="ltr">30 K</bdi> می‌شود.</p>
+<p>اثر این knob در <bdi dir="ltr">4.2 K</bdi> ساده است: مقدار تختِ swing با پهنای <bdi dir="ltr">2.6 meV</bdi> برابر 8.8، با <bdi dir="ltr">4 meV</bdi> برابر 13.5 و با <bdi dir="ltr">4.3 meV</bdi> برابر <bdi dir="ltr">14.5 mV/decade</bdi> می‌شود <strong>[محاسبه‌شده از قانون‌ها]</strong>. در <bdi dir="ltr">77 K</bdi> این اثر تقریباً از بین می‌رود، چون <bdi dir="ltr">77 K</bdi> بالای هر سه <span class="tex" dir="ltr">T_c</span> است. شیب <span class="tex" dir="ltr">V_{T0}</span> نسبت به <span class="tex" dir="ltr">W_t</span> یک عدد است (-1.88 میلی‌ولت بر میلی‌الکترون‌ولت)؛ مقدار تک‌دماییِ آن در اجراهای مرجع از <span class="tex" dir="ltr">-2.45</span> تا <span class="tex" dir="ltr">-1.31</span> بود. پس این knob بیرون از بازهٔ 2.6 تا <bdi dir="ltr">4.3 meV</bdi> بررسی نشده است.</p>
+<p><strong>مقاومت سری.</strong> سه حالت در دماهای 300، 77، 4.2 کلوین با مدل مرجع مقایسه شد (9 ردیف): هر دو ضریب 1.3، هر دو صفر، و Source صفر با Drain دو برابر. بدترین خطاها <span class="tag t-computed">محاسبه‌شده</span>: آستانه <bdi dir="ltr">0.85 mV</bdi>، جریان روشن 0.56 درصد و بیشینهٔ <span class="tex" dir="ltr">g_m</span> برابر 1.00 درصد. اندازهٔ اثر در <bdi dir="ltr">4.2 K</bdi>: جریان روشن بدون مقاومت سری 1771، با مقدار اصلی 1384 و با ضریب 1.3 برابر 1299 میکروآمپر بر میکرومتر است.</p>
+<p><strong>چیزی که knob ندارد:</strong> Part 5 نشان داد سهم <span class="tex" dir="ltr">C_x</span> در جابه‌جایی آستانه به شکل نوشتن جملهٔ <span class="tex" dir="ltr">C_x</span> بستگی دارد. برای شکل دیگر، مدل مرجع فقط اجراهای قطعهٔ «بدون <span class="tex" dir="ltr">C_x</span>» را دارد. نقشه‌های آن در چند دمای دیگر هم حساب شدند، ولی هیچ مجموعه‌پارامتری برایش برازش نشد. پس مدل فشرده این انتخاب را به شکل knob نمی‌دهد. این کار آینده است.</p>
+<figure class="fig"><img loading="lazy" src="../assets/fig/fig5c4_knobs.webp" width="1710" height="1111" alt=""><figcaption> دو knob در برابر مدل مرجع: پهنای tail و مقاومت سری</figcaption></figure>
+<h2>۸. چه چیزی کجا اجرا شد، دقیق</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ابزار</th>
+<th>چه چیزی اجرا شد</th>
+<th>نتیجه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python نسخهٔ 3.11</td>
+<td>معادله‌ها، برازش، دقت در برابر مدل مرجع، بررسی‌های robustness</td>
+<td>38 آزمون موفق، 0 ناموفق</td>
+</tr>
+<tr>
+<td>کد MATLAB</td>
+<td>تابع <code dir="ltr">cryo65c_id.m</code> با قاعده‌های ورودی MATLAB، روی 1890 مقدارِ جدولِ مرجعِ Python</td>
+<td>6 بررسی موفق؛ بزرگ‌ترین اختلاف نسبی <span class="tex" dir="ltr">2\times 10^{-10}</span></td>
+</tr>
+<tr>
+<td>MATLAB روی سرور آزمایشگاه</td>
+<td>همهٔ فایل‌های آزمون؛ اسکریپت‌های کامل</td>
+<td>92 بررسی از 92 موفق؛ اسکریپت‌ها بدون خطا و با خروجی‌های مرجع تا <span class="tex" dir="ltr">10^{-9}</span> یکی</td>
+</tr>
+<tr>
+<td>ngspice نسخهٔ 42</td>
+<td>همان فایل <code dir="ltr">cryo65c.lib</code>: شبکهٔ بایاس با رواداری سخت در 11 دما و با تنظیم پیش‌فرض در 3 دما (برحسب کلوین: 300، 77، 4.2)، sweep تودرتوی پهن، آزمون Gummel، نقطهٔ کار زنجیرهٔ سه inverter</td>
+<td>اختلاف با Python: <span class="tex" dir="ltr">9\times10^{-8}</span> با رواداری سخت (2053 نقطه با جریانِ بالای <span class="tex" dir="ltr">10^{-15}</span> آمپر) و <span class="tex" dir="ltr">9\times10^{-4}</span> با تنظیم پیش‌فرض (505 نقطه با جریانِ بالای <span class="tex" dir="ltr">10^{-9}</span> آمپر)</td>
+</tr>
+<tr>
+<td>LTspice نسخهٔ 26.2.1، به شکل batch</td>
+<td>10 deck دمو و deck خودآزمایی، با تنظیم پیش‌فرض</td>
+<td>11 اجرا از 11 اجرا کامل شد؛ بزرگ‌ترین اختلاف جریان با Python برابر <span class="tex" dir="ltr">2\times10^{-6}</span> (روی 9858 نقطه با جریانِ بالای <span class="tex" dir="ltr">10^{-12}</span> آمپر)</td>
+</tr>
+<tr>
+<td>همان LTspice، شماتیک‌ها</td>
+<td>11 فایل <code dir="ltr">.asc</code>: تبدیل به netlist، اجرا، و مقایسه با deck هم‌نام</td>
+<td>11 فایل از 11 فایل با deck خودش یکی درآمد</td>
+</tr>
+<tr>
+<td>LTspice نسخهٔ 24.1.10 روی Windows، روی سرور آزمایشگاه</td>
+<td>11 deck و 11 شماتیک</td>
+<td>22 اجرا از 22 کامل و بدون خطا؛ خودآزمایی 30 مقدار از 30 در محدودهٔ رواداری</td>
+</tr>
+<tr>
+<td>Cadence، Spectre، ADS</td>
+<td>—</td>
+<td>اجرا نشده</td>
+</tr>
+<tr>
+<td>اندازه‌گیری</td>
+<td>—</td>
+<td>وجود ندارد</td>
+</tr>
+</tbody>
+</table></div>
+<p>چند نکته که باید دقیق بگویی:</p>
+<ul>
+<li>عددهای توافق فقط بالای یک کفِ جریان معنی دارند و این کف‌ها در جدول آمده‌اند. شبکهٔ ngspice با تنظیم پیش‌فرض فقط در 3 دما اجرا شده است، نه در همهٔ دماهای برازش.</li>
+<li>عددِ اختلاف LTspice با Python از اجرای batch نسخهٔ 26.2.1 است. روی Windows هر 22 اجرا کامل شد و خودآزمایی 30 مقدار از 30 را در محدودهٔ رواداری داد.</li>
+<li>شماتیک‌ها با خودِ LTspice به netlist تبدیل و اجرا شده‌اند، ولی <strong>در پنجرهٔ LTspice باز نشده‌اند</strong>. جای قطعه‌ها فقط با هندسه بررسی شده است. اگر شماتیکی به‌هم‌ریخته دیده شد، deck هم‌نامش در پوشهٔ <code dir="ltr">decks</code> همان مدار است.</li>
+<li>در اجراهای ثبت‌شدهٔ LTspice، تعداد دفعه‌هایی که LTspice از تکرار مستقیم Newton به روش‌های پله‌ای برگشت 0 بود.</li>
+<li>در ngspice، آزمون Gummel فرد بودن جریان را تا <span class="tex" dir="ltr">2\times10^{-9}</span> نشان داد، و نقطهٔ کار زنجیرهٔ سه inverter پیدا شد: ولتاژ گره وسط در <bdi dir="ltr">300 K</bdi> برابر <bdi dir="ltr">52.63 mV</bdi> است و Python همان را می‌دهد، یعنی <bdi dir="ltr">52.63 mV</bdi>.</li>
+</ul>
+<p></p>
+<p>آنچه در LTspice باید ببینی:</p>
+<figure class="fig"><img loading="lazy" src="../assets/fig/demo01_transfer_log.webp" width="1560" height="605" alt=""><figcaption> مشخصهٔ انتقالی در LTspice با محور لگاریتمی، از <bdi dir="ltr">300 K</bdi> تا <bdi dir="ltr">4.2 K</bdi> (خروجی مورد انتظار دمو ۱)</figcaption></figure>
+<figure class="fig"><img loading="lazy" src="../assets/fig/demo04_meas.webp" width="1800" height="531" alt=""><figcaption> swing، آستانهٔ جریان‌ثابت و جریان خطی برحسب دما از دستورهای .meas (خروجی مورد انتظار دمو ۴)</figcaption></figure>
+<h2>۹. چه چیزی هنگام کار با LTspice یاد گرفته شد</h2>
+<p>این بخش خصوصی است و برای این است که بدانی چرا کتابخانه این شکل را دارد. ngspice همان فایل را از اول بدون مشکل اجرا می‌کرد؛ کار اصلی این بود که LTspice بتواند معادله‌ها را حل کند. یک مورد هم به خودِ معادله‌ها برمی‌گردد، نه به LTspice (مورد ۷).</p>
+<ol>
+<li><strong>LTspice بدنهٔ <code dir="ltr">.func</code> را به شکل متن جایگذاری می‌کند.</strong> تابع‌های تودرتو طول عبارت را نمایی بزرگ می‌کنند و LTspice روی عبارت‌های خیلی بلند می‌ایستد. پس کتابخانه هیچ <code dir="ltr">.func</code> ندارد. کمیت‌های مشترک روی گره‌های کمکی هستند: 23 منبع رفتاری با عبارت کوتاه، هر کدام تابع صریحی از قبلی‌ها.</li>
+<li><strong>تابع <span class="tex" dir="ltr">\ln(1+x)</span> برای <span class="tex" dir="ltr">x</span> خیلی کوچک دقتش را از دست می‌دهد.</strong> زیر حدود <span class="tex" dir="ltr">10^{-16}</span> جواب صفر می‌شود. در حالت خاموش و دمای پایین، بار نرمال‌شده همین‌قدر کوچک است. نتیجه این بود که قانون بار تخت می‌شد ولی مشتقش نه، و LTspice با پیام «time step too small» یا «singular matrix» می‌ایستاد. کتابخانه به‌جای آن اتحاد <span class="tex" dir="ltr">\ln(1+x)=\operatorname{asinh}\big(x(x+2)/(2(1+x))\big)</span> را به کار می‌برد که برای <span class="tex" dir="ltr">x</span> کوچک دقیق می‌ماند. کد Python تابع <code dir="ltr">log1p</code> را به کار می‌برد.</li>
+<li><strong>گره‌های کمکی باید لگاریتم یا کمیتِ از مرتبهٔ یک نگه دارند.</strong> گره‌هایی که ده‌ها دهه تغییر می‌کردند (مثل جذر بار) ماتریس را singular می‌کردند.</li>
+<li><strong>حدهای تخت در مسیر سیگنال ممنوع‌اند.</strong> تابع‌های <code dir="ltr">min</code> و <code dir="ltr">max</code> در حالت‌های میانیِ حل‌کننده رسانایی صفر می‌دهند. به‌جایشان شکل‌های یکنوا آمده است.</li>
+<li><strong>شکل اول مدل برای LTspice سنگین بود.</strong> آن شکل هر دو سر کانال را متقارن حساب می‌کرد و چند برابر گره کمکی داشت. در ngspice درست بود، ولی LTspice در بیشتر نقطه‌ها به روش‌های پله‌ای برمی‌گشت و می‌ایستاد. شکل فعلی سبک‌تر است: حساب در جهت مستقیم با متقارن‌سازی تحلیلی بخش ۳.۸، بار اشباعِ یک‌مرحله‌ای، و 3 نقطهٔ Gauss.</li>
+<li><strong>چیزی که هنوز حل نشده:</strong> مدارهای چندطبقه در LTspice (بخش ۱۰). این یک نکتهٔ باز است، نه یک چیز حل‌شده. زنجیرهٔ سه inverter با شکل قبلیِ نگه داشتن فقط با <code dir="ltr">uic</code> و فقط با یک ترتیبِ خط‌های netlist اجرا می‌شد؛ با شکل نهایی در یکی از سه دما با پیام «Singular matrix: check node x3:di» می‌ایستد. برای همین از بسته برداشته شد و دمو ۱۰ حالا یک inverter تنهاست که گیتش را منبع پالس می‌راند.</li>
+<li><strong>شکل اولِ «نگه داشتن» ناحیهٔ خطی را عوض می‌کرد.</strong> استخراج مستقلِ دوم معادله‌ها نشان داد که شکل اول (یک بیشینهٔ نرم بین <span class="tex" dir="ltr">q_d</span> و <span class="tex" dir="ltr">x</span> بود) جریان را در ولتاژ Drain زیر حدود <bdi dir="ltr">20 mV</bdi> کم می‌کرد، تا حدود 5 درصد در <bdi dir="ltr">1 mV</bdi> و ولتاژ گیت <bdi dir="ltr">1.1 V</bdi>، و رسانایی نزدیک <span class="tex" dir="ltr">V_{DS}</span> صفر با ولتاژ گیت یکنوا نبود. این شکل قبل از انتشار عوض شد. شکل دوم روی تفاضل بارها نوشته شده بود و ناحیهٔ خطی را درست می‌کرد، ولی در وارونگی ضعیف به <span class="tex" dir="ltr">x</span> نمی‌رسید و جریان زیرآستانه را چند درصد کم می‌کرد؛ آن هم کنار گذاشته شد. شکل نهایی، روی لگاریتمِ نسبت بارها (بخش ۳.۷)، در هر دو حد دقیق است. همهٔ نتیجه‌ها با شکل نهایی دوباره حساب شدند، و دو معیارِ ولتاژ Drain کوچک (بخش ۶.۱) برای همین اضافه شدند.</li>
+</ol>
+<h2>۱۰. محدودیت‌ها</h2>
+<ul>
+<li><strong>مدارهایی که در آن‌ها یک طبقه گیتِ طبقهٔ بعد را می‌راند بیرون از چیزی هستند که LTspice با این پیاده‌سازی حل می‌کند.</strong> در LTspice نسخهٔ 26.2.1 چنین مدارهایی (زنجیرهٔ inverter، ring oscillator، بایاس آینهٔ جریان با منبع جریان ایده‌آل) مطمئن اجرا نمی‌شوند: نقطهٔ کار DC اغلب پیدا نمی‌شود و پیام «singular matrix» می‌آید، و transient هم قابل اتکا نیست. راهِ <code dir="ltr">uic</code> دیگر پیشنهاد نمی‌شود.</li>
+<li><strong>هیچ مدار چندطبقه‌ای در بسته نیست.</strong> زنجیرهٔ سه inverter و ring oscillator امتحان شدند و کنار گذاشته شدند. دمو ۱۰ یک inverter تنها با بار مقاومتی است که گیتش را منبع پالس می‌راند، و در همهٔ دماهای خودش اجرا می‌شود. ngspice نقطهٔ کار زنجیرهٔ سه inverter را با همین فایل کتابخانه پیدا می‌کند (بخش ۸)، پس برای مدار چندطبقه ngspice را به کار ببر. تک‌ترانزیستور و تک‌طبقه‌ای که گیتش را منبع می‌راند در DC و transient از <bdi dir="ltr">4.2 K</bdi> تا <bdi dir="ltr">300 K</bdi> مقاوم است.</li>
+<li><strong>ring oscillator اجرا نمی‌شود.</strong> یک ring پنج‌طبقه امتحان شد. LTspice آن را راه نمی‌اندازد، نه از نقطهٔ کار و نه با <code dir="ltr">uic</code>. ngspice هم در <bdi dir="ltr">4.2 K</bdi> آن را کامل نمی‌کند: transient بعد از حدود 13 پیکوثانیه متوقف شد و دورهٔ تناوبی به دست نیامد. برای همین در بسته نیست.</li>
+<li><strong>خازن‌ها نمایشی‌اند.</strong> هر نتیجهٔ transient فقط مرتبهٔ بزرگی و جهت تغییر را نشان می‌دهد، نه پیش‌بینی.</li>
+<li><strong>اثر بدنه نیست.</strong> افت ولتاژ روی مقاومت Source هم به شکل بایاس بدنه برنمی‌گردد؛ مدل مرجع هم همین‌طور است.</li>
+<li><strong>فقط n-channel و فقط یک طول.</strong> قطعهٔ p-channel نیست، پس inverter واقعیِ CMOS هم نیست؛ inverter دمو ۱۰ بار مقاومتی دارد.</li>
+<li><strong>مدل نشده:</strong> نویز، جریان گیت، پیوندها و نشتی‌شان، self-heating، انتقال شبه‌بالستیک.</li>
+<li><strong>به ارث رسیده:</strong> همهٔ فرض‌های مدل مرجع. عددهای <bdi dir="ltr">300 K</bdi> کالیبره‌شده‌اند، نه پیش‌بینی؛ عددهای دمای پایین نتیجهٔ فرض‌ها هستند، نه اندازه‌گیری.</li>
+<li><strong>نزدیک <span class="tex" dir="ltr">T_c</span>:</strong> یک شیب زیرآستانه به‌جای شیبِ وابسته به جریان (بخش ۶.۳)، و قانون زمخت <span class="tex" dir="ltr">Q_0</span> (بخش ۵).</li>
+<li><strong>کارت PTM در پوشهٔ <code dir="ltr">ptm65</code> فقط برای استفادهٔ شخصی است.</strong> صفحهٔ PTM برای فایل‌های مدل متن مجوز ندارد. کارت را روی سایت عمومی نگذار و با بسته برای دیگران نفرست. بدون کارت، دموهای ۷ و ۸ اجرا نمی‌شوند؛ بقیه اجرا می‌شوند.</li>
+</ul>
+<p><strong>سه محدودیت دیگرِ پیاده‌سازی (از بازبینی دوم).</strong> یک: تحلیل transient فقط در LTspice بررسی شده است (طبقهٔ تکی که گیتش را یک منبع می‌راند)؛ برنامهٔ ngspice روی لبهٔ سیگنال گیت در دمای پایین با پیام timestep too small می‌ایستد. دو: توافقِ خیلی نزدیک با پیاده‌سازی Python مربوط به ترانزیستوری است که بین منبع‌های ایده‌آل است؛ در مداری که بار دارد، تلورانس پیش‌فرض شبیه‌ساز (یعنی <code dir="ltr">reltol</code> برابر یک‌هزارم) جریان و ولتاژ را تا حدود یک‌هزارم محدود می‌کند و با دستور <code dir="ltr">.options reltol=1e-6</code> این اثر از بین می‌رود. سه: مدل برای ولتاژ گیت و Drain در بازهٔ مدل مرجع ساخته شده است (از منفی <bdi dir="ltr">0.2 V</bdi> تا <bdi dir="ltr">1.2 V</bdi>)؛ بیرون از آن برون‌یابی است و بالای چند ولت جریان با ولتاژ گیت کم می‌شود.</p>
+<h2>۱۱. سؤال‌هایی که استاد ممکن است بپرسد</h2>
+<p><strong>۱. چرا یک مدل دیگر؟ مگر مدل Part 5 کافی نبود؟</strong>
+مدل مرجع با جدول و نقشهٔ کانال کار می‌کند و هر دما چند دقیقه طول می‌کشد. شبیه‌ساز مدار به معادله‌ای نیاز دارد که در هر نقطهٔ بایاس فوری حساب شود. مدل فشرده همان فیزیک را به این شکل درمی‌آورد. فیزیک تازه‌ای اضافه نمی‌کند.</p>
+<p><strong>۲. آیا این فقط یک جدول یا درون‌یابی است؟</strong>
+نه. هیچ جدولی در کتابخانه نیست. معادلهٔ بار، انتگرال‌های کانال، Mobility و قانون‌های دمایی همه فرم بسته دارند (بخش ۳). می‌شود در هر دمایی بین <bdi dir="ltr">4.2 K</bdi> و <bdi dir="ltr">300 K</bdi> آن را حساب کرد، نه فقط در دماهای برازش؛ 8 دمای بیرون از برازش همین را آزموده است.</p>
+<p><strong>۳. چند عدد برازش شده است؟</strong>
+24 عدد، همه در الکترواستاتیک: 2 عدد مشترک، ضریب‌های 6 قانون دمایی و یک شیب برای knob (جدول بخش ۴). دو تا از این قانون‌ها، یعنی <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span>، بار ثابتی را می‌دهند که Mobility برای میدان مؤثرش لازم دارد. کنار این‌ها یک ثابتِ برازش‌نشده هست (ثابت <span class="tex" dir="ltr">M_3</span> در بخش ۳.۶)، و توان <span class="tex" dir="ltr">p</span> در <span class="tex" dir="ltr">U^*</span> که در Part 4 برازش شده بود. در برابر این، مقایسه روی 10 عدد شایستگی در 11 به‌علاوهٔ 8 دما و روی خودِ منحنی‌ها انجام شده است.</p>
+<p><strong>۴. چه چیزی به چه چیزی برازش شده است؟</strong>
+بار متحرک و انتگرال بار مدل فشرده به بار و انتگرال بار <strong>مدل مرجع</strong>. هیچ جریانی برازش نشده و هیچ اندازه‌گیری‌ای در کار نیست. عددهای انتقال همان عددهای Part 3 و Part 5 هستند؛ از عددهای برازش‌شده فقط <span class="tex" dir="ltr">Q_{dep}(T)</span> و <span class="tex" dir="ltr">C_d(T)</span> وارد Mobility می‌شوند، آن هم از راه بار ثابت و میدان مؤثر.</p>
+<p><strong>۵. چرا BSIM را به کار نبردید؟</strong>
+سه دلیل. اول، معادله‌های دمایی BSIM4 در کارت عمومی برای سرما ساخته نشده‌اند: Part 5 نشان داد دو ضریب Mobility کارت زیر حدود <bdi dir="ltr">255 K</bdi> علامت عوض می‌کنند (دمو ۸ همین را در LTspice نشان می‌دهد). دوم، نسخه‌های کرایوجنیک BSIM که در مقاله‌ها هستند با دادهٔ چنددمایی همان قطعه تنظیم می‌شوند، و ما آن داده را نداریم. سوم، هدف این بود که هر جمله به یکی از Partهای پروژه برگردد. این مدل جای BSIM را در طراحی واقعی نمی‌گیرد.</p>
+<p><strong>۶. دقت در <bdi dir="ltr">4.2 K</bdi> بدون اندازه‌گیری یعنی چه؟</strong>
+یعنی مدل فشرده در <bdi dir="ltr">4.2 K</bdi> همان چیزی را می‌دهد که مدل مرجع می‌دهد (آستانه با اختلاف <span class="tex" dir="ltr">-0.12</span> mV و جریان روشن با اختلاف <span class="tex" dir="ltr">+0.21</span> درصد). دربارهٔ فاصلهٔ هر دو از قطعهٔ واقعی چیزی نمی‌گوید. اعتبار مدل مرجع در سرما به فرض‌هایش بسته است، و آن کار Part 6 است.</p>
+<p><strong>۷. اگر پهنای tail چیز دیگری باشد چه می‌شود؟</strong>
+knob <code dir="ltr">WT</code> همین را نشان می‌دهد. مقدار تختِ swing در <bdi dir="ltr">4.2 K</bdi> از 8.8 (با <bdi dir="ltr">2.6 meV</bdi>) تا <bdi dir="ltr">14.5 mV/decade</bdi> (با <bdi dir="ltr">4.3 meV</bdi>) عوض می‌شود. این knob در برابر مدل مرجع در همین دو پهنا بررسی شده است (بخش ۷). یعنی swing دمای پایین را فرض تعیین می‌کند، و تا اندازه‌گیری نباشد نمی‌شود بین این مقدارها انتخاب کرد.</p>
+<p><strong>۸. چرا اثر بدنه ندارد؟</strong>
+چون مدل مرجع ندارد: همهٔ نتیجه‌های Part 2 تا Part 5 با <span class="tex" dir="ltr">V_{SB}</span> صفر حساب شده‌اند. مدل فشرده چیزی را که مرجعش ندارد نمی‌تواند وفادارانه بدهد. برای مدارهایی که Source بالاتر از بدنه است (cascode، source follower) این یک کمبود واقعی است.</p>
+<p><strong>۹. چرا ring oscillator اجرا نمی‌شود؟</strong>
+مشکل عددی است، نه فیزیکی. مدل با 23 منبع رفتاری ساخته شده است. وقتی چند قطعه پشت هم باشند، LTspice نقطهٔ کار را اغلب پیدا نمی‌کند و پیام singular matrix می‌دهد، و transient چنین مداری هم مطمئن اجرا نمی‌شود. برای همین مدار چندطبقه در بسته نیست. ngspice نقطهٔ کار زنجیرهٔ سه inverter را با همان فایل پیدا می‌کند، ولی transient حلقه را در <bdi dir="ltr">4.2 K</bdi> کامل نمی‌کند. تک‌طبقه در DC و transient در همهٔ دماها کار می‌کند. این نکتهٔ باز است و پنهان نشده است.</p>
+<p><strong>۱۰. برای Part 6 چه لازم است؟</strong>
+دادهٔ چنددماییِ یک قطعهٔ مشخص: PDK، یا اندازه‌گیری منتشرشدهٔ nMOS با گره <bdi dir="ltr">65 nm</bdi> (هدفی که Part 5 نام برده بود). با آن می‌شود قانون‌های الکترواستاتیک را به‌جای مدل مرجع به داده برازش کرد، پهنای tail را از swing اندازه‌گیری‌شده گرفت، دربارهٔ شکل جملهٔ <span class="tex" dir="ltr">C_x</span> تصمیم گرفت، و اثر بدنه و خازن‌های وابسته به بار و قطعهٔ p-channel را اضافه کرد. شروع Part 6 منتظر تصمیم است.</p>
+<p><strong>۱۱. چرا در <bdi dir="ltr">40 K</bdi> و <bdi dir="ltr">50 K</bdi> خطا بیشتر است؟</strong>
+چون آن‌جا <span class="tex" dir="ltr">T</span> نزدیک <span class="tex" dir="ltr">T_c</span> است و مدل مرجع یک شیب زیرآستانهٔ واحد ندارد (بخش ۶.۳). مدل فشرده یک <span class="tex" dir="ltr">U^*</span> دارد. از 10 عدد شایستگی فقط یکی (بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span>) و فقط در همین دو دما از حد بیرون زده است، و این گزارش شده است.</p>
+<p><strong>۱۲. زمان سوئیچ inverter در دمو ۱۰ را می‌شود باور کرد؟</strong>
+نه به‌عنوان عدد. خازن‌ها چهار ثابت نمایشی‌اند و بار دمو هم انتخاب است. در اجرای ثبت‌شده زمانِ <code dir="ltr">tfall_ps</code> (از عبور ورودی از <bdi dir="ltr">0.55 V</bdi> تا عبور خروجی از <bdi dir="ltr">0.55 V</bdi>) برابر 6.6 پیکوثانیه در <bdi dir="ltr">300 K</bdi> و 6.6 در <bdi dir="ltr">4.2 K</bdi> است <strong>[نمایشی]</strong>. تنها چیزی که می‌شود گفت این است که مدل در transient یک طبقه اجرا می‌شود. مقدار <code dir="ltr">vlow</code>، یعنی پایین‌ترین ولتاژ خروجی، به جریان روشن و بار مقاومتی بستگی دارد، نه به خازن‌ها: <bdi dir="ltr">50 mV</bdi> در <bdi dir="ltr">300 K</bdi> و <bdi dir="ltr">44 mV</bdi> در <bdi dir="ltr">4.2 K</bdi> <span class="tag t-computed">محاسبه‌شده</span>.</p>
+<p><strong>۱۳. آیا کد در MATLAB اجرا شده است؟</strong>
+بله. کد MATLAB اجرا و آزموده شد و با Python تا <span class="tex" dir="ltr">2\times 10^{-10}</span> یکی است. روی سرور آزمایشگاه، در MATLAB همهٔ فایل‌های آزمون موفق بودند (92 بررسی از 92) و اسکریپت‌های کامل بدون خطا تمام شدند و با خروجی‌های مرجع تا <span class="tex" dir="ltr">10^{-9}</span> یکی‌اند. آزمون <code dir="ltr">tests/test_part05c.m</code> همان مقایسه با Python را انجام می‌دهد.</p>
+<p><strong>۱۴. <span class="tex" dir="ltr">\zeta</span> چیست؟ یک ضریب اصلاحی دلخواه است؟</strong>
+نه. از این می‌آید که در مدل مرجع بارِ ظرفیت <span class="tex" dir="ltr">C_x</span> دنبال پتانسیل کانال می‌رود. مقدارش از نقشه‌های مدل مرجع خوانده می‌شود، نه از جریان. بدون آن جریان زیرآستانه حدود 15 درصد کم می‌شود (بخش ۳.۳).</p>
+<p><strong>۱۵. چرا بیشینهٔ <span class="tex" dir="ltr">g_m/I_D</span> در <bdi dir="ltr">300 K</bdi> از <span class="tex" dir="ltr">1/(nU^*)</span> بیشتر است؟</strong>
+چون <span class="tex" dir="ltr">1/(nU^*)</span> مقدار وارونگی ضعیف است، نه سقف. در <bdi dir="ltr">300 K</bdi> بیشینه در وارونگی متوسط است، جایی که Mobility با بار زیاد می‌شود. در هر دو مدل همین است (بخش ۴).</p>
+<h2>۱۲. پیش از نشان دادن به استاد</h2>
+<ol>
+<li>راهنمای <code dir="ltr">GUIDE_fa.md</code> را یک بار با خودِ LTspice دنبال کن.</li>
+<li>دمو ۱۰ (فایل <code dir="ltr">demo10_inverter</code>، یک inverter با پالس) تنها دموی transient بسته است؛ آن را یک بار در پنجرهٔ LTspice باز کن.</li>
+<li>اگر شماتیکی در پنجرهٔ LTspice به‌هم‌ریخته دیده شد، deck هم‌نامش در پوشهٔ <code dir="ltr">decks</code> همان مدار است.</li>
+</ol>
+</div></details></section><div class="next-prev"><a href="part5.html"><small>بخش قبل</small>مدل فشردهٔ 65 nm</a><a href="next.html"><small>بعد</small>قدم بعد و تصمیم‌ها</a></div>
+<footer class="foot">همهٔ عددها از فایل‌های نتیجهٔ پروژه آمده‌اند (نسخهٔ 0.5.2 و مدل فشردهٔ CRYO65-C 1.0، 14 دسامبر 2026). قطعهٔ 65 nm کارت عمومی PTM است، نه PDK و نه اندازه‌گیری؛ هیچ نتیجه‌ای با دادهٔ سردِ همان قطعه اعتبارسنجی نشده است. این صفحه برای مطالعهٔ شخصی است و در موتورهای جست‌وجو نمایه نمی‌شود.</footer></main><aside class="toc"><b>در این صفحه</b><a href="#sec-q">پرسش و پاسخ کوتاه</a><a href="#sec-int">شهود، به زبان ساده</a><a href="#sec-con">مفاهیم کلیدی</a><a href="#sec-eq">معادله‌های اصلی، نماد به نماد</a><a href="#sec-steps">چه حساب شد و چرا</a><a href="#sec-lab">آزمایشگاه تعاملی</a><a href="#sec-res">نتیجه‌ها</a><a href="#sec-num">عددهایی که باید بلد باشی</a><a href="#sec-fig">شکل‌ها</a><a href="#sec-pap">مقاله‌های این بخش</a><a href="#sec-chk">بررسی‌ها و اجراها</a><a href="#sec-rev">بازبینی چه چیزی را عوض کرد</a><a href="#sec-lim">حدود اعتبار</a><a href="#sec-test">خودآزمایی</a><a href="#sec-sup">پرسش‌های احتمالی استاد</a><a href="#sec-full">متن کامل توضیح</a></aside></div>
+<script src="../assets/js/katex.min.js"></script><script src="../assets/js/echarts.min.js"></script><script src="../assets/data/labs.js"></script><script>window.PAGES={"part1": ["q", "int", "con", "eq", "steps", "lab", "res", "num", "fig", "pap", "chk", "rev", "lim", "test", "sup", "full"], "part2": ["q", "int", "con", "eq", "steps", "lab", "res", "num", "fig", "pap", "chk", "rev", "lim", "test", "sup", "full"], "part3": ["q", "int", "con", "eq", "steps", "lab", "res", "num", "fig", "pap", "chk", "rev", "lim", "test", "sup", "full"], "part4": ["q", "int", "con", "eq", "steps", "lab", "res", "num", "fig", "pap", "chk", "rev", "lim", "test", "sup", "full"], "part5": ["q", "int", "con", "eq", "steps", "lab", "res", "num", "fig", "pap", "chk", "rev", "lim", "test", "sup", "full"], "part5c": ["q", "int", "con", "eq", "steps", "lab", "res", "num", "fig", "pap", "chk", "rev", "lim", "test", "sup", "full"], "story": ["aim", "chain", "tl", "mis", "prin", "cnt", "les", "open"], "next": ["state", "dec", "p6", "user", "formal"], "index": []};</script><script src="../assets/js/site.js"></script><script src="../assets/js/fx.js"></script><script src="../assets/js/labs.js"></script></body></html>

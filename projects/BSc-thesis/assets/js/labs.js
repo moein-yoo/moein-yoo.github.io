@@ -359,6 +359,47 @@
   };
 
   TS.relab = function () { document.querySelectorAll('.lab[data-lab]').forEach(function (el) { if (!el._lab) return; if (el._chart) { try { el._chart.dispose(); } catch (e) { } el._chart = null; } el._lab = 0; TS.lab(el); }); };
+  /* Part 5 addendum: compact model CRYO65-C against the reference model */
+  LAB['p5c-model'] = function (el) {
+    var d = D.p5c, ti = d.T.indexOf(4.2), key = 'lin', view = 0;
+    var u = mk(el, t('مدل فشرده در برابر مدل مرجع، از 300 K تا 4.2 K', 'Compact model against the reference model, 300 K to 4.2 K'),
+      t('خط پررنگ: مدل فشردهٔ CRYO65-C ' + tag('c') + '؛ خط‌چین: مدل مرجع Part 5 که مدل فشرده به آن برازش شده است ' + tag('c') + '. هیچ‌کدام اندازه‌گیری نیست. دما را عوض کن و ببین منحنی چطور جابه‌جا می‌شود.',
+        'Bold line: the compact model CRYO65-C ' + tag('c') + '; dashed: the Part 5 reference model it was fitted to ' + tag('c') + '. Neither is a measurement. Change the temperature and watch the curve move.'));
+    chips(u.ctl, t('دما', 'Temperature'), d.T.map(function (T) { return { label: T + ' K', T: T }; }), ti, function (i) { ti = i; draw(); });
+    chips(u.ctl, 'V_DS', [{ label: '50 mV' }, { label: '1.1 V' }], 0, function (i) { key = i ? 'sat' : 'lin'; draw(); });
+    chips(u.ctl, t('نما', 'View'), [{ label: t('جریان برحسب V_G', 'current against V_G') }, { label: 'swing' }, { label: t('آستانه', 'threshold') }, { label: 'I_on' }, { label: 'max g_m/I_D' }], 0, function (i) { view = i; draw(); }, { fa: FA });
+    var F = [null, ['SS_lin', 'S (mV/decade)', 1], ['VTH_gmmax', 'V_TH (V)', 1], ['Ion_uA_um', 'I_on (µA/µm)', 1], ['gmid_max', 'max g_m/I_D (1/V)', 1]];
+    function near(a, x) { var k = 0; a.forEach(function (v, i) { if (Math.abs(v - x) < Math.abs(a[k] - x)) k = i; }); return k; }
+    function pts(arr) { return d.vg.map(function (v, i) { return [v, arr[i] == null ? null : Math.pow(10, arr[i])]; }); }
+    function draw() {
+      var T = d.T[ti], col = TS.tcolor(T), opt;
+      if (view === 0) {
+        var ser = [];
+        d.T.forEach(function (TT, i) { if (i !== ti && i !== d.T.length - 1) return;
+          ser.push({ name: TT + ' K ' + t('فشرده', 'compact'), type: 'line', showSymbol: false, data: pts(d[key][i]), lineStyle: { width: i === ti ? 3 : 1.3, color: TS.tcolor(TT) }, itemStyle: { color: TS.tcolor(TT) }, z: i === ti ? 5 : 2 });
+          ser.push({ name: TT + ' K ' + t('مرجع', 'reference'), type: 'line', showSymbol: false, data: pts(d['r' + key][i]), lineStyle: { width: 1.6, type: 'dashed', color: C.ink2 }, itemStyle: { color: C.ink2 }, z: 6 }); });
+        opt = { legend: { top: 0, left: 'center', type: 'scroll', itemWidth: 16, itemHeight: 8, textStyle: { fontSize: 11, color: C.ink2 } },
+          xAxis: ax('V_G (V)', { type: 'value', min: -0.1, max: 1.2 }), yAxis: ax('I_D / W (µA/µm)', { type: 'log', min: 1e-6, max: 3000, nameGap: 46 }),
+          tooltip: tip('V', function (v) { return typeof v === 'number' ? (v >= 1 ? v.toFixed(0) : v.toExponential(1)) + ' µA/µm' : v; }), series: ser };
+      } else {
+        var f = F[view][0], A = d.acc;
+        opt = { legend: { top: 0, left: 'center', itemWidth: 16, itemHeight: 8, textStyle: { fontSize: 11, color: C.ink2 } },
+          xAxis: ax('T (K)', { type: 'log', min: 4, max: 320 }), yAxis: ax(F[view][1], { type: 'value', scale: true, nameGap: 46 }),
+          tooltip: tip('K', function (v) { return typeof v === 'number' ? v.toPrecision(4) : v; }),
+          series: [{ name: t('مدل فشرده', 'compact model'), type: 'line', showSymbol: false, data: d.scan.T.map(function (x, i) { return [x, d.scan[f][i]]; }), lineStyle: { width: 3, color: C.ink }, itemStyle: { color: C.ink },
+              markLine: { symbol: 'none', silent: true, label: { formatter: T + ' K', fontSize: 10.5 }, lineStyle: { color: col, width: 2 }, data: [{ xAxis: T }] } },
+            { name: t('مرجع، دمای برازش', 'reference, fit temperature'), type: 'scatter', symbolSize: 8, data: A.T.map(function (x, i) { return A.used[i] ? [x, A[f + '_ref'][i]] : null; }).filter(Boolean), itemStyle: { color: C.warm } },
+            { name: t('مرجع، دمای خارج از برازش', 'reference, not used in the fit'), type: 'scatter', symbol: 'emptyCircle', symbolSize: 9, data: A.T.map(function (x, i) { return A.used[i] ? null : [x, A[f + '_ref'][i]]; }).filter(Boolean), itemStyle: { color: C.warm } }] };
+      }
+      u.ch.setOption(base(opt), true);
+      var k = near(d.scan.T, T), rows = F.slice(1).map(function (q) { return [ltr(q[1]), ltr(Number(d.scan[q[0]][k]).toPrecision(4))]; });
+      u.read.innerHTML = table([t('در ' + ltr(d.scan.T[k] + ' K') + ' (مدل فشرده)', 'At ' + d.scan.T[k] + ' K (compact model)'), t('مقدار', 'value')], rows);
+      u.src.innerHTML = t('داده: خروجی‌های محاسبه‌شدهٔ مدل فشرده (منحنی‌های انتقالی در ' + d.T.length + ' دما، پویش دما و جدول دقت در ' + d.acc.T.length + ' دما). در مرورگر چیزی حساب نمی‌شود.',
+        'Data: computed outputs of the compact model (transfer curves at ' + d.T.length + ' temperatures, temperature scan and accuracy table at ' + d.acc.T.length + ' temperatures). Nothing is computed in the browser.');
+    }
+    draw();
+  };
+
   TS.lab = function (el) { C = TS.C(); if (el._lab) { if (el._chart) el._chart.resize(); return; } var f = LAB[el.getAttribute('data-lab')]; if (!f || !window.echarts) return; el._lab = 1; try { f(el); } catch (e) { el.innerHTML = '<p class="src">lab error: ' + e.message + '</p>'; console.error(e); } };
   window.addEventListener('resize', function () { document.querySelectorAll('.lab[data-lab]').forEach(function (el) { if (el._chart) el._chart.resize(); }); });
   window.LABRUN = function () {
