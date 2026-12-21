@@ -22,7 +22,7 @@ async function open(raw){var reg=await regP;var r=await toSW(reg,{type:'key',raw
  f.src='x/'+(location.hash||'');f.onload=function(){try{f.contentWindow.focus();var tt=f.contentDocument&&f.contentDocument.title;if(tt)d.title=tt}catch(e){}};
  d.body.appendChild(f);d.body.classList.add('open');return true}
 async function lockAll(){forget();try{var reg=await regP;await toSW(reg,{type:'lock'})}catch(e){}}
-async function submit(ev){ev&&ev.preventDefault();var pw=$('pw').value.trim();if(!pw){msg('عبارت عبور را وارد کنید.',true);return}
+async function submit(ev,auto){ev&&ev.preventDefault();var pw=auto||$('pw').value.trim();if(!pw){msg('عبارت عبور را وارد کنید.',true);return}
  $('go').disabled=true;msg('در حال بررسی…');
  try{var h=await header();var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(h.s),iterations:h.n,hash:'SHA-256'},base,256);var raw=b64e(bits);
@@ -32,6 +32,7 @@ async function submit(ev){ev&&ev.preventDefault();var pw=$('pw').value.trim();if
  catch(e){msg('بازکردن ارائه انجام نشد. اتصال اینترنت را بررسی کنید و صفحه را دوباره بارگیری کنید.',true);$('go').disabled=false}}
 $('f').addEventListener('submit',submit);
 (async function(){var q=new URLSearchParams(location.search);if(q.has('lock')){await lockAll();history.replaceState(null,'',BP);msg('ارائه بسته شد. برای ورود دوباره عبارت عبور را وارد کنید.')}
+ try{var hp=await header();if(hp.p){d.body.classList.add('wait');msg('در حال بازکردن ارائه…');await submit(null,hp.p);d.body.classList.remove('wait');return}}catch(e){}
  var raw=null;try{raw=sessionStorage.getItem(K)||localStorage.getItem(K)}catch(e){}
  if(raw){d.body.classList.add('wait');try{var h=await header();await check(raw,h);if(await open(raw)){d.body.classList.remove('wait');return}}catch(e){}forget();d.body.classList.remove('wait');msg('برای ادامه، عبارت عبور را دوباره وارد کنید.')}
  $('pw').focus()})();
